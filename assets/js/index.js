@@ -21,6 +21,14 @@
         ['training', '模型训练', '实验记录 机器学习 模板'],
         ['evaluation', '推理与评估', '实验记录 机器学习 模板']
     ].forEach(([id, title, words]) => add(title, '学业清单', 'study/resources.html#' + id, [words]));
+    add('临港园区 3D 导览', '立体示意', 'life/campus.html?campus=lingang', ['临港地图 临港园区地图 楼号 校区']);
+    add('枫林园区 3D 导览', '立体示意', 'life/campus.html?campus=fenglin', ['徐汇 老园区 枫林地图 枫林园区地图 君谋楼 长恭厅']);
+    add('两园区往返', '交通出行', 'life/transportation.html#transfer', ['江平专线 沈杜公路 江山路正博路 枫林到临港 临港到枫林 公交']);
+    add('临港园区去蓝湾天地', '交通出行', 'life/transportation.html#blue-bay', ['临港7路 云樱路']);
+    add('临港球馆和活动室', '休闲运动', 'life/entertainment.html#lingang', ['临港运动 临港健身 篮球 羽毛球']);
+    add('枫林运动场地', '休闲运动', 'life/entertainment.html#fenglin', ['游泳馆 健身房 乒乓球']);
+    add('活动与报名', '休闲运动', 'life/entertainment.html#events', ['临港讲坛 枫林论坛 活动报名']);
+    add('文献检索与传递', '学习资料', 'study/resources.html#library', ['论文下载 图书馆 文献传递 数据库 查文献']);
     add('研究生部表单', '研究生部 ↗', 'https://sioc.cas.cn/yjsb/xzzq/sqbd/', ['奖学金 成绩单 在读证明 居住证明']);
     document.querySelectorAll('.nav-card').forEach(card => {
         add(card.querySelector('h3').textContent, '指南', card.href, [card.dataset.terms, card.querySelector('p').textContent]);
@@ -36,6 +44,15 @@
                 Object.values(data).flat().forEach(course => add(course.title, '课程资料',
                     'study/courses.html?q=' + encodeURIComponent(course.title),
                     [course.teachers, ...(course.aliases || []), ...course.resources.map(r => r.text)]));
+            },
+            food(data) {
+                data.forEach(item => {
+                    const campus = item.campus==='lingang' ? '临港' : '枫林';
+                    const url = 'life/food.html?campus=' + item.campus + '&q=' + encodeURIComponent(item.name);
+                    const name = item.historical ? campus+' · 往届餐饮' : campus+' · 餐饮';
+                    add(item.name, name, url, [campus, item.address, ...item.tags,
+                        item.name.includes('食堂') ? campus+'食堂' : '']);
+                });
             },
             accommodation(data) {
                 Object.values(data).flat().forEach(room => add(room.name, '宿舍指南',

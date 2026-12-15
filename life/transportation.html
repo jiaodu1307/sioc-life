@@ -4,22 +4,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>交通出行 - SIOC生活指南</title>
-    <meta name="description" content="上海有机所徐汇和临港园区地址、东安路站出口，以及前往上海各大火车站和机场的地铁换乘路线。">
+    <meta name="description" content="上海有机所枫林、临港园区地址和 3D 导览。查看两园区之间的地铁与公交换乘、临港蓝湾天地出行和从东安路站出发的机场高铁路线。">
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/comments.css">
     <style>
-        .campuses {
+        .campuses, .itineraries {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
             gap: 1rem;
         }
-        .campuses article {
-            padding: 1rem;
-            background: var(--secondary-color);
-            border-radius: var(--border-radius-sm);
+        .section-card, .section-card:hover {
+            box-shadow: none;
+            border-color: #dfe8e3;
+            transform: none;
         }
-        .campuses p { margin: 0.4rem 0; }
+        .campuses article {
+            padding: 1.25rem;
+            background: #edf6f2;
+            border-radius: var(--border-radius-md);
+            display: flex;
+            flex-direction: column;
+        }
+        .campuses article + article { background: #edf4fa; }
+        .campuses p { margin: 0 0 .75rem; }
+        .campus-links, .references { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+        .campus-links { margin-top: auto; }
+        .campus-links a {
+            background: white;
+            border: 1px solid #c8ddd7;
+            border-radius: 8px;
+            padding: .55rem .8rem;
+            text-decoration: none;
+            font-size: .94rem;
+            font-weight: 600;
+        }
+        .campus-links a:first-child { color: white; background: var(--primary-color); border-color: transparent; }
+        .campus-links a:hover { color: white; background: #154e49; }
+        .itineraries ol { margin: 0; padding: 0; list-style: none; }
+        .itineraries li {
+            position: relative;
+            padding: 0 0 1rem 1.35rem;
+            margin-left: .4rem;
+            border-left: 2px solid #b9dcd1;
+        }
+        .itineraries li:last-child { padding-bottom: 0; border-color: transparent; }
+        .itineraries li::before {
+            content: "";
+            position: absolute;
+            left: -.45rem;
+            top: .4rem;
+            width: .78rem;
+            height: .78rem;
+            background: white;
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+        }
+        .itineraries li:last-child::before { background: var(--primary-color); }
+        .references { font-size: .92rem; margin: 1rem 0 0; }
+        #blue-bay { border-top: 1px solid #dfe8e3; margin-top: 1.5rem; padding-top: 1.25rem; }
         .routes li {
             display: grid;
             grid-template-columns: 12rem 1fr;
@@ -29,8 +72,14 @@
         .routes strong { color: var(--primary-color); }
         .travel-note { color: var(--text-light); }
         main a { text-decoration: underline; text-underline-offset: 0.2em; }
+        main a:hover { color: #16443f; }
         @media (max-width: 640px) {
             .routes li { grid-template-columns: 1fr; gap: 0.25rem; }
+            .section-card { padding: 1.1rem; margin-bottom: 1rem; }
+            .campuses article { padding: 1rem; }
+            .campus-links { column-gap: .5rem; }
+            .campus-links a { padding-inline: .55rem; }
+            .section-title { font-size: 1.3rem; margin-bottom: 1rem; }
         }
     </style>
 </head>
@@ -50,25 +99,71 @@
         <section class="section-card">
             <h2 class="section-title">去哪个园区？</h2>
             <div class="campuses">
-                <article>
-                    <h3>徐汇园区</h3>
+                <article id="fenglin">
+                    <h3>枫林园区（徐汇）</h3>
                     <p>上海市徐汇区零陵路345号</p>
-                    <p>乘地铁 4 或 7 号线到<strong>东安路站</strong>，从 <strong>1 号口</strong>出站后步行到所。</p>
-                    <a href="https://sioc.cas.cn/yjsb/zsgz/sszs/202603/t20260313_8159138.html">查看所方到达指引</a>
+                    <p>乘地铁 4 或 7 号线到<strong>东安路站</strong>，按<a href="https://sioc.cas.cn/yjsb/zsgz/sszs/202603/t20260313_8159138.html">所方指引</a>从 <strong>1 号口</strong>出站后步行到所。</p>
+                    <div class="campus-links">
+                        <a href="campus.html?campus=fenglin">枫林 3D 导览</a>
+                        <a href="https://uri.amap.com/search?keyword=上海市徐汇区零陵路345号&amp;city=310000&amp;view=map&amp;src=sioc-life">高德地图 ↗</a>
+                    </div>
                 </article>
-                <article>
+                <article id="lingang">
                     <h3>临港园区</h3>
                     <p>上海市奉贤区平峰路90号</p>
-                    <p>导航时输入完整地址。出发前向接待人确认入园门和集合地点。</p>
-                    <a href="https://sioc.cas.cn/news/tzgg/202609/t20260911_8280778.html">查看所方地址公告</a>
-                    · <a href="lingang.html">临港园区图集</a>
+                    <p>按<a href="https://sioc.cas.cn/news/tzgg/202607/t20260702_8237169.html">所方公布的门牌</a>定位，确认目的地在奉贤区。第一次去可以先看<a href="lingang.html">园区实拍</a>，再向接待人确认集合地点。</p>
+                    <div class="campus-links">
+                        <a href="campus.html?campus=lingang">临港 3D 导览</a>
+                        <a href="https://uri.amap.com/search?keyword=上海市奉贤区平峰路90号&amp;city=310000&amp;view=map&amp;src=sioc-life">高德地图 ↗</a>
+                    </div>
                 </article>
             </div>
+            <nav class="references" aria-label="按目的地查路线">
+                <a href="#transfer">两园区往返</a>
+                <a href="#blue-bay">去蓝湾天地</a>
+                <a href="#city">机场、车站和市区</a>
+            </nav>
         </section>
 
-        <section class="section-card">
-            <h2 class="section-title">从东安路站出发</h2>
-            <p>从徐汇园区坐 4 号线去下列目的地时，认准下一站为<strong>上海体育场</strong>的方向。</p>
+        <section class="section-card" id="transfer">
+            <h2 class="section-title">两园区之间怎么坐车？</h2>
+            <p>乘地铁到沈杜公路能换公交去临港。公交沿途停站较多，出发前先在<a href="https://jtw.sh.gov.cn/zsk/20231124/0d2cfeb1c4324e1094df0b152f8b47cc.html">随申行小程序的「实时公交」</a>里搜“江平专线”，核对方向和当日班次。</p>
+            <div class="itineraries">
+                <article>
+                    <h3>枫林 → 临港</h3>
+                    <ol>
+                        <li><strong>东安路</strong>上地铁 7 号线，往花木路方向坐到<strong>耀华路</strong>。</li>
+                        <li>换 8 号线往<strong>沈杜公路</strong>方向，坐到终点出站。</li>
+                        <li>在沈杜公路地铁站换<strong>江平专线</strong>，到<strong>江山路正博路</strong>下车。</li>
+                        <li>公交站在园区北侧一带。下车后导航到南侧的<strong>平峰路90号</strong>，按现场指引入园。</li>
+                    </ol>
+                </article>
+                <article>
+                    <h3>临港 → 枫林</h3>
+                    <ol>
+                        <li>从园区导航到<a href="https://uri.amap.com/search?keyword=江山路正博路公交站&amp;city=310000&amp;view=map&amp;src=sioc-life">江山路正博路公交站</a>，确认站牌方向。</li>
+                        <li>坐<strong>江平专线</strong>往<strong>沈杜公路地铁站</strong>方向，到终点换地铁。</li>
+                        <li>坐 8 号线往市光路方向，到<strong>耀华路</strong>换 7 号线往美兰湖方向。</li>
+                        <li>在<strong>东安路</strong>下车，走 1 号口到零陵路345号。</li>
+                    </ol>
+                </article>
+            </div>
+            <p class="references">
+                <a href="https://www.fengxian.gov.cn/jgw/xwzx/tzgg/20231208/59026.html">奉贤区江平专线公告</a>
+                <a href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/cf1ce7ac-bb4b-40ff-a066-1abd93169b4a">上海市公交线路查询</a>
+                <a href="https://sioc.cas.cn/news/tzgg/202208/t20220815_6771802.html">临港园区周边道路</a>
+                <a href="https://ditu.amap.com/ssr/subway/shanghai-3100">地铁换乘图</a>
+            </p>
+            <aside id="blue-bay">
+                <h3>从临港园区去蓝湾天地吃饭</h3>
+                <p>在江山路正博路坐<a href="https://www.lucabus.com/shanghai/line/%E4%B8%B4%E6%B8%AF7%E8%B7%AF/">临港 7 路</a>，选下一站为江山路正旭路的方向。在<strong>云樱路恬桃路</strong>下车，按地图步行到<a href="https://uri.amap.com/search?keyword=奉贤区临港蓝湾天地&amp;city=310000&amp;view=map&amp;src=sioc-life">临港蓝湾天地</a>。回程查往万水路正顺路方向的班次。</p>
+                <a href="food.html?campus=lingang">查看临港餐饮攻略 →</a>
+            </aside>
+        </section>
+
+        <section class="section-card" id="city">
+            <h2 class="section-title">从枫林去机场、车站和市区</h2>
+            <p>从东安路站坐 4 号线去下列目的地时，认准下一站为<strong>上海体育场</strong>的方向。</p>
             <ul class="section-list routes">
                 <li>
                     <strong>虹桥火车站、虹桥机场</strong>

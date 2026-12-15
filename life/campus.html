@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>双园区 3D 导览 · SIOC 生活指南</title>
+    <meta name="description" content="旋转查看上海有机所临港园区和枫林园区的立体示意图，查食堂、会场、宿舍和交通。">
+    <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="../assets/css/campus.css">
+    <script type="module" src="../assets/js/campus.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a class="back-link" href="../index.html">← 返回首页</a>
+            <h1>双园区 3D 导览</h1>
+            <a class="travel" href="transportation.html">交通出行</a>
+        </div>
+    </header>
+    <main class="container">
+        <div class="topline">
+            <div class="switcher" role="group" aria-label="切换园区">
+                <button data-site="lingang" aria-pressed="true">临港园区</button>
+                <button data-site="fenglin" aria-pressed="false">枫林园区</button>
+            </div>
+            <a id="address" href="transportation.html">查看交通路线 →</a>
+        </div>
+        <div class="viewer">
+            <div class="scene">
+                <div id="stage">
+                    <canvas id="model" tabindex="0" aria-label="园区立体示意图，可用方向键旋转和倾斜，加减键缩放，Home 复位" aria-describedby="hint"></canvas>
+                    <div id="labels" aria-hidden="true"></div>
+                    <div class="stamp">示意模型 · 非等比例</div>
+                    <div id="north" aria-hidden="true"><span>北</span>▲</div>
+                </div>
+                <div class="controls" role="group" aria-label="调整视角">
+                    <button id="left" aria-label="向左旋转" title="向左旋转">↶</button>
+                    <button id="right" aria-label="向右旋转" title="向右旋转">↷</button>
+                    <button id="out" aria-label="缩小" title="缩小">−</button>
+                    <button id="in" aria-label="放大" title="放大">＋</button>
+                    <button id="plan" aria-pressed="false">俯视</button>
+                    <button id="toggle" aria-pressed="true">标注</button>
+                    <button id="reset">复位</button>
+                </div>
+                <p id="hint">拖动旋转和倾斜，双指或滚轮缩放。放大后可双指或按住 Shift 拖动平移。</p>
+            </div>
+            <aside>
+                <div class="side-top">
+                    <h2>找一栋楼</h2>
+                    <select id="buildings" aria-label="按楼号查看"></select>
+                </div>
+                <div id="picks" role="group" aria-label="常用地点"></div>
+                <div id="info" aria-live="polite">
+                    <h3 id="place-title">点击建筑查看详情</h3>
+                    <p id="description"></p>
+                    <nav id="links" aria-label="地点相关链接"></nav>
+                </div>
+                <p id="scope"></p>
+            </aside>
+        </div>
+        <noscript>交互模型需要 JavaScript。也可以直接看<a href="../assets/images/lingang/IMG_20260306_120916.jpg">临港实拍导览牌</a>和<a href="transportation.html">来所路线</a>。</noscript>
+        <nav id="jump" aria-label="继续浏览">
+            <a id="dining" href="food.html">餐饮攻略</a>
+            <a id="dorm" href="accommodation.html">宿舍实拍</a>
+            <a id="sports" href="entertainment.html">休闲运动</a>
+            <a id="gallery" href="lingang.html">临港图集</a>
+        </nav>
+        <section class="evidence">
+            <h2>模型依据</h2>
+            <p id="basis"></p>
+            <div id="sources"></div>
+        </section>
+    </main>
+</body>
+</html>

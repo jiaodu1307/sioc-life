@@ -1,0 +1,101 @@
+button, select { font: inherit; color: inherit; border: 0; background: white; cursor: pointer; }
+button:hover, select:hover { background: #e8f3ec; }
+main.container { padding-bottom: 32px; }
+.topline, .switcher, .side-top, .controls, #picks, #jump, #sources, #links { display: flex; align-items: center; gap: 8px; }
+.topline, .side-top { justify-content: space-between; }
+.topline { margin-bottom: 18px; flex-wrap: wrap; }
+.switcher { background: #e1ebe7; border-radius: 13px; padding: 5px; gap: 4px; }
+.switcher button { background: transparent; padding: 8px 24px; border-radius: 9px; font-weight: 600; }
+button[aria-pressed=true] { background: #006d66; color: white; }
+.viewer { display: grid; grid-template-columns: minmax(0,1fr) 324px; overflow: hidden; border-radius: 20px; background: white; border: 1px solid #d5e2db; }
+.scene { background-color: #edf5f0; min-width: 0; display: flex; flex-direction: column; }
+#stage {
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(440px, 58vh, 640px);
+    flex: 1;
+    background: radial-gradient(ellipse at 50% 60%, #c0d8cb, transparent 66%),
+                radial-gradient(#c5dcd1 1px,transparent 1px) 0 0 / 20px 20px;
+}
+#model, #labels { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
+#model { touch-action: none; cursor: grab; outline-offset: -4px; }
+#model:active { cursor: grabbing; }
+#labels, .stamp, #north { pointer-events: none; }
+#labels span { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 650; line-height: 1; }
+.pin {
+    padding: 6px 9px;
+    border: 1px solid #fff;
+    border-radius: 9px;
+    background: #fffffff2;
+    color: #183e3a;
+    box-shadow: 0 2px 5px #244d4340;
+    font-size: 13px;
+    pointer-events: auto;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.pin::before { content: ''; position: absolute; width: 2px; height: 10px; top: 100%; background: white; left: calc(50% - 1px); }
+.pin::after { content: ''; position: absolute; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; top: calc(100% + 5px); left: calc(50% - 4px); background: #127e65; }
+.pin.active, .pin:hover { z-index: 2; background: #064f4a; color: white; }
+.pin.active::after { background: #ffa82d; }
+.pin.number { color: #274b47; padding: 3px 5px; font-size: 12px; min-width: 19px; text-align: center; border-radius: 50%; }
+.pin.number::before,.pin.number::after { display:none; }
+.road { font-size: 12px; color: #284e4b; text-shadow: 0 0 2px white, 1px 1px white, -1px -1px white; letter-spacing: 2px; }
+.stamp, #north { position: absolute; font-weight: 600; font-size: .8rem; color: #4f736b; }
+.stamp { left: 16px; top: 12px; padding: 4px 8px; border-radius: 5px; background: #edf5f0dc; }
+#north { top: 14px; right: 18px; width: 34px; text-align: center; line-height: 1.1; color: #1b6058; }
+#north span { display: block; font-size: 12px; }
+.controls { justify-content: center; flex-wrap: wrap; padding: 10px; }
+.controls button, #picks button, select {
+    border: 1px solid #d2e2db;
+    border-radius: 9px;
+    min-height: 39px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: .91rem;
+}
+.controls button:nth-child(-n+4) { font-size: 1.32rem; padding: 2px 11px; min-width: 42px; }
+.controls button:disabled { opacity: .4; cursor: default; }
+#hint { text-align: center; margin: 0 14px 16px; font-size: .85rem; color: #48685d; }
+aside { display: flex; flex-direction: column; gap: 18px; padding: 24px; border-left: 1px solid #d5e2db; }
+h2, h3 { font-size: 1.15rem; margin: 0; }
+select { width: 130px; max-width: 60%; }
+#picks, #links, #sources, #jump { flex-wrap: wrap; }
+#picks button { font-weight: 500; padding: 6px 10px; }
+#info { border-top: 1px solid #dbe6e1; padding-top: 20px; }
+#info h3 { color: #00635b; }
+#description { line-height: 1.8; margin: 10px 0; }
+#links a, #sources a { font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; padding: 4px 0; }
+#scope { padding: 14px; background: #fcf6e8; color: #6a532f; margin: auto 0 0; border-radius: 10px; font-size: .88rem; }
+#jump { margin: 20px 0; gap: 12px; }
+#jump a { flex: 1; min-width: 125px; border: 1px solid #dbe6e1; border-radius: 12px; background: white; padding: 13px 17px; font-weight: 600; }
+#jump a::after { content: '↗'; float: right; }
+#jump a:hover { background: #e5f2eb; color: #174d44; }
+.evidence { color: var(--text-light); font-size: .94rem; }
+.evidence p { margin: 6px 0; }
+#sources { column-gap: 22px; }
+@media (max-width: 920px) {
+    .viewer { grid-template-columns: minmax(0,1fr); }
+    aside { padding: 18px; border: none; border-top: 1px solid #d5e2db; gap: 12px; }
+    #stage { min-height: min(65vh, 88vw); }
+    #info { padding-top: 12px; }
+}
+@media (max-width: 570px) {
+    .travel { font-size: .85rem; }
+    .switcher { width: 100%; }
+    .switcher button { flex: 1; padding-inline: 8px; }
+    #address { font-size: .88rem; }
+    .topline { margin-bottom: 10px; }
+    #stage { min-height: clamp(306px, 94vw, 460px); }
+    .pin { padding: 5px; font-size: 11px; }
+    .pin.number { font-size: 10px; padding: 3px; min-width: 16px; }
+    .stamp { font-size: .7rem; left: 7px; top: 6px; }
+    #north { top: 6px; right: 6px; }
+    .controls { padding: 5px 4px; gap: 4px; }
+    .controls button, .controls button:nth-child(-n+4) { min-width: 32px; padding: 2px 6px; }
+    .controls button { font-size: .8rem; }
+    #hint { font-size: .77rem; margin: 6px 14px 12px; }
+    #picks button { font-size: .85rem; }
+    #jump a { padding: 10px 12px; }
+    #jump { gap: 8px; }
+}

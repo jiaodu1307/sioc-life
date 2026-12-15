@@ -127,3 +127,26 @@ footer.container { background: transparent; margin-top: 46px; padding-block: 40p
     .hero { padding-inline: 14px; }
     .link-item { padding: 10px; }
 }
+.guide-heading, .guide-heading nav { display: flex; align-items: center; gap: 10px; }
+.guide-heading { justify-content: space-between; margin: 31px 0 16px; }
+.guide-heading h2 { margin: 0; }
+.guide-heading a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .93rem;
+    font-weight: 600;
+    border-radius: 10px;
+    background: #e2f1eb;
+    padding: 8px 14px;
+}
+.guide-heading a::after { content: '↗'; }
+.guide-heading a:hover { color: white; background: #006d66; }
+@media (max-width: 570px) {
+    .guide-heading { margin: 22px 0 12px; }
+    .guide-heading nav { gap: 6px; }
+    .guide-heading a { font-size: .8rem; padding: 8px; gap: 3px; }
+}
+@media (max-width: 350px) {
+    .guide-heading a::after { display: none; }
+}

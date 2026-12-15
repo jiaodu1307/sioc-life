@@ -4,10 +4,12 @@
 
 ## 网站内容
 
-- 住宿指南：所内外各类宿舍的详细信息
-- 餐饮攻略：周边餐饮推荐
-- 交通出行：交通指南
-- 娱乐休闲：周边娱乐场所
+- [双园区 3D 导览](life/campus.html) 可点选楼栋、查看俯视图，并跳转到餐饮、活动、住宿与交通攻略。
+- [住宿指南](life/accommodation.html) 收录所内外房型和实拍。
+- [餐饮攻略](life/food.html) 可按园区、楼号、路名或菜品搜索，另列缺少近期确认的往届推荐。
+- [交通出行](life/transportation.html) 提供到所、跨园区和去蓝湾天地的出行参考。
+- [休闲运动](life/entertainment.html) 介绍运动场地和活动报名渠道。
+- [文献检索与传递](study/resources.html#library) 提供馆藏查询、数据库和文献传递入口。
 - [课程资料](study/courses.html) 支持按教师、课程简称与资源名搜索，筛选条件可以用网址分享。
 - [学业清单与模板](study/resources.html) 收录开题、中期、转博与毕业清单，以及课程、组会和计算实验记录模板。勾选项仅保存在访问者浏览器中。
 - [猫猫图鉴](life/cats.html) 与 [临港图集](life/lingang.html) 点击缩略图查看原图。
@@ -42,7 +44,7 @@ python -m http.server
 - 在 `assets/data/courses.json` 中编辑 `compulsory` 或 `elective`。同一门课程的多个文件放进同一个 `resources` 数组。条目使用 `text` 和 `link`，网盘链接另加 `"isExternal": true`。没有公开资料时留空数组，勿填 `#`。简称可填在课程的 `aliases` 数组中。
 - Git LFS 保存的大文件在 Pages 上可能只返回百余字节的指针。当前物理有机化学（A）使用 GitHub 的原始媒体链接。更换文件后请核对实际下载大小和文件类型。
 - 空白 Markdown 模板放在 `study/templates/`，在 `study/resources.html` 中增加带 `download` 的链接。保留仓库根目录 `.nojekyll`，让 GitHub Pages 按原文件提供下载。
-- 首页从课程和宿舍 JSON 自动读取条目。新增学业主题时，在 `assets/js/index.js` 中补上关键词和锚点。清单勾选状态按复选框的 ID 保存，改文字时尽量保留原 ID。
+- 首页从课程、餐饮和宿舍 JSON 自动读取条目。新增学业主题时，在 `assets/js/index.js` 中补上关键词和锚点。清单勾选状态按复选框的 ID 保存，改文字时尽量保留原 ID。
 - 只提交可公开分享的内容。优先链接研究生部的表格和当期通知。请勿提交未获授权的课件、试题、软件、填好的表格、实验数据、私人路径或联系方式。
 
 ### 图片
@@ -70,22 +72,33 @@ python -m http.server
 }
 ```
 
-### 饮食攻略 (food.html)
-编辑 `assets/data/food.json` 添加新餐饮条目。格式如下：
+### 餐饮攻略
+
+每个地点在 `assets/data/food.json` 中占一项。下面是临港食堂的精简示例。
 
 ```json
 {
-  "name": "餐饮名称",
-  "category": "所内", 
-  "tags": ["标签1", "标签2"],
-  "price": "价格范围",
-  "distance": "距离描述",
-  "image": "../assets/images/food/餐饮照片.jpg",
-  "shortReview": "简短评价",
-  "mapUrl": "地图链接（可选）"
+  "campus": "lingang",
+  "category": "所内",
+  "name": "2 号楼食堂",
+  "tags": ["食堂"],
+  "address": "奉贤区平峰路90号 · 2号楼",
+  "shortReview": "首年计划先启用一楼，开放情况以当日通知为准。",
+  "place": 2,
+  "source": "所方公告（2026 年 7 月）",
+  "sourceUrl": "https://sioc.cas.cn/news/tzgg/202607/t20260702_8237169.html"
 }
 ```
-注：
-- `category` 可选值："所内" 或 "所外"
-- 没有实拍时省略图片字段，页面会只显示文字。
-- 如果是多张图片，可以使用 `"images": ["path1.jpg", "path2.jpg"]` 替代 `"image"` 字段。
+
+- `campus` 使用 `fenglin` 或 `lingang`，`category` 使用“所内”或“所外”。
+- 园区内可用 `place` 关联模型中的建筑编号。周边店铺用 `mapQuery` 指定包含城市、店名和分店的地图搜索词，或用 `mapUrl` 提供地图链接。
+- 尽量同时填入 `source` 和 `sourceUrl`。只有往届记录、缺少近期营业依据的店铺加上 `"historical": true`。旧价格填在 `pastPrice` 中。
+- 图片可选，单张用 `image`，多张用 `images` 数组。请使用相对于 `life/food.html` 的路径。
+- 更改后用首页搜店名，检查园区筛选与分享链接，并更新餐饮页的整理日期。
+
+### 园区模型
+
+- `assets/js/campus-data.js` 保存两套园区数据。每栋楼的 `blocks` 参数依次为编号、平面横纵坐标、宽、深、示意层数和外观样式。同一编号可以有多个楼体。编号只在本园区内有效，未确认楼号的建筑可通过 `title` 指定显示名。
+- `places` 保存地点说明和参考链接，`sources` 保存园区资料来源。临港参考现场导览牌，枫林仅表达部分地标及已知的相邻关系。补全楼位和用途时请一并更新依据，避免将规划状态写成已开放。
+- `campus-model.js` 生成几何模型，`campus-renderer.js` 实现 WebGL 和无 WebGL 时的绘制，`campus.js` 处理交互和分享链接。无需安装 3D 库或构建工具。
+- 启动本地 HTTP 服务后可打开 `life/campus.html?campus=lingang&place=2` 和 `life/campus.html?campus=fenglin&place=7` 检查楼栋高亮、标注、俯视和关联链接。

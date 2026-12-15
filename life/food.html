@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="上海有机所枫林与临港园区的食堂、咖啡、快餐和聚餐去处。按园区、地名或菜品筛选，查看位置和资料出处。">
     <title>餐饮攻略 - SIOC生活指南</title>
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
@@ -17,28 +18,55 @@
                 返回首页
             </a>
             <h1>餐饮攻略</h1>
-            <div style="width: 80px;"></div> <!-- Spacer for balance -->
+            <a class="to-comments" href="#discuss">补充推荐 ↓</a>
         </div>
     </header>
 
     <main class="container">
-        <div class="tips">
-            以下是徐汇园区及周边的就餐体验，价格和营业情况以现场为准。欢迎补充新发现。
+        <section class="food-intro" aria-labelledby="intro-title">
+            <h2 id="intro-title">今天去哪儿吃？</h2>
+            <p>枫林先看 7 号楼，临港先看 2 号楼。想换个口味，搜菜名或附近的路名。</p>
+            <nav aria-label="食堂位置和就餐交通">
+                <a href="campus.html?campus=fenglin&amp;place=7">枫林食堂 · 3D 示意 →</a>
+                <a href="campus.html?campus=lingang&amp;place=2">临港食堂 · 3D 示意 →</a>
+                <a href="transportation.html#blue-bay">去蓝湾天地怎么坐车 →</a>
+            </nav>
+        </section>
+
+        <div id="food-tools" role="search" hidden>
+            <div class="campus-options" role="group" aria-label="选择园区">
+                <button type="button" data-campus="all" aria-pressed="true">全部</button>
+                <button type="button" data-campus="fenglin" aria-pressed="false">枫林</button>
+                <button type="button" data-campus="lingang" aria-pressed="false">临港</button>
+            </div>
+            <label class="food-search">
+                <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input id="food-search" type="search" maxlength="80" placeholder="搜店名、菜品、路名或楼号" aria-label="搜索店名、菜品、路名或楼号">
+            </label>
         </div>
+        <div class="food-summary">
+            <span id="food-count" role="status">正在加载餐饮信息…</span>
+            <button type="button" id="food-reset" hidden>清空筛选</button>
+        </div>
+        <noscript>请启用 JavaScript 查看全部地点，或通过上方链接查找食堂。</noscript>
 
-        <section class="food-section" id="internal-food">
-            <h2 class="section-title">所内就餐</h2>
-            <p style="font-size: 1.05rem; color: var(--text-light); margin-bottom: 1.5rem;">七号楼二楼、三楼和植生所食堂都可以刷有机所饭卡。没带卡时，可以试试在微信一卡通小程序里打开付款码。</p>
+        <section class="food-group" id="internal-food" hidden>
+            <h2>园区就餐</h2>
             <div class="food-grid"></div>
         </section>
-
-        <section class="food-section" id="external-food">
-            <h2 class="section-title">所外吃饭</h2>
+        <section class="food-group" id="external-food" hidden>
+            <h2>园区周边</h2>
             <div class="food-grid"></div>
         </section>
+        <section class="food-group" id="past-food" hidden>
+            <h2>往届同学的推荐</h2>
+            <p>这些店的地址或营业情况缺少近期确认，专程过去前先在地图里查一下。</p>
+            <div class="food-grid"></div>
+        </section>
+        <p class="food-note"><time datetime="2026-12-15">2026 年 12 月 15 日</time> 整理。出处可查地点或相关报道，窗口、菜单、价格和营业时间以当天现场为准。地图链接按关键词搜索，请核对分店地址。</p>
 
         <!-- 评论与讨论区域 -->
-        <section class="comments-section">
+        <section class="comments-section" id="discuss">
             <div class="comments-container">
                 <h3 class="comments-title">💬 评论与讨论</h3>
                 <div id="giscus-container">
@@ -59,8 +87,8 @@
                     </script>
                 </div>
                 <div class="comments-info">
-                    <p>🍜 推荐好吃的餐厅、分享用餐体验或补充餐饮信息</p>
-                    <p>💡 需要GitHub账号登录才能评论</p>
+                    <p>欢迎补充园区、店名、位置和到店月份，方便大家核对。</p>
+                    <p>登录 GitHub 后即可评论。</p>
                 </div>
             </div>
         </section>

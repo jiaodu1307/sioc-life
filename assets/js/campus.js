@@ -1,0 +1,224 @@
+import { sites } from './campus-data.js';
+import { buildModel } from './campus-model.js';
+import { camera, createRenderer } from './campus-renderer.js';
+
+const byId = id => document.getElementById(id);
+const canvas = byId('model');
+let renderer = createRenderer(canvas);
+const params = new URLSearchParams(location.search);
+const view = {};
+let site, key, selected, geometry, markers, pending;
+const clamp = (n,min,max) => Math.min(max,Math.max(min,n));
+const nameOf = id => site.places[id]?.title || id + ' 号楼';
+const pointers = new Map();
+
+function linkList(target, items) {
+    byId(target).replaceChildren(...items.map(([text, href]) => {
+        const a = document.createElement('a');
+        a.href = href;
+        a.textContent = text + ' ↗';
+        if (href.startsWith('https:') || href.endsWith('.jpg')) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+        }
+        return a;
+    }));
+}
+
+function reset() {
+    Object.assign(view, {yaw: -.47, pitch: .74, zoom: 1, x: 0, y: 0});
+    requestDraw();
+}
+
+function selectPlace(id, recenter = false) {
+    selected = site.blocks.some(block => block[0] === id) ? id : 0;
+    const place = site.places[selected];
+    const label = selected ? nameOf(selected) : site.name;
+    byId('buildings').value = selected;
+    byId('place-title').textContent = label + (place && !place.title ? ' · ' + place.name : '');
+    byId('description').textContent = selected ? place?.text ||
+        '现场导览牌标有这个楼号。楼宇用途和启用情况尚未核实，请以现场标识或接待通知为准。' : site.intro;
+    linkList('links', place?.links || (selected ? [site.sources[0]] : [['到达与换乘','transportation.html#'+key],site.sources[0]]));
+    document.querySelectorAll('#picks button').forEach(btn => btn.setAttribute('aria-pressed', Number(btn.dataset.id) === selected));
+    const url = new URL(location.href);
+    url.searchParams.set('campus', key);
+    if (selected) url.searchParams.set('place', selected);
+    else url.searchParams.delete('place');
+    history.replaceState(null, '', url);
+    if (recenter) { view.x=0; view.y=0; view.zoom=1; }
+    requestDraw();
+}
+
+function showSite(nextKey, initial = 0) {
+    key = nextKey;
+    site = sites[key];
+    geometry = buildModel(site);
+    reset();
+    document.querySelectorAll('[data-site]').forEach(btn => btn.setAttribute('aria-pressed',btn.dataset.site===key));
+    byId('address').textContent = site.address + ' · 交通 →';
+    byId('address').href = 'transportation.html#' + key;
+    byId('north').hidden = key!=='lingang';
+    byId('dining').href = 'food.html?campus=' + key;
+    byId('sports').href = 'entertainment.html#' + key;
+    byId('dorm').href = key==='lingang' ? 'accommodation.html#outside-g' : 'accommodation.html#inside-a';
+    byId('gallery').href = key==='lingang' ? 'lingang.html' : 'https://sioc.cas.cn/about/yq/';
+    byId('gallery').textContent = key==='lingang' ? '临港图集' : '官网园区风貌';
+    byId('scope').textContent = site.summary;
+    byId('basis').textContent = site.note;
+    linkList('sources', site.sources);
+    byId('labels').replaceChildren();
+    byId('picks').replaceChildren();
+    byId('buildings').replaceChildren(new Option('查看全园', '0'));
+    markers = [];
+    const ids = [...new Set(site.blocks.map(b=>b[0]))].sort((a,b)=>a-b);
+    for (const id of ids) {
+        const place = site.places[id];
+        const [,x,y,,,levels] = site.blocks.find(b=>b[0]===id);
+        byId('buildings').add(new Option(nameOf(id),id));
+        const el = document.createElement('span');
+        const title = place?.short || nameOf(id);
+        if (place) {
+            const button = document.createElement('button');
+            button.textContent = title;
+            button.dataset.id = id;
+            button.onclick = () => selectPlace(id,true);
+            byId('picks').append(button);
+        }
+        el.title = title;
+        el.className = 'pin';
+        el.onclick = () => selectPlace(id);
+        byId('labels').append(el);
+        markers.push({id,el,x,y,z:levels*4.15+3,place});
+    }
+    for (const [title,x,y] of site.roads) {
+        const el = document.createElement('span');
+        el.textContent = title;
+        el.className = 'road';
+        byId('labels').append(el);
+        markers.push({id:null,el,x,y,z:0});
+    }
+    selectPlace(initial);
+}
+
+function drawLabels(cam) {
+    if (byId('labels').hidden) return;
+    const tiny = cam.width < 540;
+    const used = [];
+    const diningId = key==='lingang' ? 2 : 7;
+    const priority = m=> m.id===selected ? 5 : m.id===diningId ? 4 : m.place ? 3 : m.id===null ? 2 : 1;
+    const ordered = [...markers].sort((a,b)=>priority(b)-priority(a));
+    for (const m of ordered) {
+        const {el,id,place}=m;
+        const active = id===selected;
+        const number = !!id && !place && !active;
+        if (id) {
+            const short = place?.short || String(id);
+            const name = active ? (place?.title || (place ? id+' · '+short : nameOf(id))) :
+                (tiny || place?.title || !place || short.includes('号楼') ? short : id+' · '+short);
+            if(el.textContent!==name) el.textContent=name;
+            el.classList.toggle('active',active);
+            el.classList.toggle('number',number);
+        }
+        const [px,py]=cam.screen(m.x,m.y,m.z);
+        const y=py-(id && !number ? 23:0);
+        const w=(tiny?11:13)*el.textContent.replace(/[0-9 ·]{2}/g,'x').length+(number?5:14);
+        const h=number?18:25;
+        const box=[px-w/2,y-h/2,px+w/2,y+h/2];
+        const overlap=used.some(([a,b,c,d])=> box[0]<c+3 && box[2]>a-3 && box[1]<d+3 && box[3]>b-3);
+        el.hidden = !active && (overlap || box[0]<0 || box[2]>cam.width || box[1]<0 || box[3]>cam.height);
+        if (!el.hidden) {
+            used.push(box);
+            el.style.transform = `translate(${px}px,${y}px) translate(-50%,-50%)`;
+        }
+    }
+}
+
+function draw() {
+    pending = false;
+    const width=canvas.clientWidth, height=canvas.clientHeight;
+    if (!width || !height) return;
+    const cam=camera(view,width,height,site);
+    renderer.render(geometry,cam,selected);
+    drawLabels(cam);
+    byId('north').style.transform='rotate('+view.yaw+'rad)';
+    byId('plan').setAttribute('aria-pressed',view.pitch===Math.PI/2);
+    byId('out').disabled=view.zoom<=.72;
+    byId('in').disabled=view.zoom>=3.6;
+}
+function requestDraw() {
+    if (!pending) { pending=true; requestAnimationFrame(draw); }
+}
+function orbit(delta,tilt) {
+    view.yaw+=delta;
+    view.pitch=clamp(view.pitch+tilt,.36,Math.PI/2);
+    requestDraw();
+}
+function shift(x,y) {
+    const limit=(view.zoom-.6)*.5;
+    view.x=clamp(view.x+x,-canvas.clientWidth*limit,canvas.clientWidth*limit);
+    view.y=clamp(view.y+y,-canvas.clientHeight*limit,canvas.clientHeight*limit);
+    requestDraw();
+}
+function zoom(factor) {
+    view.zoom=clamp(view.zoom*factor,.72,3.6);
+    shift(0,0);
+}
+byId('left').onclick=()=>orbit(-Math.PI/8,0);
+byId('right').onclick=()=>orbit(Math.PI/8,0);
+byId('in').onclick=()=>zoom(1.25);
+byId('out').onclick=()=>zoom(.8);
+byId('plan').onclick=()=>{
+    const aerial = view.pitch===Math.PI/2;
+    reset();
+    if (!aerial) { view.yaw=0; view.pitch=Math.PI/2; }
+};
+byId('toggle').onclick=()=>{
+    const layer=byId('labels');
+    layer.hidden=!layer.hidden;
+    byId('toggle').setAttribute('aria-pressed',!layer.hidden);
+    requestDraw();
+};
+byId('reset').onclick=()=>{ reset(); selectPlace(0); };
+byId('buildings').onchange=e=>selectPlace(Number(e.target.value),true);
+document.querySelectorAll('[data-site]').forEach(btn=>btn.onclick=()=>showSite(btn.dataset.site));
+canvas.addEventListener('wheel',e=>{
+    if(e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    zoom(Math.exp(-clamp(e.deltaY,-180,180)*.0016));
+},{passive:false});
+canvas.addEventListener('keydown',e=>{
+    const actions = {ArrowLeft:()=>orbit(-.16,0),ArrowRight:()=>orbit(.16,0),ArrowUp:()=>orbit(0,.12),
+        ArrowDown:()=>orbit(0,-.12),'+':()=>zoom(1.2),'=':()=>zoom(1.2),'-':()=>zoom(1/1.2),Home:reset,Escape:()=>selectPlace(0)};
+    if (Object.hasOwn(actions,e.key)) { e.preventDefault();actions[e.key](); }
+});
+
+let tap;
+canvas.addEventListener('pointerdown',e=>{
+    if (e.button!==0 || pointers.size>=2) return;
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId,[e.clientX,e.clientY]);
+    tap=pointers.size===1 ? [e.clientX,e.clientY] : null;
+});
+canvas.addEventListener('pointermove',e=>{
+    if (!pointers.has(e.pointerId)) return;
+    const [x,y]=pointers.get(e.pointerId);
+    const dx=e.clientX-x,dy=e.clientY-y;
+    if(tap && Math.hypot(tap[0]-e.clientX,tap[1]-e.clientY)>4) tap=null;
+    if (pointers.size===2) {
+        const [a,b]=[...pointers].find(([id])=>id!==e.pointerId)[1];
+        zoom(Math.hypot(e.clientX-a,e.clientY-b)/Math.max(1,Math.hypot(x-a,y-b)));
+        shift(dx/2,dy/2);
+    } else if(e.shiftKey) shift(dx,dy);
+    else orbit(-dx*.008,dy*.006);
+    pointers.set(e.pointerId,[e.clientX,e.clientY]);
+});
+canvas.addEventListener('pointerup',e=>{
+    if(!pointers.delete(e.pointerId)) return;
+    if(tap) selectPlace(renderer.pick(e.clientX,e.clientY));
+    tap=null;
+});
+canvas.addEventListener('lostpointercapture',e=>{pointers.delete(e.pointerId);tap=null;});
+canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
+canvas.addEventListener('webglcontextrestored',()=>{renderer=createRenderer(canvas);requestDraw();});
+showSite(params.get('campus')==='fenglin'?'fenglin':'lingang',Number(params.get('place')));
+new ResizeObserver(requestDraw).observe(canvas);

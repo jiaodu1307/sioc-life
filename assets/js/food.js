@@ -40,53 +40,134 @@ function foodGallery(name, images) {
     return media;
 }
 
-function foodCard(item) {
+const campusNames = { fenglin: '枫林', lingang: '临港' };
+const tools = document.querySelector('#food-tools');
+const search = document.querySelector('#food-search');
+const summary = document.querySelector('#food-count');
+const reset = document.querySelector('#food-reset');
+const filters = tools.querySelectorAll('[data-campus]');
+const groups = document.querySelectorAll('.food-group');
+const initial = new URLSearchParams(location.search).get('campus');
+let campus = Object.hasOwn(campusNames, initial) ? initial : 'all';
+const cards = [];
+
+function normalize(value) {
+    return value.normalize('NFKC').toLowerCase()
+        .replace(/二号楼/g, '2号楼').replace(/七号楼/g, '7号楼')
+        .replace(/[()\s·-]/g, '');
+}
+
+function externalLink(label, url) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = label + ' ↗';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+}
+
+function addFood(item) {
     const card = document.createElement('article');
     card.className = 'food-card';
     card.innerHTML = `
         <div class="food-card__content">
-            <h3 class="food-card__title"></h3>
             <div class="food-card__tags"></div>
+            <h3 class="food-card__title"></h3>
+            <p class="food-card__address"></p>
             <p class="food-card__review"></p>
-            <div class="food-card__meta"></div>
+            <div class="food-card__links"></div>
         </div>`;
     const content = card.querySelector('.food-card__content');
-    content.querySelector('h3').textContent = item.name;
-    content.querySelector('p').textContent = item.shortReview;
-    for (const tag of item.tags || []) {
+    const campusName = campusNames[item.campus];
+    for (const tag of [campusName, ...item.tags]) {
         const label = document.createElement('span');
-        label.className = 'tag';
         label.textContent = tag;
         content.querySelector('.food-card__tags').append(label);
     }
-    content.querySelector('.food-card__meta').textContent = [item.price, item.distance].filter(Boolean).join(' · ');
-    if (/^https?:\/\//i.test(item.mapUrl)) {
-        const map = document.createElement('a');
-        map.href = item.mapUrl;
-        map.textContent = '查看地图 ↗';
-        map.target = '_blank';
-        map.rel = 'noopener noreferrer';
-        content.append(map);
+    content.querySelector('h3').textContent = item.name;
+    content.querySelector('.food-card__address').textContent = item.address;
+    content.querySelector('.food-card__review').textContent = item.shortReview;
+    if (item.pastPrice) {
+        const price = document.createElement('span');
+        price.className = 'food-price';
+        price.textContent = '往届参考价 ' + item.pastPrice;
+        content.querySelector('.food-card__tags').append(price);
     }
+    const links = content.querySelector('.food-card__links');
+    if (item.place) {
+        const guide = document.createElement('a');
+        guide.href = 'campus.html?campus=' + item.campus + '&place=' + item.place;
+        guide.textContent = '3D 示意 →';
+        links.append(guide);
+    } else {
+        const map = new URL('https://uri.amap.com/search');
+        map.searchParams.set('city', '310000');
+        map.searchParams.set('keyword', item.mapQuery || item.name);
+        map.searchParams.set('src', 'sioc-life');
+        links.append(externalLink('高德地图', item.mapUrl || map.href));
+    }
+    if (item.sourceUrl) links.append(externalLink(item.source, item.sourceUrl));
+
     const images = item.images?.length ? item.images : item.image ? [item.image] : [];
     if (images.length) card.prepend(foodGallery(item.name, images));
-    return card;
+    const group = item.historical ? 'past-food' : item.category === '所内' ? 'internal-food' : 'external-food';
+    document.getElementById(group).querySelector('.food-grid').append(card);
+    const text = [campusName, item.category, item.name, item.address, item.mapQuery, item.shortReview, ...item.tags];
+    if (item.category === '所内' && item.name.includes('食堂')) text.push(campusName + '食堂');
+    cards.push({ card, campus: item.campus, name: normalize(item.name), text: normalize(text.join('|')) });
 }
 
-fetch('../assets/data/food.json')
-    .then(response => {
+function updateFood() {
+    const query = search.value.trim();
+    const terms = query.split(/\s+/).map(normalize);
+    const exactName = normalize(query);
+    const inCampus = entry => campus === 'all' || entry.campus === campus;
+    const exact = cards.some(entry => inCampus(entry) && entry.name === exactName);
+    let count = 0;
+    for (const entry of cards) {
+        entry.card.hidden = !inCampus(entry) ||
+            (exact ? entry.name !== exactName : !terms.every(term => entry.text.includes(term)));
+        if (!entry.card.hidden) count++;
+    }
+    groups.forEach(group => { group.hidden = !group.querySelector('.food-card:not([hidden])'); });
+    filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.campus === campus));
+    reset.hidden = !query && campus === 'all';
+    summary.textContent = count ? (campusNames[campus] || '两个园区') + ' · ' + count + ' 条推荐' :
+        '没有匹配的地点，试试其他园区或更短的关键词。';
+    const url = new URL(location.href);
+    if (campus === 'all') url.searchParams.delete('campus');
+    else url.searchParams.set('campus', campus);
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    if (url.href !== location.href) history.replaceState(null, '', url);
+}
+
+async function loadFood() {
+    try {
+        const response = await fetch('../assets/data/food.json');
         if (!response.ok) throw new Error('HTTP ' + response.status);
-        return response.json();
-    })
-    .then(items => {
-        for (const [id, category] of [['internal-food', '所内'], ['external-food', '所外']]) {
-            const cards = items.filter(item => item.category === category).map(foodCard);
-            document.querySelector('#' + id + ' .food-grid').replaceChildren(...cards);
-        }
-    })
-    .catch(error => {
+        const items = await response.json();
+        items.forEach(addFood);
+    } catch (error) {
         console.error('加载餐饮信息失败', error);
-        document.querySelectorAll('.food-grid').forEach(grid => {
-            grid.textContent = '餐饮信息暂时无法加载，请稍后刷新。';
-        });
+        summary.textContent = '暂时无法加载餐饮信息，请稍后刷新。';
+        return;
+    }
+    search.value = new URLSearchParams(location.search).get('q') || '';
+    search.addEventListener('input', updateFood);
+    filters.forEach(button => button.addEventListener('click', () => {
+        campus = button.dataset.campus;
+        updateFood();
+    }));
+    reset.addEventListener('click', () => {
+        campus = 'all';
+        search.value = '';
+        updateFood();
+        search.focus();
     });
+    tools.hidden = false;
+    updateFood();
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
+loadFood();

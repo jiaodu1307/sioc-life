@@ -7,6 +7,25 @@
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/comments.css">
+    <style>
+        .activity-nav { display: flex; gap: 8px 20px; flex-wrap: wrap; margin-bottom: 20px; }
+        .activity-nav a { font-weight: 600; }
+        .section-card a { text-decoration: underline; text-underline-offset: 4px; }
+        .section-card:hover { transform: none; box-shadow: var(--shadow-md); }
+        .section-card li { padding: 12px 0; }
+        .activity-layout { display: grid; grid-template-columns: minmax(230px, .7fr) 1.3fr; align-items: center; gap: 24px; }
+        .activity-layout img { width: 100%; height: auto; border-radius: 12px; display: block; }
+        .activity-layout p { margin-top: 0; }
+        details { margin-top: 15px; }
+        summary { cursor: pointer; color: var(--primary-color); }
+        .checked { color: var(--text-light); font-size: .9rem; }
+        @media(max-width:720px) {
+            .activity-layout { grid-template-columns: 1fr; gap: 14px; }
+            .activity-nav { font-size: .89rem; gap: 8px 12px; }
+            .section-card { padding: 18px; }
+            .section-title { font-size: 1.25rem; }
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -21,45 +40,45 @@
     </header>
 
     <main class="container">
-        <p class="tips">以下是徐汇园区的往届体验，活动、开放时间和价格请以当期通知或场馆公示为准。</p>
-        <div class="section-card">
-            <h2 class="section-title">各类活动</h2>
+        <nav class="activity-nav" aria-label="按园区查看">
+            <a href="#fenglin">枫林运动场地</a>
+            <a href="#lingang">临港运动与周末</a>
+            <a href="#events">活动与报名</a>
+        </nav>
+        <section class="section-card" id="fenglin">
+            <h2 class="section-title">枫林 · 下班后去运动</h2>
+            <p>球场、健身房和活动室的位置来自往届同学记录，进入前先看场地的开放安排。</p>
             <ul class="section-list">
-                <li><strong>周末影院:</strong> 君谋楼报告厅 (若无其他安排)，每周五晚 17:45，不定期有零食抽奖。详情关注公众号: SIOC研究生会。</li>
-                <li><strong>桌游/微醺:</strong> 地点在iFuture科学咖 (太原路258号)，每周五上海分院各所轮流组织活动，不限酒水（一般是啤酒和饮料）报名可领一杯鸡尾酒，可关注上海分院公众号报名。</li>
-                <li><strong>手工坊:</strong> 制作手工，如不织布/手绘等，无需自己准备材料。每学期一至两次，可关注有机所研究生会公众号。</li>
-                <li><strong>篮球/王者等比赛:</strong> 各类项目的比赛，每年一次，可关注有机所研究生会公众号。</li>
-                <li><strong>植物培育活动:</strong> 领取植物，种植属于自己的花！每年一次，一般在上半年，可关注有机所研究生会公众号。</li>
-                <li><strong>定向越野:</strong> 每年一次，一般在下半年，可关注有机所研究生会公众号。</li>
-                <li><strong>新生晚会/青春赛歌会/毕业歌会:</strong> 每年一次，分别在上半学期9-10月，下半学期4-5月，下半学期6月。</li>
-                <li><strong>爵士舞/瑜伽/尊巴舞:</strong> 每学期一次，一般是学期初报名，可关注有机所研究生会公众号了解报名信息。</li>
+                <li><strong>篮球</strong>　同学常去 5 号和 7 号楼之间的室外球场。<a href="campus.html?campus=fenglin">看园区示意图 →</a></li>
+                <li><strong>跑步与力量训练</strong>　所公寓六楼曾配有跑步机和力量训练器材，先确认使用资格和开放时段。</li>
+                <li><strong>乒乓球与羽毛球</strong>　往届同学在君谋楼二楼打过球，室内高度有限。多功能厅有其他安排时，可先查下方场馆。</li>
+                <li><strong>游泳与羽毛球</strong>　<a href="https://gaode.com/place/B001524450">徐汇游泳馆 ↗</a>在枫林路 329 号。预约时核对泳池开放时段、羽毛球场次和收费，别和上海游泳馆混淆。</li>
             </ul>
-        </div>
-
-        <div class="section-card">
-            <h2 class="section-title">所内运动</h2>
+            <details><summary>更多往届去处</summary>
+                <p>同学也提到过复旦枫林校区游泳馆、上海游泳馆，以及斜土社区市民健身驿站。校外人员能否进场、是否需预约和优惠券使用条件，请向场馆核实。</p>
+            </details>
+        </section>
+        <section class="section-card" id="lingang">
+            <h2 class="section-title">临港 · 球馆、活动室和周末去处</h2>
+            <div class="activity-layout">
+                <a href="lingang.html#court"><img loading="lazy" width="760" height="570" src="../assets/images/thumbs/lingang/IMG_20260306_122558.webp" alt="临港园区室内球馆，点此查看园区实拍"></a>
+                <div>
+                    <p><strong>想约球</strong>　<a href="campus.html?campus=lingang&amp;place=2">2 号楼综合服务中心</a>有室内球馆。先确认场地开放通知、球类项目、借用规则和自带装备。<a href="https://www.10100.com/article/65241543">建设方球馆介绍 ↗</a></p>
+                    <p><strong>想健身</strong>　所方曾介绍园区的<a href="https://sioc.cas.cn/djcx/cxwh/zbsh/202606/t20260615_8228764.html">健身活动室 ↗</a>。可先看<a href="lingang.html#studio">活动室实拍</a>，按现场开放安排使用。</p>
+                    <p><strong>想出门</strong>　去<a href="https://fx.shlingang.com/fx/ccrh/lglw/">蓝湾天地和云樱路商业街 ↗</a>逛街、补日用品，顺路<a href="food.html?campus=lingang">找家店吃饭</a>。晚归前要查好<a href="transportation.html#blue-bay">返程公交</a>。</p>
+                </div>
+            </div>
+        </section>
+        <section class="section-card" id="events">
+            <h2 class="section-title">哪里看活动和报名通知？</h2>
+            <p>报名先看<a href="../index.html#contact">研究生会公众号</a>和年级通知，核对所在园区、会场和报名截止时间。以下是往届活动，具体场次以新通知为准。</p>
             <ul class="section-list">
-                <li><strong>篮球场:</strong> 七号楼与五号楼之间，全场 (24年新装修)。</li>
-                <li><strong>健身房:</strong> 所公寓六楼，开放时间 17:00 - 21:00，设施基础 (跑步机、椭圆机等)。</li>
-                <li><strong>活动室:</strong> 君谋楼二楼，提供乒乓球和羽毛球场地 (羽毛球场地高度有限，仅供娱乐)。</li>
+                <li><strong>讲座</strong>　枫林论坛曾在<a href="https://sioc.cas.cn/yjsb/xywh/zxhd/202604/t20260424_8190947.html">君谋楼一楼报告厅 ↗</a>举办。临港有<a href="https://www.sioc.cas.cn/news/zhxw/202611/t20261130_8317707.html">临港讲坛和新生座谈 ↗</a>。学术会议可以查<a href="https://sioc.cas.cn/hzjl/">合作与交流栏目 ↗</a>。</li>
+                <li><strong>运动和文艺</strong>　<a href="https://sioc.cas.cn/yjsb/xywh/">研究生部校园生活 ↗</a>收录了拔河、篮球联赛、定向越野和青春赛歌会等活动，适合先了解有哪些项目。</li>
+                <li><strong>同学推荐</strong>　往届还有君谋楼周末影院、手工坊、植物培育、爵士舞、瑜伽、尊巴舞、新生晚会和毕业歌会。关注上海分院的活动通知，也可以找太原路 258 号 iFuture 科学咖的桌游活动。</li>
             </ul>
-        </div>
-
-        <div class="section-card">
-            <h2 class="section-title">所外运动</h2>
-            <ul class="section-list">
-                <li><strong>游泳:</strong>
-                    <ul style="margin-top: 0.5rem; padding-left: 1.5rem; list-style-type: circle;">
-                        <li>徐汇游泳馆 (植生所对面): 人多，卫生一般，较贵。</li>
-                        <li>复旦徐汇校区游泳馆 (枫林校区内): 人少，卫生较好，价格较便宜。</li>
-                        <li>上海游泳馆：55元次卡，微信搜索上海体育消费券领取20元优惠券，35元即可。</li>
-                    </ul>
-                </li>
-                <li><strong>羽毛球:</strong> 徐汇游泳馆内羽毛球馆 (植生所对面)，可在微信小程序预约。</li>
-                <li><strong>斜土社区市民健身驿站:</strong> 99元每月，其他可详见大众点评。</li>
-            </ul>
-        </div>
-
+        </section>
+        <p class="checked">2026 年 12 月 15 日整理。场地照片拍摄于 2026 年 3 月。</p>
     </main>
 
     <!-- 评论与讨论区域 -->
