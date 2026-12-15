@@ -5,8 +5,7 @@
     "tags": ["自选", "面食"],
     "price": "¥18–28",
     "distance": "所内",
-    "image": "../assets/images/food/placeholder.svg",
-    "shortReview": "选择多但口味一般；西北面食窗口不错。",
+    "shortReview": "选择多，口味一般。西北面食窗口不错。",
     "mapUrl": ""
   },
   {
@@ -16,10 +15,9 @@
     "price": "¥20–35",
     "distance": "所内",
     "images": [
-      "../assets/images/food/所食堂三楼面.jpg",
-      "../assets/images/food/placeholder.svg"
+      "../assets/images/food/所食堂三楼面.jpg"
     ],
-    "shortReview": "窗口丰富：次坞打面、烧腊、麻辣烫、砂锅。",
+    "shortReview": "有次坞打面、烧腊、麻辣烫和砂锅。",
     "mapUrl": ""
   },
   {
@@ -28,7 +26,6 @@
     "tags": ["自选", "面条"],
     "price": "¥18–28",
     "distance": "所内",
-    "image": "../assets/images/food/placeholder.svg",
     "shortReview": "自选为主，另有面条窗口。",
     "mapUrl": ""
   },
@@ -38,7 +35,6 @@
     "tags": ["咖啡", "小卖部"],
     "price": "¥10–30",
     "distance": "所内",
-    "image": "../assets/images/food/placeholder.svg",
     "shortReview": "饮料与面包零食，位置偏隐蔽，支持刷饭卡。",
     "mapUrl": ""
   },
@@ -48,7 +44,6 @@
     "tags": ["快餐", "汉堡"],
     "price": "¥25–45",
     "distance": "步行10–15分钟",
-    "image": "../assets/images/food/placeholder.svg",
     "shortReview": "斜土路门店，快捷稳定。",
     "mapUrl": ""
   },
@@ -58,7 +53,6 @@
     "tags": ["快餐", "炸鸡"],
     "price": "¥25–45",
     "distance": "地铁东安路站",
-    "image": "../assets/images/food/placeholder.svg",
     "shortReview": "站台层门店，交通方便。",
     "mapUrl": ""
   },
@@ -68,7 +62,6 @@
     "tags": ["家常菜", "性价比"],
     "price": "¥25–40",
     "distance": "步行5–8分钟",
-    "image": "../assets/images/food/placeholder.svg",
     "shortReview": "味道稳定，人均略高于食堂但还行。",
     "mapUrl": ""
   },
@@ -80,8 +73,7 @@
     "distance": "步行10–15分钟",
     "images": [
       "../assets/images/food/达美乐_1.jpg",
-      "../assets/images/food/达美乐_2.jpg",
-      "../assets/images/food/placeholder.svg"
+      "../assets/images/food/达美乐_2.jpg"
     ],
     "shortReview": "附近有门店，适合外卖或堂食。",
     "mapUrl": ""
@@ -92,7 +84,6 @@
     "tags": ["馄饨", "面食"],
     "price": "¥9–12",
     "distance": "步行3–5分钟",
-    "image": "../assets/images/food/placeholder.svg",
     "shortReview": "小馄饨性价比高，红色招牌。",
     "mapUrl": ""
   },
@@ -102,7 +93,6 @@
     "tags": ["米线", "牛肉"],
     "price": "¥20–35",
     "distance": "附近",
-    "image": "../assets/images/food/placeholder.svg",
     "shortReview": "千里香附近，生烫牛肉米线。",
     "mapUrl": ""
   },
@@ -112,7 +102,6 @@
     "tags": ["西餐", "意式"],
     "price": "¥30–60",
     "distance": "正大乐城",
-    "image": "../assets/images/food/placeholder.svg",
     "shortReview": "连锁意餐，平价。",
     "mapUrl": ""
   },
@@ -122,7 +111,6 @@
     "tags": ["小火锅"],
     "price": "¥40–70",
     "distance": "绿地缤纷城",
-    "image": "../assets/images/food/placeholder.svg",
     "shortReview": "商场内小火锅。",
     "mapUrl": ""
   },
@@ -132,7 +120,6 @@
     "tags": ["地锅鸡", "特色"],
     "price": "¥50–80",
     "distance": "天钥桥路",
-    "image": "../assets/images/food/placeholder.svg",
     "shortReview": "特色地锅鸡。",
     "mapUrl": ""
   }

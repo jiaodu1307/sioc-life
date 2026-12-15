@@ -38,42 +38,29 @@ function renderAccommodation(data) {
     renderDetailSections(data.inside, detailsContainer);
     renderDetailSections(data.outside, detailsContainer);
     
-    // Initialize animations for new elements
-    observeNewElements();
-}
-
-function observeNewElements() {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.fade-element:not(.visible)').forEach(el => observer.observe(el));
+    // Details are created after the request, so the initial URL fragment may not have a target yet.
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
 function renderOverviewGrid(items, container) {
     container.innerHTML = items.map(item => `
-        <div class="dorm-card" onclick="location.href='#${item.id}'">
+        <div class="dorm-card">
             <div class="image-gallery">
                 <div class="gallery-container">
                     ${item.images.map(img => `
                         <div class="gallery-item">
-                            <img src="${img}" alt="${item.name}">
+                            <img loading="lazy" src="${img}" alt="${item.name}">
                         </div>
                     `).join('')}
                 </div>
                 ${item.images.length > 1 ? `
                 <div class="gallery-nav">
-                    ${item.images.map((_, i) => `<span class="gallery-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
+                    ${item.images.map((_, i) => `<button type="button" aria-label="第 ${i + 1} 张照片" class="gallery-dot ${i === 0 ? 'active' : ''}"></button>`).join('')}
                 </div>
                 ` : ''}
             </div>
             <div class="dorm-info">
-                <h3 class="dorm-title">${item.name}</h3>
+                <h3 class="dorm-title"><a href="#${item.id}">${item.name}</a></h3>
                 <p class="dorm-details">${item.summary}</p>
             </div>
         </div>
@@ -84,7 +71,7 @@ function renderDetailSections(items, container) {
     items.forEach(item => {
         const section = document.createElement('section');
         section.id = item.id;
-        section.className = 'accommodation-section fade-element';
+        section.className = 'accommodation-section';
         
         const detailsHtml = Object.entries(item.details).map(([key, value]) => 
             `<p><strong>${key}：</strong>${value}</p>`
@@ -96,13 +83,13 @@ function renderDetailSections(items, container) {
                 <div class="gallery-container">
                     ${item.images.map(img => `
                         <div class="gallery-item">
-                            <img src="${img}" alt="${item.name}">
+                            <img loading="lazy" src="${img}" alt="${item.name}">
                         </div>
                     `).join('')}
                 </div>
                 ${item.images.length > 1 ? `
                 <div class="gallery-nav">
-                    ${item.images.map((_, i) => `<span class="gallery-dot ${i === 0 ? 'active' : ''}"></span>`).join('')}
+                    ${item.images.map((_, i) => `<button type="button" aria-label="第 ${i + 1} 张照片" class="gallery-dot ${i === 0 ? 'active' : ''}"></button>`).join('')}
                 </div>
                 ` : ''}
             </div>
@@ -121,7 +108,7 @@ function initGalleries() {
     document.body.addEventListener('click', (e) => {
         if (e.target.classList.contains('gallery-dot')) {
             e.preventDefault();
-            e.stopPropagation(); // Prevent card click event
+            e.stopPropagation();
             
             const dot = e.target;
             const nav = dot.parentElement;

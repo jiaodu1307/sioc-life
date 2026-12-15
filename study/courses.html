@@ -3,49 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="按课程、老师或资料名称搜索上海有机所往届专业必修课和选修课的复习资料。">
     <title>专业课程资料 - SIOC生活指南</title>
+    <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
+    <link rel="stylesheet" href="../assets/css/courses.css">
 </head>
-<body>
+<body class="course-page">
     <header>
         <div class="header-content">
             <a href="../index.html" class="back-link">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                 返回首页
             </a>
             <h1>专业课程资料</h1>
-            <div style="width: 80px;"></div>
+            <div aria-hidden="true"></div>
         </div>
     </header>
 
-    <main class="container">
-        <div class="announcement fade-element">
-            <p><strong>备注：</strong>PDF资料可正常下载。由于授课老师希望课件/试题不外传，部分上课课件和题目暂时无法在本网站下载，研一同学可在年级群内下载，药物所同学可添加有机所年级群下载或联系网页作者邮箱 hantaolin23@mails.ucas.ac.cn。</p>
+    <main class="container catalog">
+        <nav class="catalog-nav" aria-label="学业相关">
+            <p>往届资料，课表请看<a href="https://sioc.cas.cn/yjsb/tg/jxjw/" target="_blank" rel="noopener noreferrer">研究生部通知 ↗</a></p>
+            <a href="resources.html">学业清单与实验模板 →</a>
+        </nav>
+
+        <div id="course-tools" role="search" hidden>
+            <label class="course-search">
+                <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input id="course-search" type="search" placeholder="搜索课程、老师或资料名称" aria-label="搜索课程、老师或资料名称">
+            </label>
+            <div class="course-filters" role="group" aria-label="课程类型">
+                <button type="button" data-type="all" aria-pressed="true">全部</button>
+                <button type="button" data-type="compulsory" aria-pressed="false">必修</button>
+                <button type="button" data-type="elective" aria-pressed="false">选修</button>
+            </div>
         </div>
-        
-        <section class="section-card fade-element">
-            <h2 class="section-title">专业必修课程</h2>
-            <div class="course-content">
-                <ul id="compulsory-list" class="resource-list">
-                    <!-- Loaded by JS -->
-                    <li style="text-align: center;">加载中...</li>
-                </ul>
-            </div>
-        </section>
 
-        <section class="section-card fade-element">
-            <h2 class="section-title">专业选修课程</h2>
-            <div class="course-content">
-                <ul id="elective-list" class="resource-list">
-                    <!-- Loaded by JS -->
-                    <li style="text-align: center;">加载中...</li>
-                </ul>
-            </div>
-        </section>
+        <details class="course-note">
+            <summary>部分课件和试题不外传，如何获取？</summary>
+            <p>应授课老师要求，请勿外传未公开的课件和试题。研一同学请查看年级群，药物所同学可申请加入有机所年级群或<a href="mailto:hantaolin23@mails.ucas.ac.cn">给站长发邮件</a>。</p>
+        </details>
+
+        <div class="course-summary">
+            <span id="course-count" role="status"></span>
+            <button id="course-clear" type="button" hidden>清空筛选</button>
+        </div>
+        <noscript>请启用 JavaScript 后刷新页面以加载课程。</noscript>
+        <ul id="course-list" aria-label="课程列表"></ul>
+
+        <template id="course-template">
+            <li class="course-card">
+                <div class="course-heading">
+                    <h2></h2>
+                    <span class="course-type"></span>
+                </div>
+                <p class="course-teachers"></p>
+                <div class="course-files"></div>
+                <p class="course-remark"></p>
+            </li>
+        </template>
     </main>
-    
-    <button id="backToTopBtn" title="回到顶部">↑</button>
-
+    <button id="backToTopBtn" title="回到顶部" aria-label="回到顶部">↑</button>
     <script src="../assets/js/common.js"></script>
     <script src="../assets/js/courses.js"></script>
 </body>

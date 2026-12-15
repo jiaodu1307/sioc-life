@@ -1,6 +1,6 @@
 # SIOC生活指南
 
-这是一个为中国科学院上海有机化学研究所（SIOC）的师生提供生活指南的网站。网站包含了住宿、餐饮、交通等多个方面的实用信息。
+上海有机所同学个人维护的非官方网站，分享学习资料和校园生活经验。
 
 ## 网站内容
 
@@ -8,7 +8,9 @@
 - 餐饮攻略：周边餐饮推荐
 - 交通出行：交通指南
 - 娱乐休闲：周边娱乐场所
-- 学习资源：课程、实验、文献阅读等学习资源
+- [课程资料](study/courses.html) 支持按教师、课程简称与资源名搜索，筛选条件可以用网址分享。
+- [学业清单与模板](study/resources.html) 收录开题、中期、转博与毕业清单，以及课程、组会和计算实验记录模板。勾选项仅保存在访问者浏览器中。
+- [猫猫图鉴](life/cats.html) 与 [临港图集](life/lingang.html) 点击缩略图查看原图。
 
 ## 如何访问
 
@@ -29,11 +31,22 @@ python -m http.server
 
 3. 在浏览器中访问 `http://localhost:8000`
 
-#### 贡献
+## 贡献
 
 如果您发现任何需要更新或补充的信息，欢迎提交Pull Request或提出Issue。
 
 ## 如何添加内容
+
+### 课程与学业资料
+
+- 在 `assets/data/courses.json` 中编辑 `compulsory` 或 `elective`。同一门课程的多个文件放进同一个 `resources` 数组。条目使用 `text` 和 `link`，网盘链接另加 `"isExternal": true`。没有公开资料时留空数组，勿填 `#`。简称可填在课程的 `aliases` 数组中。
+- 空白 Markdown 模板放在 `study/templates/`，在 `study/resources.html` 中增加带 `download` 的链接。保留仓库根目录 `.nojekyll`，让 GitHub Pages 按原文件提供下载。
+- 首页从课程和宿舍 JSON 自动读取条目。新增学业主题时，在 `assets/js/index.js` 中补上关键词和锚点。清单勾选状态按复选框的 ID 保存，改文字时尽量保留原 ID。
+- 只提交可公开分享的内容。优先链接研究生部的表格和当期通知。请勿提交未获授权的课件、试题、软件、填好的表格、实验数据、私人路径或联系方式。
+
+### 图片
+
+缩略图随仓库发布，无需线上构建。更新临港、猫猫或餐饮的 JPG 后，在装有 Node.js 和 sharp 的环境中运行 `node tools/thumbnails.cjs`，将对应的 WebP 与原图一起提交。请先检查原图是否含定位、证件、人脸或其他不适合公开的信息。
 
 ### 猫猫图鉴 (cats.html)
 编辑 `assets/data/cats.json` 添加新猫猫条目。格式如下：
@@ -73,4 +86,5 @@ python -m http.server
 ```
 注：
 - `category` 可选值："所内" 或 "所外"
+- 没有实拍时省略图片字段，页面会只显示文字。
 - 如果是多张图片，可以使用 `"images": ["path1.jpg", "path2.jpg"]` 替代 `"image"` 字段。

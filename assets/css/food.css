@@ -1,151 +1,93 @@
-/* 餐饮卡片网格与样式 */
 .food-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 390px), 1fr));
+    gap: 1.25rem;
 }
 
 .food-card {
-  background: var(--bg-card);
-  border-radius: var(--border-radius-md);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  border: 1px solid rgba(0,0,0,0.03);
+    display: flex;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--border-radius-md);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-md);
 }
 
-.food-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-hover);
-}
-
-.food-card img { /* 默认图片样式 */
-  width: 100%;
-  aspect-ratio: 16/10;
-  object-fit: cover;
-  background: #f1f3f5;
-}
-
-/* 多图画廊样式 */
 .food-card__media {
-  position: relative;
+    position: relative;
+    flex: 0 0 38%;
+    background: var(--secondary-color);
 }
 
-.food-card__media .main-img {
-  width: 100%;
-  aspect-ratio: 16/10;
-  object-fit: cover;
-  background: #f1f3f5;
-  transition: opacity 0.3s ease;
+.main-img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .media-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
-  border: none;
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--primary-color);
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.2s ease, background 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--primary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.6rem;
+    box-shadow: var(--shadow-md);
 }
 
-.food-card:hover .media-nav {
-    opacity: 1;
-}
-
-.media-nav:hover {
-    background: white;
-    transform: translateY(-50%) scale(1.1);
-}
-
-.media-nav.nav-prev { left: 8px; }
-.media-nav.nav-next { right: 8px; }
-
-.food-card__thumbs {
-  display: flex;
-  gap: 8px;
-  padding: 8px 12px;
-  overflow-x: auto;
-  background: #fff;
-  scrollbar-width: none; /* Firefox */
-}
-
-.food-card__thumbs::-webkit-scrollbar {
-    display: none; /* Chrome/Safari */
-}
-
-.food-card__thumbs img {
-  width: 50px;
-  height: 36px;
-  object-fit: cover;
-  border-radius: 4px;
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  border: 1px solid transparent;
-}
-
-.food-card__thumbs img:hover {
-    opacity: 1;
-}
-
-.food-card__thumbs img.active {
-  opacity: 1;
-  border-color: var(--primary-color);
-  transform: scale(1.05);
-}
+.media-nav:hover { background: white; }
+.nav-prev { left: 8px; }
+.nav-next { right: 8px; }
 
 .food-card__content {
-  padding: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  flex-grow: 1;
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
 }
 
 .food-card__title {
-  font-weight: 700;
-  color: var(--text-main);
-  font-size: 1.1rem;
-  margin: 0;
+    font-size: 1.1rem;
+    margin: 0;
 }
 
 .food-card__tags {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-top: auto; /* Push to bottom */
-  padding-top: 0.5rem;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
 }
 
 .tag {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  background-color: var(--secondary-color);
-  color: var(--text-light);
-  transition: background-color 0.2s;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: var(--secondary-color);
+    color: var(--primary-color);
 }
 
-.tag:hover {
-    background-color: var(--primary-light);
-    color: white;
+.food-card__review {
+    color: var(--text-light);
+    margin: 0;
 }
 
-.food-card__actions {
-    padding: 0 1.2rem 1.2rem;
+.food-card__meta {
+    font-weight: 600;
     margin-top: auto;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 520px) {
+    .tips { display: block; }
+    .food-section { padding: 1rem; }
+    .food-card { flex-direction: column; }
+    .food-card__media {
+        flex: none;
+        aspect-ratio: 16 / 10;
+    }
 }

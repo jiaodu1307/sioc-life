@@ -1,97 +1,73 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const grid = document.querySelector('.cat-grid');
-    const modal = document.getElementById("imageModal");
-    const modalImg = document.getElementById("modalImage");
-    const closeModal = document.querySelector(".close-modal");
+const grid = document.querySelector('.cat-grid');
+const modal = document.getElementById('imageModal');
+const fullImage = document.getElementById('modalImage');
+const message = document.getElementById('photo-status');
 
-    // Load Data
-    fetch('../assets/data/cats.json')
-        .then(response => {
-            if (!response.ok) throw new Error('Failed to load cat data');
-            return response.json();
-        })
-        .then(data => {
-            renderCats(data, grid);
-            setupModal(modal, modalImg, closeModal);
-        })
-        .catch(error => {
-            console.error('Error loading cats:', error);
-            grid.innerHTML = '<p style="text-align:center;width:100%;">加载猫猫数据失败，请稍后重试。</p>';
-        });
-});
+modal.querySelector('.close-modal').onclick = () => modal.close();
+modal.onclick = event => {
+    if (event.target === modal) modal.close();
+};
+modal.onclose = () => {
+    if (!modal.open) fullImage.removeAttribute('src');
+};
+fullImage.onload = () => {
+    message.textContent = '';
+    fullImage.hidden = false;
+};
+fullImage.onerror = () => {
+    message.textContent = '原图加载失败，请稍后重试。';
+};
 
-function renderCats(cats, container) {
-    container.innerHTML = ''; // Clear placeholder content
-
-    cats.forEach(cat => {
-        const card = document.createElement('div');
-        card.className = 'cat-card';
-
-        // Construct details HTML
-        let detailsHtml = '';
-        const orderedKeys = ['别称', '性别', '年龄', '毛色', '特征', '性格', '绝育', '关系', '状态'];
-        
-        // First render known keys in order
-        orderedKeys.forEach(key => {
-            if (cat.details[key]) {
-                detailsHtml += `<strong>${key}：</strong>${cat.details[key]}<br>`;
-            }
-        });
-
-        // Then render any other keys not in the ordered list
-        for (const [key, value] of Object.entries(cat.details)) {
-            if (!orderedKeys.includes(key)) {
-                detailsHtml += `<strong>${key}：</strong>${value}<br>`;
-            }
-        }
-
-        card.innerHTML = `
-            <div class="cat-image">
-                <img src="${cat.image}" alt="${cat.name}" class="cat-thumbnail" loading="lazy">
-            </div>
-            <div class="cat-info">
-                <h3 class="cat-name">${cat.name}</h3>
-                <p class="cat-description">
-                    ${detailsHtml}
-                </p>
-            </div>
-        `;
-        container.appendChild(card);
-    });
-
-    // Add "Coming Soon" card
-    const placeholderCard = document.createElement('div');
-    placeholderCard.className = 'cat-card';
-    placeholderCard.innerHTML = `
-        <div class="cat-image">
-            <img src="../assets/images/cats/cat_placeholder.jpg" alt="待添加" class="cat-thumbnail">
-        </div>
+function catCard(cat) {
+    const card = document.createElement('article');
+    card.className = 'cat-card';
+    card.innerHTML = `
+        <a class="cat-image"></a>
         <div class="cat-info">
-            <h3 class="cat-name">待添加</h3>
-            <p class="cat-description">欢迎提供更多猫猫信息！</p>
-        </div>
-    `;
-    container.appendChild(placeholderCard);
-}
-
-function setupModal(modal, modalImg, closeModal) {
-    if (!modal || !modalImg) return;
-
-    // Use event delegation for dynamic elements
-    document.querySelector('.cat-grid').addEventListener('click', (e) => {
-        if (e.target.classList.contains('cat-thumbnail')) {
-            modal.style.display = "flex";
-            modalImg.src = e.target.src;
-        }
-    });
-
-    if (closeModal) {
-        closeModal.onclick = () => modal.style.display = "none";
+            <h3 class="cat-name"></h3>
+            <p class="cat-description"></p>
+        </div>`;
+    card.querySelector('h3').textContent = cat.name;
+    const description = card.querySelector('p');
+    for (const [key, value] of Object.entries(cat.details)) {
+        if (!value) continue;
+        const label = document.createElement('strong');
+        label.textContent = key + '　';
+        description.append(label, value, document.createElement('br'));
     }
 
-    modal.onclick = (event) => {
-        if (event.target === modal) {
-            modal.style.display = "none";
-        }
+    const link = card.querySelector('a');
+    link.href = cat.image;
+    link.setAttribute('aria-label', '查看' + cat.name + '的原图');
+    const thumbnail = new Image();
+    thumbnail.alt = cat.name;
+    thumbnail.className = 'cat-thumbnail';
+    thumbnail.loading = 'lazy';
+    thumbnail.onerror = () => {
+        if (thumbnail.src !== link.href) thumbnail.src = link.href;
+        else link.remove();
     };
+    thumbnail.src = cat.image.replace('/images/cats/', '/images/thumbs/cats/').replace(/\.jpe?g$/i, '.webp');
+    link.append(thumbnail);
+    link.onclick = event => {
+        if (!modal.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        message.textContent = '正在加载原图…';
+        fullImage.hidden = true;
+        fullImage.alt = cat.name;
+        fullImage.src = link.href;
+        modal.showModal();
+    };
+    return card;
 }
+
+fetch('../assets/data/cats.json')
+    .then(response => {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+    })
+    .then(cats => grid.replaceChildren(...cats.map(catCard)))
+    .catch(error => {
+        console.error('加载猫猫数据失败', error);
+        grid.textContent = '猫猫图鉴暂时无法加载，请稍后刷新。';
+    });

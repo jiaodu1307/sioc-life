@@ -1,101 +1,92 @@
-(() => {
-  const DATA_URL = '../assets/data/food.json';
-  const PLACEHOLDER = '../assets/images/food/placeholder.svg';
+function foodGallery(name, images) {
+    const media = document.createElement('div');
+    media.className = 'food-card__media';
+    const main = new Image();
+    main.className = 'main-img';
+    main.loading = 'lazy';
+    media.append(main);
 
-  document.addEventListener('DOMContentLoaded', async () => {
-    try {
-      const res = await fetch(DATA_URL, { cache: 'no-cache' });
-      if (!res.ok) throw new Error('Failed to load data');
-      const items = await res.json();
-
-      const internal = items.filter(i => i.category === '所内');
-      const external = items.filter(i => i.category === '所外');
-
-      renderSection('#internal-food', internal);
-      renderSection('#external-food', external);
-    } catch (err) {
-      console.error('加载餐饮信息失败:', err);
-      showError('#internal-food');
-      showError('#external-food');
-    }
-  });
-
-  function renderSection(selector, items) {
-    const section = document.querySelector(selector);
-    if (!section) return;
-    const grid = section.querySelector('.food-grid');
-    if (!grid) return;
-    grid.innerHTML = items.map(cardHTML).join('');
-    enhanceGalleries();
-  }
-
-  function cardHTML(item) {
-    const tags = Array.isArray(item.tags) ? item.tags.map(t => `<span class="tag">${t}</span>`).join('') : '';
-    const mapLink = item.mapUrl ? `<a class="btn btn-outline" href="${item.mapUrl}" target="_blank" rel="noopener" style="width:100%;justify-content:center;">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-      地图
-    </a>` : '';
-    const images = Array.isArray(item.images) && item.images.length > 0
-      ? item.images
-      : (item.image ? [item.image] : [PLACEHOLDER]);
-    const imgSrc = images[0] || PLACEHOLDER;
-    const hasMultiple = images.length > 1;
-
-    return `
-      <article class="food-card">
-        <div class="food-card__media" data-images='${JSON.stringify(images).replace(/"/g, '&quot;')}'>
-          <img class="main-img" src="${imgSrc}" alt="${item.name || '餐饮'}" loading="lazy" onerror="this.src='${PLACEHOLDER}';this.onerror=null;">
-          ${hasMultiple ? `
-            <button class="media-nav nav-prev" aria-label="上一张">‹</button>
-            <button class="media-nav nav-next" aria-label="下一张">›</button>
-          ` : ''}
-        </div>
-        <div class="food-card__content">
-          <div class="food-card__title">${item.name || ''}</div>
-          <div class="food-card__tags">${tags}</div>
-          <p class="food-card__review">${item.shortReview || ''}</p>
-          <div class="food-card__meta">
-            <span>${item.price || ''}</span>
-            <span>${item.distance || ''}</span>
-          </div>
-        </div>
-        <div class="food-card__actions">${mapLink}</div>
-      </article>
-    `;
-  }
-
-  function enhanceGalleries() {
-    document.querySelectorAll('.food-card__media').forEach(media => {
-      let images = [];
-      try {
-        images = JSON.parse((media.dataset.images || '[]').replace(/&quot;/g, '"'));
-      } catch (e) {
-        images = [];
-      }
-      const main = media.querySelector('.main-img');
-      const prev = media.querySelector('.nav-prev');
-      const next = media.querySelector('.nav-next');
-
-      if (!images.length || !main) return;
-      let index = 0;
-
-      const update = (i) => {
+    let index = 0;
+    function show(i) {
         index = (i + images.length) % images.length;
-        main.src = images[index] || PLACEHOLDER;
-      };
+        const original = images[index];
+        main.alt = `${name}，第 ${index + 1} 张`;
+        main.onerror = () => {
+            if (main.getAttribute('src') !== original) {
+                main.src = original;
+            } else if (images.length === 1) {
+                media.remove();
+            } else {
+                images.splice(index, 1);
+                if (images.length === 1) media.querySelectorAll('button').forEach(btn => btn.remove());
+                show(index);
+            }
+        };
+        main.src = original.replace('/images/food/', '/images/thumbs/food/').replace(/\.jpe?g$/i, '.webp');
+    }
 
-      if (prev) prev.addEventListener('click', () => update(index - 1));
-      if (next) next.addEventListener('click', () => update(index + 1));
+    if (images.length > 1) {
+        media.insertAdjacentHTML('beforeend', `
+            <button class="media-nav nav-prev" type="button" aria-label="上一张">‹</button>
+            <button class="media-nav nav-next" type="button" aria-label="下一张">›</button>`);
+        media.querySelector('.nav-prev').onclick = () => show(index - 1);
+        media.querySelector('.nav-next').onclick = () => show(index + 1);
+        media.onkeydown = event => {
+            if (event.key === 'ArrowLeft') show(index - 1);
+            if (event.key === 'ArrowRight') show(index + 1);
+        };
+    }
+    show(0);
+    return media;
+}
 
-      update(0);
+function foodCard(item) {
+    const card = document.createElement('article');
+    card.className = 'food-card';
+    card.innerHTML = `
+        <div class="food-card__content">
+            <h3 class="food-card__title"></h3>
+            <div class="food-card__tags"></div>
+            <p class="food-card__review"></p>
+            <div class="food-card__meta"></div>
+        </div>`;
+    const content = card.querySelector('.food-card__content');
+    content.querySelector('h3').textContent = item.name;
+    content.querySelector('p').textContent = item.shortReview;
+    for (const tag of item.tags || []) {
+        const label = document.createElement('span');
+        label.className = 'tag';
+        label.textContent = tag;
+        content.querySelector('.food-card__tags').append(label);
+    }
+    content.querySelector('.food-card__meta').textContent = [item.price, item.distance].filter(Boolean).join(' · ');
+    if (/^https?:\/\//i.test(item.mapUrl)) {
+        const map = document.createElement('a');
+        map.href = item.mapUrl;
+        map.textContent = '查看地图 ↗';
+        map.target = '_blank';
+        map.rel = 'noopener noreferrer';
+        content.append(map);
+    }
+    const images = item.images?.length ? item.images : item.image ? [item.image] : [];
+    if (images.length) card.prepend(foodGallery(item.name, images));
+    return card;
+}
+
+fetch('../assets/data/food.json')
+    .then(response => {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+    })
+    .then(items => {
+        for (const [id, category] of [['internal-food', '所内'], ['external-food', '所外']]) {
+            const cards = items.filter(item => item.category === category).map(foodCard);
+            document.querySelector('#' + id + ' .food-grid').replaceChildren(...cards);
+        }
+    })
+    .catch(error => {
+        console.error('加载餐饮信息失败', error);
+        document.querySelectorAll('.food-grid').forEach(grid => {
+            grid.textContent = '餐饮信息暂时无法加载，请稍后刷新。';
+        });
     });
-  }
-
-  function showError(selector) {
-    const section = document.querySelector(selector);
-    if (!section) return;
-    const grid = section.querySelector('.food-grid');
-    if (!grid) return;
-    grid.innerHTML = '<div class="food-card"><div class="food-card__content"><div class="food-card__title">数据加载失败</div><p class="food-card__review">请稍后重试或刷新页面。</p></div></div>';
-  }
-})();

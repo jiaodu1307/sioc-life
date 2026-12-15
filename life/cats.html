@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>猫猫图鉴 - SIOC生活指南</title>
+    <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/cats.css">
     <link rel="stylesheet" href="../assets/css/comments.css">
@@ -21,17 +22,19 @@
     </header>
 
     <main class="container">
-        <section class="cat-section fade-element">
-            <h2 class="section-title">猫猫们（点击图片可查看大图）</h2>
+        <section class="cat-section">
+            <h2 class="section-title">园区里的猫</h2>
+            <p class="section-content">点开照片看大图。年龄和状态以记录时为准，欢迎在评论区补充近况。</p>
             <div class="cat-grid">
                 <!-- Data will be loaded by cats.js -->
                 <div style="grid-column: 1/-1; text-align: center; padding: 2rem;">
-                    加载中...
+                    正在加载图鉴…
+                    <noscript>请启用 JavaScript 查看猫猫图鉴。</noscript>
                 </div>
             </div>
         </section>
 
-        <section class="cat-section fade-element">
+        <section class="cat-section">
             <h2 class="section-title">注意事项</h2>
             <ul>
                 <li>请勿随意投喂人类食物，可能对猫猫健康有害。</li>
@@ -73,15 +76,14 @@
         <p>© 2024 SIOC生活指南 - 猫猫图鉴</p>
     </footer>
 
-    <!-- 页面小宠物元素 -->
-    <div class="page-pet">🐾</div>
-    <button id="backToTopBtn" title="回到顶部">↑</button>
+    <button id="backToTopBtn" title="回到顶部" aria-label="回到顶部">↑</button>
 
     <!-- 模态框 HTML -->
-    <div id="imageModal" class="modal">
-        <span class="close-modal">&times;</span>
-        <img class="modal-content" id="modalImage">
-    </div>
+    <dialog id="imageModal" class="modal" aria-label="猫猫原图">
+        <button type="button" class="close-modal" autofocus aria-label="关闭">×</button>
+        <span id="photo-status" role="status"></span>
+        <img class="modal-content" id="modalImage" alt="" hidden>
+    </dialog>
 
     <script src="../assets/js/common.js"></script>
     <script src="../assets/js/cats.js"></script>

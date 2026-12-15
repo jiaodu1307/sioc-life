@@ -4,83 +4,118 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>临港新园区图集 - SIOC生活指南</title>
+    <meta name="description" content="上海有机所临港园区实拍图集，记录 2026 年 3 月的园区建筑、报告厅、运动场馆与室内空间。">
+    <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
     <style>
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
             gap: 1.5rem;
-            padding: 1rem 0;
+            padding: 1rem 0 3rem;
         }
         .gallery-item {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
             position: relative;
             overflow: hidden;
+            isolation: isolate;
             border-radius: var(--border-radius-md);
             box-shadow: var(--shadow-sm);
             aspect-ratio: 4/3;
-            cursor: pointer;
+            cursor: zoom-in;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            background-color: var(--secondary-color);
+            background-color: #28545b;
+            color: white;
+            padding: 0.85rem;
         }
         .gallery-item:hover {
+            color: white;
             transform: translateY(-5px);
             box-shadow: var(--shadow-hover);
         }
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(transparent 35%, rgba(3,20,25,0.88));
+        }
         .gallery-item img {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
             width: 100%;
             height: 100%;
             object-fit: cover;
             transition: transform 0.5s ease;
         }
+        .gallery-item small {
+            color: #d0ebe8;
+        }
         .gallery-item:hover img {
             transform: scale(1.05);
         }
-        /* Modal for full screen image viewing */
-        .modal {
-            display: none; 
-            position: fixed; 
-            z-index: 2000; 
-            left: 0;
-            top: 0;
-            width: 100%; 
-            height: 100%; 
-            background-color: rgba(0,0,0,0.9); 
-            backdrop-filter: blur(5px);
+        body:has(dialog[open]) {
+            overflow: hidden;
         }
-        .modal-content {
-            margin: auto;
-            display: block;
-            max-width: 90%;
-            max-height: 90%;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-            object-fit: contain;
+        dialog::backdrop {
+            background: rgba(5, 16, 21, 0.94);
         }
-        .close-modal {
-            position: absolute;
-            top: 20px;
-            right: 35px;
-            color: #f1f1f1;
-            font-size: 40px;
-            font-weight: bold;
-            transition: 0.3s;
+        dialog[open] {
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            padding: 12px;
+            border: 0;
+            background: transparent;
+            color: white;
+        }
+        .photo-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: pan-y pinch-zoom;
+            min-width: 0;
+        }
+        .photo-stage img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        .photo-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.4rem 0;
+            text-align: center;
+        }
+        dialog button {
             cursor: pointer;
-            z-index: 2001;
+            border: 1px solid #ffffff44;
+            border-radius: 50%;
+            background: #ffffff15;
+            color: white;
+            width: 46px;
+            height: 46px;
+            font-size: 1.5rem;
+            flex-shrink: 0;
         }
-        .close-modal:hover,
-        .close-modal:focus {
-            color: #bbb;
-            text-decoration: none;
-            cursor: pointer;
+        dialog button:hover {
+            background: var(--primary-color);
         }
         @media (max-width: 768px) {
             .gallery-grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-                gap: 1rem;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.75rem;
+            }
+            .gallery-item {
+                font-size: 0.875rem;
+                padding: 0.55rem;
             }
         }
     </style>
@@ -98,89 +133,134 @@
     </header>
 
     <main class="container">
-        <section class="fade-element">
-            <h2 class="section-title">临港新园区前瞻</h2>
-            <p style="color: var(--text-light); margin-bottom: 2rem;">这里展示了上海有机所临港新园区的一些环境和建筑图片，带你提前了解未来的科研生活环境。点击图片可放大查看。</p>
-            
+        <section>
+            <h2 class="section-title">临港园区实拍</h2>
+            <p class="section-content">拍摄于 2026 年 3 月。点开照片看原图，左右滑动或按方向键切换。</p>
             <div class="gallery-grid" id="gallery-grid">
-                <!-- Images will be inserted by JS -->
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_115311.jpg">园区入口标牌</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_120136.jpg">临港远景</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_120158.jpg">楼宇与连廊</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_120201.jpg">窗外的园区</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_120209.jpg">转角窗与天窗</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_120248.jpg">红楼与步道</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_120317.jpg">俯瞰园区周边</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_120347.jpg">楼内长廊</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_120916.jpg">园区导览图</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_121001.jpg">大厅与楼梯</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_121023.jpg">中庭台阶</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_121046.jpg">报告厅入口视角</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_121110.jpg">报告厅阶梯</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_121224.jpg">窗边白板</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_121304.jpg">阶梯教室全景</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_121319.jpg">阶梯教室讲台</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_121627.jpg">玻璃隔断</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_121637.jpg">玻璃门与走廊</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_121948.jpg">楼梯间采光窗</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_121951.jpg">俯看楼梯平台</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_122052.jpg">大厅接待台</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_122058.jpg">墙面浮雕细节</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_122558.jpg">室内球场</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_122843.jpg">大厅窗口</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_123003.jpg">镜面活动室</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_123115.jpg">开放式大厅</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_123408.jpg">落地窗与木地板</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_123414.jpg">室内台面与过道</a>
             </div>
         </section>
     </main>
 
-    <!-- Modal for full size image -->
-    <div id="imageModal" class="modal">
-        <span class="close-modal">&times;</span>
-        <img class="modal-content" id="fullImage">
-    </div>
+    <dialog id="imageModal" aria-label="临港园区照片">
+        <div class="photo-controls">
+            <span id="position"></span>
+            <button type="button" class="close-modal" aria-label="关闭" autofocus>×</button>
+        </div>
+        <div class="photo-stage">
+            <span id="load-state" role="status"></span>
+            <img id="fullImage" alt="" hidden>
+        </div>
+        <div class="photo-controls">
+            <button type="button" id="prev" aria-label="上一张">←</button>
+            <span id="caption" aria-live="polite"></span>
+            <button type="button" id="next" aria-label="下一张">→</button>
+        </div>
+    </dialog>
 
-    <button id="backToTopBtn" title="回到顶部">↑</button>
+    <button id="backToTopBtn" aria-label="回到顶部" title="回到顶部">↑</button>
     <script src="../assets/js/common.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const images = [
-                "IMG_20260306_115311.jpg",
-                "IMG_20260306_120136.jpg",
-                "IMG_20260306_120158.jpg",
-                "IMG_20260306_120201.jpg",
-                "IMG_20260306_120209.jpg",
-                "IMG_20260306_120248.jpg",
-                "IMG_20260306_120317.jpg",
-                "IMG_20260306_120347.jpg",
-                "IMG_20260306_120916.jpg",
-                "IMG_20260306_121001.jpg",
-                "IMG_20260306_121023.jpg",
-                "IMG_20260306_121046.jpg",
-                "IMG_20260306_121110.jpg",
-                "IMG_20260306_121224.jpg",
-                "IMG_20260306_121304.jpg",
-                "IMG_20260306_121319.jpg",
-                "IMG_20260306_121627.jpg",
-                "IMG_20260306_121637.jpg",
-                "IMG_20260306_121948.jpg",
-                "IMG_20260306_121951.jpg",
-                "IMG_20260306_122052.jpg",
-                "IMG_20260306_122058.jpg",
-                "IMG_20260306_122558.jpg",
-                "IMG_20260306_122843.jpg",
-                "IMG_20260306_123003.jpg",
-                "IMG_20260306_123115.jpg",
-                "IMG_20260306_123408.jpg",
-                "IMG_20260306_123414.jpg"
-            ];
-            
-            const grid = document.getElementById('gallery-grid');
-            const modal = document.getElementById('imageModal');
-            const fullImage = document.getElementById('fullImage');
-            const closeModal = document.querySelector('.close-modal');
+        const photos = document.querySelectorAll('.gallery-item');
+        const viewer = document.getElementById('imageModal');
+        const stage = viewer.querySelector('.photo-stage');
+        const fullImage = document.getElementById('fullImage');
+        const statusText = document.getElementById('load-state');
+        let current = 0;
 
-            images.forEach(img => {
-                const item = document.createElement('div');
-                item.className = 'gallery-item';
-                
-                const imgEl = document.createElement('img');
-                imgEl.src = `../assets/images/lingang/${img}`;
-                imgEl.alt = '临港新园区';
-                imgEl.loading = 'lazy';
-                
-                item.appendChild(imgEl);
-                grid.appendChild(item);
+        function showPhoto(index) {
+            current = (index + photos.length) % photos.length;
+            const photo = photos[current];
+            document.getElementById('position').textContent = `${current + 1} / ${photos.length}`;
+            document.getElementById('caption').textContent = photo.firstChild.textContent;
+            fullImage.hidden = true;
+            statusText.textContent = '正在加载原图…';
+            fullImage.src = photo.href;
+        }
 
-                item.addEventListener('click', () => {
-                    modal.style.display = 'block';
-                    fullImage.src = imgEl.src;
-                });
-            });
+        fullImage.onload = () => {
+            statusText.textContent = '';
+            fullImage.hidden = false;
+        };
+        fullImage.onerror = () => {
+            statusText.textContent = '原图加载失败，请稍后重试。';
+        };
 
-            closeModal.addEventListener('click', () => {
-                modal.style.display = 'none';
+        photos.forEach((photo, index) => {
+            const thumbnail = new Image();
+            thumbnail.alt = '';
+            thumbnail.loading = 'lazy';
+            thumbnail.decoding = 'async';
+            thumbnail.onerror = () => {
+                thumbnail.remove();
+                const notice = document.createElement('small');
+                notice.textContent = '预览不可用，查看原图';
+                photo.append(notice);
+            };
+            thumbnail.src = photo.href.replace('/images/lingang/', '/images/thumbs/lingang/').replace(/\.jpg$/, '.webp');
+            photo.append(thumbnail);
+
+            photo.addEventListener('click', event => {
+                if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                viewer.showModal();
+                showPhoto(index);
             });
-            
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.style.display = 'none';
-                }
-            });
+        });
+
+        document.getElementById('prev').onclick = () => showPhoto(current - 1);
+        document.getElementById('next').onclick = () => showPhoto(current + 1);
+        viewer.querySelector('.close-modal').onclick = () => viewer.close();
+        viewer.addEventListener('click', event => {
+            if (event.target === viewer || event.target === stage) viewer.close();
+        });
+        viewer.addEventListener('keydown', event => {
+            if (event.key === 'ArrowLeft') showPhoto(current - 1);
+            if (event.key === 'ArrowRight') showPhoto(current + 1);
+        });
+        viewer.addEventListener('close', () => {
+            if (!viewer.open) fullImage.removeAttribute('src');
+        });
+
+        let start;
+        stage.addEventListener('touchstart', event => {
+            start = event.touches.length === 1 ? event.touches[0] : null;
+        }, { passive: true });
+        stage.addEventListener('touchend', event => {
+            if (!start || window.visualViewport?.scale > 1) return;
+            const dx = event.changedTouches[0].clientX - start.clientX;
+            const dy = event.changedTouches[0].clientY - start.clientY;
+            if (Math.abs(dx) > Math.max(50, Math.abs(dy))) {
+                event.preventDefault();
+                showPhoto(current + (dx < 0 ? 1 : -1));
+            }
         });
     </script>
 </body>

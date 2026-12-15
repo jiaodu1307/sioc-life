@@ -1,79 +1,114 @@
-document.addEventListener('DOMContentLoaded', () => {
-    fetch('../assets/data/courses.json')
-        .then(response => {
-            if (!response.ok) throw new Error('Failed to load courses data');
-            return response.json();
-        })
-        .then(data => {
-            renderCourses(data);
-        })
-        .catch(error => {
-            console.error('Error loading courses:', error);
-            document.querySelectorAll('.course-content').forEach(el => {
-                el.innerHTML = '<p style="text-align:center;">加载数据失败，请刷新重试。</p>';
-            });
-        });
-});
+(() => {
+    const list = document.querySelector('#course-list');
+    const template = document.querySelector('#course-template');
+    const tools = document.querySelector('#course-tools');
+    const search = document.querySelector('#course-search');
+    const filters = tools.querySelectorAll('[data-type]');
+    const clear = document.querySelector('#course-clear');
+    const count = document.querySelector('#course-count');
+    const categories = { compulsory: '必修', elective: '选修' };
+    const url = new URL(location.href);
+    const initialType = url.searchParams.get('type');
+    let type = Object.keys(categories).includes(initialType) ? initialType : 'all';
+    const entries = [];
 
-function renderCourses(data) {
-    const compulsoryList = document.getElementById('compulsory-list');
-    const electiveList = document.getElementById('elective-list');
-
-    if (compulsoryList && data.compulsory) {
-        renderCourseList(data.compulsory, compulsoryList);
+    function normalize(text) {
+        return text.normalize('NFKC').toLowerCase().replace(/[()\s-]/g, '');
     }
 
-    if (electiveList && data.elective) {
-        renderCourseList(data.elective, electiveList);
-    }
+    function addCourse(course, category) {
+        const card = template.content.firstElementChild.cloneNode(true);
+        card.querySelector('h2').textContent = course.title;
+        card.querySelector('.course-type').textContent = categories[category];
+        const teachers = card.querySelector('.course-teachers');
+        teachers.textContent = course.teachers ? '授课老师 · ' + course.teachers : '';
+        const files = card.querySelector('.course-files');
+        const keywords = [course.title, course.teachers, ...(course.aliases || [])];
 
-    // Re-trigger animations if common.js has already run
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
+        for (const resource of course.resources) {
+            const row = document.createElement('div');
+            const link = document.createElement('a');
+            link.href = resource.link;
+            row.append(link);
+            let format;
+            if (resource.isExternal) {
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                format = '百度网盘';
+                const code = new URL(link.href).searchParams.get('pwd');
+                if (code) {
+                    const hint = document.createElement('span');
+                    hint.textContent = '提取码 ' + code;
+                    row.append(hint);
+                }
+            } else {
+                link.download = '';
+                format = resource.link.split('.').pop().toUpperCase();
+                keywords.push(resource.link.split('/').pop());
             }
-        });
-    }, { threshold: 0.1 });
-    
-    // Select the parent sections since they are the ones with .fade-element
-    document.querySelectorAll('.section-card.fade-element').forEach(el => observer.observe(el));
-}
+            const label = document.createElement('strong');
+            label.textContent = format + (resource.isExternal ? ' ↗' : ' ↓');
+            link.append(resource.text, label);
+            files.append(row);
+            keywords.push(resource.text, format);
+        }
 
-function renderCourseList(courses, container) {
-    container.innerHTML = courses.map(course => `
-        <li class="resource-item">
-            <div class="resource-title">${course.title}</div>
-            <div class="resource-detail">授课老师：${course.teachers}</div>
-            <div class="resource-detail">备注：${course.remark}</div>
-            <div class="resource-actions">
-                ${course.resources.map(res => renderResourceBtn(res)).join('')}
-            </div>
-        </li>
-    `).join('');
-}
-
-function renderResourceBtn(resource) {
-    // Icons
-    const downloadIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
-    const linkIcon = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
-
-    const icon = resource.isExternal ? linkIcon : downloadIcon;
-    const btnClass = resource.type === 'outline' ? 'btn btn-outline' : 'btn btn-text';
-    const target = resource.isExternal ? 'target="_blank"' : '';
-    
-    // If it's a "text" type (like "上课课件" placeholder), it usually has no icon unless specified
-    // But in the original HTML, placeholders were just text links.
-    // Let's stick to the original logic: if outline/download/link, use btn-outline with icon. If placeholder, btn-text.
-    
-    if (resource.type === 'outline') {
-        return `
-            <a href="${resource.link}" ${target} class="${btnClass}">
-                ${icon}
-                ${resource.text}
-            </a>
-        `;
-    } else {
-        return `<a href="${resource.link}" class="${btnClass}">${resource.text}</a>`;
+        if (!course.resources.length) files.textContent = '暂无公开附件，请留意年级群通知。';
+        card.querySelector('.course-remark').textContent = course.remark || '';
+        list.append(card);
+        entries.push({ card, category, text: normalize(keywords.join('|')) });
     }
-}
+
+    function update() {
+        const query = search.value.trim();
+        const words = query.split(/\s+/).map(normalize);
+        let total = 0;
+        for (const { card, category, text } of entries) {
+            card.hidden = (type !== 'all' && type !== category) || !words.every(word => text.includes(word));
+            if (!card.hidden) total++;
+        }
+        filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.type === type));
+        clear.hidden = !query && type === 'all';
+        count.textContent = total ? '共 ' + total + ' 门课程' : '没有匹配的课程，试试简称或老师姓名。';
+
+        // 让分享链接和浏览器返回操作保留当前筛选条件。
+        if (query) url.searchParams.set('q', query);
+        else url.searchParams.delete('q');
+        if (type !== 'all') url.searchParams.set('type', type);
+        else url.searchParams.delete('type');
+        if (url.href !== location.href) history.replaceState(null, '', url);
+    }
+
+    async function loadCourses() {
+        count.textContent = '正在加载课程…';
+        try {
+            const response = await fetch('../assets/data/courses.json');
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const data = await response.json();
+            for (const category of Object.keys(categories)) {
+                data[category].forEach(course => addCourse(course, category));
+            }
+        } catch (error) {
+            console.error('加载课程失败', error);
+            list.replaceChildren();
+            count.textContent = '课程加载失败，请刷新页面重试。';
+            return;
+        }
+        search.value = url.searchParams.get('q') || '';
+        search.addEventListener('input', update);
+        filters.forEach(button => button.addEventListener('click', () => {
+            type = button.dataset.type;
+            update();
+        }));
+        clear.addEventListener('click', () => {
+            search.value = '';
+            type = 'all';
+            update();
+            search.focus();
+        });
+        tools.hidden = false;
+        update();
+    }
+
+    loadCourses();
+})();

@@ -7,7 +7,11 @@
     gap: 2rem;
 }
 
+.dorm-title a::after { content: ""; position: absolute; inset: 0; }
+.dorm-title a:focus-visible::after { outline: 3px solid #178b80; outline-offset: -3px; }
+
 .dorm-card {
+    position: relative;
     background: var(--bg-card);
     border-radius: var(--border-radius-md);
     overflow: hidden;
@@ -58,15 +62,19 @@
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 8px;
-    padding: 4px 8px;
+    z-index: 1;
+    gap: 2px;
+    padding: 2px 4px;
     background: rgba(0,0,0,0.3);
     border-radius: 12px;
 }
 
 .gallery-dot {
-    width: 8px;
-    height: 8px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 8px solid transparent;
+    background-clip: padding-box;
     border-radius: 50%;
     background-color: rgba(255, 255, 255, 0.5);
     cursor: pointer;
