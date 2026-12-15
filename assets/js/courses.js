@@ -34,8 +34,10 @@
             if (resource.isExternal) {
                 link.target = '_blank';
                 link.rel = 'noopener noreferrer';
-                format = '百度网盘';
-                const code = new URL(link.href).searchParams.get('pwd');
+                const external = new URL(link.href);
+                const baidu = external.hostname === 'pan.baidu.com';
+                format = baidu ? '百度网盘' : external.hostname === 'media.githubusercontent.com' ? 'GitHub ZIP' : '外部链接';
+                const code = baidu && external.searchParams.get('pwd');
                 if (code) {
                     const hint = document.createElement('span');
                     hint.textContent = '提取码 ' + code;

@@ -17,7 +17,8 @@
       "resources": [
         {
           "text": "书籍和复习资料",
-          "link": "../public/courses/必修/物理有机复习资料.zip"
+          "link": "https://media.githubusercontent.com/media/jiaodu1307/sioc-life/main/public/courses/必修/物理有机复习资料.zip",
+          "isExternal": true
         }
       ],
       "aliases": [
