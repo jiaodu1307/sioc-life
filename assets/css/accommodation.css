@@ -1,161 +1,163 @@
-/* Accommodation Section */
-/* Uses common.css .accommodation-section styles */
-
 .dorm-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
 }
 
-.dorm-title a::after { content: ""; position: absolute; inset: 0; }
-.dorm-title a:focus-visible::after { outline: 3px solid #178b80; outline-offset: -3px; }
-
 .dorm-card {
-    position: relative;
     background: var(--bg-card);
     border-radius: var(--border-radius-md);
     overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-    border: 1px solid rgba(0,0,0,0.05);
+    border: 1px solid #dfe8e3;
     box-shadow: var(--shadow-sm);
 }
 
 .dorm-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-hover);
-}
-
-.image-gallery {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16/10;
-    overflow: hidden;
-    background-color: var(--secondary-color);
-}
-
-.gallery-container {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    transition: transform 0.5s ease;
-}
-
-.gallery-item {
-    min-width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--secondary-color);
-}
-
-.gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.gallery-nav {
-    position: absolute;
-    bottom: 15px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    z-index: 1;
-    gap: 2px;
-    padding: 2px 4px;
-    background: rgba(0,0,0,0.3);
-    border-radius: 12px;
-}
-
-.gallery-dot {
-    width: 26px;
-    height: 26px;
-    padding: 0;
-    border: 8px solid transparent;
-    background-clip: padding-box;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.5);
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-.gallery-dot:hover {
-    background-color: rgba(255, 255, 255, 0.8);
-}
-
-.gallery-dot.active {
-    background-color: white;
-    transform: scale(1.2);
-}
-
-.no-image-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: var(--text-light);
-    font-size: 1.1em;
-    text-align: center;
-    padding: 20px;
-    background-color: var(--secondary-color);
+    border-color: #97c6b7;
 }
 
 .dorm-info {
-    padding: 1.5rem;
+    position: relative;
+    padding: 1rem 1.25rem;
 }
 
 .dorm-title {
-    font-size: 1.4rem;
-    margin: 0 0 1rem 0;
-    color: var(--primary-color);
-    font-weight: 700;
+    font-size: 1.15rem;
+    margin: 0 0 .35rem;
+}
+
+.dorm-title a::after {
+    content: '→';
+    padding-left: .4rem;
+}
+
+.dorm-title a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.dorm-details {
+    margin: 0;
+    color: var(--text-light);
+    font-size: .95rem;
+    overflow-wrap: anywhere;
 }
 
 .dorm-details p {
-    margin: 0.5rem 0;
-    color: var(--text-light);
-    font-size: 0.95rem;
+    margin: 0 0 .75rem;
+    line-height: 1.8;
 }
+
+.dorm-details p:last-child { margin-bottom: 0; }
 
 .dorm-details strong {
     color: var(--text-main);
     font-weight: 600;
 }
 
-/* Modal adjustments for accommodation if needed */
-.modal {
-    display: none; 
-    position: fixed; 
-    z-index: 2000; 
-    left: 0;
-    top: 0;
-    width: 100%; 
-    height: 100%; 
-    overflow: auto; 
-    background-color: rgba(0,0,0,0.9); 
-    backdrop-filter: blur(5px);
+.image-gallery {
+    position: relative;
+    aspect-ratio: 16/10;
+    width: 100%;
+    overflow: hidden;
+    background: var(--secondary-color);
+    touch-action: pan-y pinch-zoom;
 }
 
-.modal-content {
-    margin: auto;
+.gallery-photo, .gallery-photo img {
     display: block;
-    width: 80%;
-    max-width: 1000px;
-    border-radius: var(--border-radius-sm);
-    box-shadow: var(--shadow-lg);
-    animation: zoomIn 0.3s ease;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-/* Responsive */
+.gallery-photo:focus-visible {
+    outline-offset: -4px;
+}
+
+.gallery-original {
+    position: absolute;
+    top: .65rem;
+    right: .65rem;
+    color: white;
+    background: #142c2bd9;
+    font-size: .86rem;
+    padding: .4rem .7rem;
+    border-radius: 8px;
+}
+
+.gallery-photo:hover .gallery-original,
+.gallery-photo:focus-visible .gallery-original {
+    background: var(--primary-color);
+}
+
+.gallery-nav {
+    position: absolute;
+    bottom: .65rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    padding: 0 3px;
+    background: #142c2ba8;
+    border-radius: 22px;
+}
+
+.gallery-dot {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.gallery-dot::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    border-radius: 6px;
+    background: #ffffff91;
+}
+
+.gallery-dot:hover::before { background: white; }
+.gallery-dot.active::before { background: white; width: 19px; }
+.gallery-dot:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+
+.no-image-placeholder {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--text-light);
+}
+
+.gallery-photo[hidden], .no-image-placeholder[hidden] { display: none; }
+
+#details-container .image-gallery {
+    aspect-ratio: 4/3;
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 1rem;
+}
+
+#details-container img { object-fit: contain; }
+
+@media (min-width: 920px) {
+    #details-container .accommodation-section {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+        align-items: start;
+        column-gap: 2rem;
+    }
+    #details-container .section-title { grid-column: 1/-1; }
+    #details-container .image-gallery { margin: 0; }
+}
+
 @media (max-width: 768px) {
-    .dorm-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .accommodation-section {
-        padding: 1.5rem;
-    }
+    .accommodation-section { padding: 1rem; }
+    .dorm-grid { gap: 1rem; }
+    .dorm-info { padding: .85rem 1rem; }
+    .gallery-dot { width: 42px; height: 42px; }
 }

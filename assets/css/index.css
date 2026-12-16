@@ -3,7 +3,7 @@
     align-items: center;
 }
 .brand { gap: 10px; color: #164640; font-size: 1.28rem; font-weight: 750; }
-.header-content nav { gap: clamp(18px, 3vw, 40px); }
+.header-content nav { gap: clamp(16px, 2.3vw, 34px); }
 .header-content nav a { font-size: .96rem; font-weight: 550; color: #415752; }
 .header-content nav a:hover, .brand:hover { color: var(--primary-color); }
 .hero {
@@ -46,11 +46,12 @@ form { position: relative; margin-top: 26px; }
     overflow: auto;
 }
 #matches a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border-radius: 8px; color: #173f3b; }
+#matches a { overflow-wrap: anywhere; }
 #matches small { color: #52716b; white-space: nowrap; }
 #matches a:focus, #matches a:hover { background: #eaf5ef; }
 #matches p { padding: 10px; font-size: .92rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.shortcuts { gap: 1.25rem; margin-top: 14px; color: #4f7067; font-size: .9rem; }
+.shortcuts { flex-wrap: wrap; gap: 1.1rem; margin-top: 14px; color: #4f7067; font-size: .9rem; }
 .shortcuts a { text-decoration: underline; text-decoration-color: #a3c6ba; text-underline-offset: 4px; }
 .shortcuts a:hover { color: #134840; }
 main h2 { font-size: 1.4rem; margin: 34px 0 18px; color: #1b3d39; }
@@ -79,8 +80,6 @@ footer.container { background: transparent; margin-top: 46px; padding-block: 40p
 .qr-section { gap: clamp(20px, 6vw, 72px); margin-bottom: 16px; }
 .qr-img { box-shadow: none; border: 1px solid #dce5df; }
 .footer-content a { text-decoration: underline; text-underline-offset: 3px; }
-.comments-section { border: 1px solid #dfe8e3; box-shadow: none; background: white; }
-.comments-section::before, .comments-title::after { display: none; }
 @media (max-width: 1150px) {
     .hero { background-size: 54% auto, cover; }
     .hero-copy { width: 53%; }
@@ -88,7 +87,7 @@ footer.container { background: transparent; margin-top: 46px; padding-block: 40p
 }
 @media (max-width: 940px) {
     .nav-grid, .links-grid { grid-template-columns: 1fr 1fr; }
-    .header-content nav a:nth-child(3), .header-content nav a:nth-child(5) { display: none; }
+
     .hero-copy { width: 58%; }
     .hero p:not(.eyebrow) { font-size: .95rem; }
     .hero { background-size: 47% auto, cover; }
@@ -96,9 +95,9 @@ footer.container { background: transparent; margin-top: 46px; padding-block: 40p
 @media (max-width: 720px) {
     .brand { font-size: 1rem; gap: 6px; }
     .brand img { width: 28px; }
-    .header-content nav { gap: 14px; }
+
     .header-content nav a { font-size: .87rem; }
-    .header-content nav a:nth-child(4) { display: none; }
+
     .hero { padding: 24px 20px min(44vw, 235px); background-size: min(91%, 490px) auto, cover; border-radius: 16px; }
     .hero-copy { width: 100%; }
     .hero h1 { font-size: 2.15rem; margin: 7px 0; }
@@ -107,7 +106,7 @@ footer.container { background: transparent; margin-top: 46px; padding-block: 40p
     .search-bar { padding: 4px 4px 4px 10px; gap: 6px; }
     .search-bar button { padding: 7px 14px; }
     .search-bar input::placeholder { font-size: .81rem; }
-    .shortcuts { font-size: .8rem; gap: 14px; flex-wrap: wrap; }
+    .shortcuts { font-size: .8rem; gap: 8px 12px; flex-wrap: wrap; }
     main h2 { font-size: 1.24rem; margin: 24px 0 12px; }
     .nav-grid, .links-grid { gap: 10px; }
     .nav-card { padding: 14px; }
@@ -122,7 +121,7 @@ footer.container { background: transparent; margin-top: 46px; padding-block: 40p
     .qr-section { gap: 12px; }
 }
 @media (max-width: 380px) {
-    .header-content nav a:first-child, .search-bar svg { display: none; }
+    .search-bar svg { display: none; }
     .shortcuts { gap: 8px; font-size: .76rem; }
     .hero { padding-inline: 14px; }
     .link-item { padding: 10px; }
@@ -149,4 +148,35 @@ footer.container { background: transparent; margin-top: 46px; padding-block: 40p
 }
 @media (max-width: 350px) {
     .guide-heading a::after { display: none; }
+}
+
+#menu-button { display: none; }
+.arrival-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.arrival-grid article { padding: 20px 22px 12px; background: #e8f3ee; border-radius: 16px; }
+.arrival-grid article + article { background: #ebf2fa; }
+.arrival-grid h3 { margin: 0; font-size: 1.13rem; }
+.arrival-grid small { margin-left: .45em; font-size: .85rem; color: #526b65; font-weight: 500; }
+.address-row { display: flex; gap: 4px 10px; align-items: center; flex-wrap: wrap; color: #375453; font-size: .95rem; }
+.arrival-grid nav { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 8px; padding-top: 6px; border-top: 1px solid #245c5724; }
+.arrival-grid nav a { display: block; padding: 9px 0; font-size: .92rem; font-weight: 600; }
+.arrival-grid nav a:hover { text-decoration: underline; text-underline-offset: 4px; color: #0b514a; }
+@media (max-width: 920px) {
+    .header-content { position: relative; }
+    #menu-button:not([hidden]) { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; font: inherit; font-size: .92rem; font-weight: 600; color: var(--primary-color); border: none; background: #e5f2ec; border-radius: 9px; cursor: pointer; }
+    #menu-button[aria-expanded="true"] { color: white; background: var(--primary-color); }
+    #menu-button[aria-expanded="false"] + nav { display: none; }
+    #home-nav { position: absolute; right: 14px; top: calc(100% + 7px); flex-direction: column; align-items: stretch; gap: 2px; width: min(260px, 90vw); padding: 8px; border-radius: 12px; border: 1px solid #d4e4da; background: white; box-shadow: 0 12px 36px #15392f29; }
+    #home-nav a { padding: 11px 16px; border-radius: 7px; font-size: .96rem; }
+    #home-nav a:hover, #home-nav a:focus-visible { background: #eff7f2; }
+    .arrival-grid nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+}
+@media (max-width: 720px) {
+    .arrival-grid { grid-template-columns: 1fr; gap: 10px; }
+    .arrival-grid article { padding: 15px 16px 8px; }
+    .arrival-grid nav { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 4px; }
+    .arrival-grid nav a, .address-row { font-size: .84rem; }
+    #matches small { font-size: .76rem; }
+}
+@media (max-width: 375px) {
+    .arrival-grid nav { grid-template-columns: 1fr 1fr; }
 }

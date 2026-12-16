@@ -1,3 +1,5 @@
+import { categories, courseKeywords, resourceFormat } from './course-index.js';
+
 (() => {
     const list = document.querySelector('#course-list');
     const template = document.querySelector('#course-template');
@@ -6,7 +8,6 @@
     const filters = tools.querySelectorAll('[data-type]');
     const clear = document.querySelector('#course-clear');
     const count = document.querySelector('#course-count');
-    const categories = { compulsory: '必修', elective: '选修' };
     const url = new URL(location.href);
     const initialType = url.searchParams.get('type');
     let type = Object.keys(categories).includes(initialType) ? initialType : 'all';
@@ -23,20 +24,19 @@
         const teachers = card.querySelector('.course-teachers');
         teachers.textContent = course.teachers ? '授课老师 · ' + course.teachers : '';
         const files = card.querySelector('.course-files');
-        const keywords = [course.title, course.teachers, ...(course.aliases || [])];
+        const keywords = courseKeywords(course, category);
 
         for (const resource of course.resources) {
             const row = document.createElement('div');
             const link = document.createElement('a');
             link.href = resource.link;
             row.append(link);
-            let format;
+            const format = resourceFormat(resource);
             if (resource.isExternal) {
                 link.target = '_blank';
                 link.rel = 'noopener noreferrer';
                 const external = new URL(link.href);
                 const baidu = external.hostname === 'pan.baidu.com';
-                format = baidu ? '百度网盘' : external.hostname === 'media.githubusercontent.com' ? 'GitHub ZIP' : '外部链接';
                 const code = baidu && external.searchParams.get('pwd');
                 if (code) {
                     const hint = document.createElement('span');
@@ -45,14 +45,11 @@
                 }
             } else {
                 link.download = '';
-                format = resource.link.split('.').pop().toUpperCase();
-                keywords.push(resource.link.split('/').pop());
             }
             const label = document.createElement('strong');
             label.textContent = format + (resource.isExternal ? ' ↗' : ' ↓');
             link.append(resource.text, label);
             files.append(row);
-            keywords.push(resource.text, format);
         }
 
         if (!course.resources.length) files.textContent = '暂无公开附件，请留意年级群通知。';

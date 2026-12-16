@@ -407,3 +407,18 @@ footer {
     text-decoration: underline;
     color: var(--accent-color);
 }
+
+button.copy {
+    color: var(--primary-color);
+    background: white;
+    border: 1px solid #c8ddd5;
+    font: inherit;
+    font-size: .83rem;
+    font-weight: 600;
+    min-height: 36px;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 9px;
+    white-space: nowrap;
+}
+button.copy:hover { background: #f1f9f5; border-color: #77a598; }

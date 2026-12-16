@@ -99,3 +99,25 @@ select { width: 130px; max-width: 60%; }
     #jump a { padding: 10px 12px; }
     #jump { gap: 8px; }
 }
+
+.campus-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
+.touch-tip { display: none; }
+#model:focus-visible { outline-offset: -4px; }
+@media (pointer: coarse) {
+    .desktop-tip { display: none; }
+    .touch-tip { display: inline; }
+}
+@media (max-width: 920px) {
+    #places.has-selection #info { order: -1; border: 0; padding: 0; }
+    #places.has-selection .side-top { border-top: 1px solid #dbe6e1; padding-top: 12px; }
+    #info h3 { margin-bottom: 6px; }
+    #description { margin: 4px 0; }
+}
+@media (max-width: 570px) {
+    .campus-tools { justify-content: space-between; width: 100%; gap: 4px; }
+    .campus-tools .copy { padding-inline: 8px; }
+    #places { padding: 14px; }
+    #description { font-size: .93rem; line-height: 1.65; }
+    #stage { min-height: clamp(275px, min(90vw,43svh),460px); }
+    #hint { line-height: 1.5; }
+}

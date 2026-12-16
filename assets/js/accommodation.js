@@ -1,128 +1,145 @@
-document.addEventListener('DOMContentLoaded', () => {
-    fetch('../assets/data/accommodation.json')
-        .then(response => {
-            if (!response.ok) throw new Error('Failed to load accommodation data');
-            return response.json();
-        })
-        .then(data => {
-            renderAccommodation(data);
-            initGalleries();
-        })
-        .catch(error => {
-            console.error('Error loading accommodation:', error);
-            document.querySelector('.accommodation-section').innerHTML = '<p style="text-align:center;">加载数据失败，请刷新重试。</p>';
-        });
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const response = await fetch('../assets/data/accommodation.json');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        renderAccommodation(await response.json());
+    } catch (error) {
+        console.error('住宿资料加载失败', error);
+        document.querySelector('.accommodation-section').textContent = '住宿资料暂时无法加载，请刷新重试。';
+    }
 });
 
+function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+}
+
 function renderAccommodation(data) {
-    const insideGrid = document.getElementById('inside-grid');
-    const outsideGrid = document.getElementById('outside-grid');
-    const mainContainer = document.querySelector('main.container');
+    const details = element('div');
+    details.id = 'details-container';
+    for (const group of ['inside', 'outside']) {
+        const grid = document.getElementById(group + '-grid');
+        grid.replaceChildren();
+        for (const item of data[group]) {
+            const card = element('article', 'dorm-card');
+            const title = element('h3', 'dorm-title');
+            const jump = element('a', '', item.name);
+            jump.href = '#' + item.id;
+            title.append(jump);
+            const intro = element('div', 'dorm-info');
+            intro.append(title, element('p', 'dorm-details', item.summary));
 
-    // 1. Render Overview Grids
-    if (insideGrid) renderOverviewGrid(data.inside, insideGrid);
-    if (outsideGrid) renderOverviewGrid(data.outside, outsideGrid);
+            const section = element('section', 'accommodation-section');
+            section.id = item.id;
+            const info = element('div', 'dorm-details');
+            for (const [key, value] of Object.entries(item.details)) {
+                const line = element('p');
+                line.append(element('strong', '', key + '：'), value);
+                info.append(line);
+            }
 
-    // 2. Render Detailed Sections (Append to main container before comments)
-    // Find where to insert: after the last overview section and before comments
-    const commentsSection = document.querySelector('.comments-section');
-    
-    // Create a container for details if not exists
-    let detailsContainer = document.getElementById('details-container');
-    if (!detailsContainer) {
-        detailsContainer = document.createElement('div');
-        detailsContainer.id = 'details-container';
-        mainContainer.insertBefore(detailsContainer, commentsSection);
+            const [cover, album] = roomGalleries(item);
+            card.append(cover, intro);
+            section.append(element('h2', 'section-title', item.name), album, info);
+            grid.append(card);
+            details.append(section);
+        }
     }
-
-    renderDetailSections(data.inside, detailsContainer);
-    renderDetailSections(data.outside, detailsContainer);
-    
-    // Details are created after the request, so the initial URL fragment may not have a target yet.
+    document.querySelector('main .comments-section').before(details);
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
 
-function renderOverviewGrid(items, container) {
-    container.innerHTML = items.map(item => `
-        <div class="dorm-card">
-            <div class="image-gallery">
-                <div class="gallery-container">
-                    ${item.images.map(img => `
-                        <div class="gallery-item">
-                            <img loading="lazy" src="${img}" alt="${item.name}">
-                        </div>
-                    `).join('')}
-                </div>
-                ${item.images.length > 1 ? `
-                <div class="gallery-nav">
-                    ${item.images.map((_, i) => `<button type="button" aria-label="第 ${i + 1} 张照片" class="gallery-dot ${i === 0 ? 'active' : ''}"></button>`).join('')}
-                </div>
-                ` : ''}
-            </div>
-            <div class="dorm-info">
-                <h3 class="dorm-title"><a href="#${item.id}">${item.name}</a></h3>
-                <p class="dorm-details">${item.summary}</p>
-            </div>
-        </div>
-    `).join('');
-}
+// Keep the selected photo when jumping from a card to its details. Each view
+// has just one lazy image, so the other slides make no requests until selected.
+function roomGalleries({ id, name, images }) {
+    let current = 0;
+    const views = [createView(false), createView(true)];
 
-function renderDetailSections(items, container) {
-    items.forEach(item => {
-        const section = document.createElement('section');
-        section.id = item.id;
-        section.className = 'accommodation-section';
-        
-        const detailsHtml = Object.entries(item.details).map(([key, value]) => 
-            `<p><strong>${key}：</strong>${value}</p>`
-        ).join('');
-
-        section.innerHTML = `
-            <h2 class="section-title">${item.name}</h2>
-            <div class="image-gallery">
-                <div class="gallery-container">
-                    ${item.images.map(img => `
-                        <div class="gallery-item">
-                            <img loading="lazy" src="${img}" alt="${item.name}">
-                        </div>
-                    `).join('')}
-                </div>
-                ${item.images.length > 1 ? `
-                <div class="gallery-nav">
-                    ${item.images.map((_, i) => `<button type="button" aria-label="第 ${i + 1} 张照片" class="gallery-dot ${i === 0 ? 'active' : ''}"></button>`).join('')}
-                </div>
-                ` : ''}
-            </div>
-            <div class="dorm-info">
-                <div class="dorm-details">
-                    ${detailsHtml}
-                </div>
-            </div>
-        `;
-        container.appendChild(section);
-    });
-}
-
-function initGalleries() {
-    // Add event listeners for all gallery dots
-    document.body.addEventListener('click', (e) => {
-        if (e.target.classList.contains('gallery-dot')) {
-            e.preventDefault();
-            e.stopPropagation();
-            
-            const dot = e.target;
-            const nav = dot.parentElement;
-            const gallery = nav.parentElement; // .image-gallery
-            const container = gallery.querySelector('.gallery-container');
-            const dots = nav.querySelectorAll('.gallery-dot');
-            const index = Array.from(dots).indexOf(dot);
-
-            // Update active dot
-            dots.forEach(d => d.classList.remove('active'));
-            dot.classList.add('active');
-
-            // Slide container
-            container.style.transform = `translateX(-${index * 100}%)`;
+    function show(index) {
+        current = (index + images.length) % images.length;
+        const original = images[current];
+        const preview = original.replace(/\/images\/(?:宿舍|dorms)\//, '/images/thumbs/宿舍/')
+            .replace(/\.jpe?g$/i, '.webp');
+        for (const { photo, img, dots, unavailable, detail } of views) {
+            photo.href = detail ? original : '#' + id;
+            photo.hidden = false;
+            unavailable.hidden = true;
+            img.alt = name + '，第 ' + (current + 1) + ' 张，共 ' + images.length + ' 张';
+            img.onerror = () => {
+                if (img.getAttribute('src') !== original) {
+                    img.src = original;
+                } else {
+                    photo.hidden = true;
+                    unavailable.hidden = false;
+                }
+            };
+            img.src = preview;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === current);
+                dot.setAttribute('aria-pressed', i === current);
+            });
         }
-    });
+    }
+
+    function createView(detail) {
+        const gallery = element('div', 'image-gallery');
+        const photo = element('a', 'gallery-photo');
+        const img = new Image();
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.draggable = false;
+        photo.append(img);
+        if (detail) {
+            photo.target = '_blank';
+            photo.rel = 'noopener noreferrer';
+            photo.append(element('span', 'gallery-original', '查看原图 ↗'));
+        } else {
+            photo.title = '查看住宿详情';
+        }
+        const unavailable = element('div', 'no-image-placeholder', '这张照片暂时无法显示');
+        gallery.append(photo, unavailable);
+
+        const dots = [];
+        if (images.length > 1) {
+            const nav = element('div', 'gallery-nav');
+            nav.setAttribute('role', 'group');
+            nav.setAttribute('aria-label', name + '照片');
+            images.forEach((_, i) => {
+                const dot = element('button', 'gallery-dot');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', '第 ' + (i + 1) + ' 张照片');
+                dot.onclick = () => show(i);
+                dots.push(dot);
+                nav.append(dot);
+            });
+            gallery.append(nav);
+            gallery.addEventListener('keydown', event => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                show(current + (event.key === 'ArrowLeft' ? -1 : 1));
+                if (nav.contains(event.target)) dots[current].focus({ preventScroll: true });
+            });
+
+            let start;
+            gallery.addEventListener('touchstart', event => {
+                start = event.touches.length === 1 ? event.touches[0] : null;
+            }, { passive: true });
+            gallery.addEventListener('touchend', event => {
+                if (!start) return;
+                const dx = event.changedTouches[0].clientX - start.clientX;
+                const dy = event.changedTouches[0].clientY - start.clientY;
+                start = null;
+                if (Math.abs(dx) < 36 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+                if (event.cancelable) event.preventDefault();
+                show(current + (dx < 0 ? 1 : -1));
+            });
+        }
+        return { gallery, photo, img, dots, unavailable, detail };
+    }
+
+    if (images.length) show(0);
+    else for (const view of views) view.photo.hidden = true;
+    return views.map(view => view.gallery);
 }

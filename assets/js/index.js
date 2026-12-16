@@ -1,19 +1,64 @@
+import { courseKeywords } from './course-index.js';
+
+const menuButton = document.querySelector('#menu-button');
+const nav = document.querySelector('#home-nav');
+const isMobile = matchMedia('(max-width: 920px)');
+function showMenu(open) {
+    menuButton.setAttribute('aria-expanded', String(open));
+}
+menuButton.hidden = false;
+menuButton.onclick = () => showMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+isMobile.addEventListener('change', () => showMenu(false));
+nav.addEventListener('click', () => showMenu(false));
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        showMenu(false);
+        menuButton.focus();
+    }
+});
+function dismissMenu(event) {
+    if (!nav.contains(event.target) && !menuButton.contains(event.target)) showMenu(false);
+}
+document.addEventListener('pointerdown', dismissMenu);
+document.addEventListener('focusin', dismissMenu);
+
+// Canonicalise building numbers only in building names. Don't turn 7 号线 into a building.
+function normalize(value) {
+    return value.normalize('NFKC').toLowerCase().replace(/[()·\s-]/g, '')
+        .replace(/([一二三四五六七八九十]{1,3})(?=号楼|栋|#)/g, number => {
+            const digits = '零一二三四五六七八九';
+            if (!number.includes('十')) return digits.indexOf(number);
+            const [tens, units] = number.split('十');
+            return (tens ? digits.indexOf(tens) : 1) * 10 + (units ? digits.indexOf(units) : 0);
+        })
+        .replace(/(\d+)(?:号楼|栋|#楼?)/g, '#$1号楼');
+}
+
 (() => {
     const input = document.querySelector('#query');
     const form = input.form;
     const matches = document.querySelector('#matches');
     const status = document.querySelector('#search-status');
     const items = [];
-    const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[()\s-]/g, '');
-    function add(title, section, url, words = []) {
-        items.push({ title, section, url, terms: normalize([title, ...words].join('|')) });
+    function add(title, section, url, words = [], site = '') {
+        items.push({ title, section, url, site, terms: normalize([title, ...words].join('|')) });
     }
+    add('第一次来所', '双园区', '#visit', ['新生 报到 报道 地址 入学指南 园区地址']);
+    add('联系与反馈', '首页', '#contact', ['二手群 闲置交易 研究生会 公众号 微信群 站长 小红书 联系方式 纠错']);
+    add('常用链接', '首页', '#links', ['官网 邮箱 系统入口']);
+    add('枫林园区到所路线', '交通出行', 'life/transportation.html#fenglin',
+        ['枫林交通 徐汇交通 枫林地址 零陵路345号 东安路站 1号口 枫林怎么去']);
+    add('临港园区到所路线', '交通出行', 'life/transportation.html#lingang',
+        ['临港交通 奉贤交通 临港地址 平峰路90号 临港怎么去']);
+    add('枫林宿舍', '住宿指南', 'life/accommodation.html#inside-grid', ['枫林住宿 徐汇宿舍 所里宿舍']);
+    add('枫林餐饮', '餐饮攻略', 'life/food.html?campus=fenglin', ['枫林吃饭 枫林美食']);
+    add('临港餐饮', '餐饮攻略', 'life/food.html?campus=lingang', ['临港吃饭 临港美食']);
 
     [
-        ['proposal', '开题报告', '开题申请 登记表'],
-        ['midterm', '中期考核', '考核登记表 中期报告'],
-        ['doctoral', '转博考核', '升学 硕博连读'],
-        ['graduation', '毕业与离所', '论文 答辩 学位申请 送审'],
+        ['proposal', '开题报告', '开题清单 开题申请 登记表'],
+        ['midterm', '中期考核', '中期清单 考核登记表 中期报告'],
+        ['doctoral', '转博考核', '转博清单 升学 硕博连读'],
+        ['graduation', '毕业与离所', '毕业清单 离所清单 论文 答辩 学位申请 送审'],
         ['templates', '空白模板', '实验记录 笔记 下载'],
         ['notes', '研一课程笔记', '复习 模板'],
         ['seminar', '组会与 Seminar 文献报告', '汇报 PPT 模板'],
@@ -22,7 +67,7 @@
         ['evaluation', '推理与评估', '实验记录 机器学习 模板']
     ].forEach(([id, title, words]) => add(title, '学业清单', 'study/resources.html#' + id, [words]));
     add('临港园区 3D 导览', '立体示意', 'life/campus.html?campus=lingang', ['临港地图 临港园区地图 楼号 校区']);
-    add('枫林园区 3D 导览', '立体示意', 'life/campus.html?campus=fenglin', ['徐汇 老园区 枫林地图 枫林园区地图 君谋楼 长恭厅']);
+    add('枫林园区 3D 导览', '立体示意', 'life/campus.html?campus=fenglin', ['徐汇 老园区 枫林地图 枫林园区地图 楼号 校区']);
     add('两园区往返', '交通出行', 'life/transportation.html#transfer', ['江平专线 沈杜公路 江山路正博路 枫林到临港 临港到枫林 公交']);
     add('临港园区去蓝湾天地', '交通出行', 'life/transportation.html#blue-bay', ['临港7路 云樱路']);
     add('临港球馆和活动室', '休闲运动', 'life/entertainment.html#lingang', ['临港运动 临港健身 篮球 羽毛球']);
@@ -35,15 +80,31 @@
     });
     document.querySelectorAll('.link-item').forEach(link => add(link.textContent.trim(), '常用链接 ↗', link.href));
 
+    function indexPlaces({sites}) {
+        for (const [key, site] of Object.entries(sites)) {
+            const campus = site.name.replace('园区', '');
+            const ids = new Set([...site.blocks.map(b => b[0]), ...Object.keys(site.places).map(Number)]);
+            for (const id of ids) {
+                const place = site.places[id];
+                // 所公寓 has an internal ID but no public building number.
+                const building = place?.title || id + ' 号楼';
+                const label = place?.title || (place ? building + ' · ' + place.name : building);
+                const words = [building, place?.short, place?.name].filter(Boolean);
+                add(label, site.name + ' · 3D', 'life/campus.html?campus=' + key + '&place=' + id,
+                    words.flatMap(word => [word, campus + word, site.name + word]), key);
+            }
+        }
+    }
+
     let loading;
     let incomplete = false;
     function loadIndex() {
         if (loading) return loading;
         const sources = {
             courses(data) {
-                Object.values(data).flat().forEach(course => add(course.title, '课程资料',
+                Object.entries(data).forEach(([category, courses]) => courses.forEach(course => add(course.title, '课程资料',
                     'study/courses.html?q=' + encodeURIComponent(course.title),
-                    [course.teachers, ...(course.aliases || []), ...course.resources.map(r => r.text)]));
+                    courseKeywords(course, category))));
             },
             food(data) {
                 data.forEach(item => {
@@ -56,18 +117,26 @@
             },
             accommodation(data) {
                 Object.values(data).flat().forEach(room => add(room.name, '宿舍指南',
-                    'life/accommodation.html#' + room.id, [room.summary, room.shortName.replace('园区', '') + '宿舍']));
+                    'life/accommodation.html#' + room.id, [room.summary, room.shortName.replace('园区', '') + '宿舍', room.shortName.replace('园区', '') + '住宿']));
             }
         };
-        loading = Promise.all(Object.entries(sources).map(async ([file, read]) => {
-            try {
-                const res = await fetch('assets/data/' + file + '.json');
-                if (!res.ok) throw new Error();
-                read(await res.json());
-            } catch {
-                incomplete = true;
+        // Apply the sources in a stable order even when a cached module arrives first.
+        const requests = Object.entries(sources).map(async ([file, read]) => {
+            const res = await fetch('assets/data/' + file + '.json');
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            return () => read(data);
+        });
+        requests.push(import('./campus-data.js').then(module => () => indexPlaces(module)));
+        loading = Promise.allSettled(requests).then(results => {
+            for (const result of results) {
+                if (result.status === 'rejected') {
+                    incomplete = true;
+                    continue;
+                }
+                try { result.value(); } catch { incomplete = true; }
             }
-        }));
+        });
         return loading;
     }
 
@@ -77,11 +146,30 @@
     }
 
     function showResults() {
-        const terms = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+        const terms = input.value.normalize('NFKC').trim()
+            .replace(/([0-9一二三四五六七八九十])\s+(?=号楼|栋|#)/g, '$1')
+            .split(/\s+/).map(normalize).filter(Boolean);
         if (!terms.length || document.activeElement !== input) return close();
         const results = items.filter(item => terms.every(term => item.terms.includes(term)));
-        results.sort((a, b) => Number(normalize(b.title).includes(terms[0])) - Number(normalize(a.title).includes(terms[0])));
+        const query = terms.join('');
+        const byNumber = query.includes('号楼');
+        function score(item) {
+            const title = normalize(item.title);
+            if (item.site && byNumber) return 5;
+            if (title === query) return 4;
+            if (item.site && /(宿舍|食堂|住宿)$/.test(query)) return 0;
+            if (title.includes(terms[0])) return 2;
+            return 1;
+        }
+        results.sort((a, b) => score(b) - score(a));
         matches.replaceChildren();
+        const campuses = new Set(results.map(item => item.site).filter(Boolean));
+        if (campuses.size > 1 && byNumber) {
+            const prompt = document.createElement('p');
+            prompt.textContent = '两个园区都有这个楼号，请选择园区。';
+            prompt.id = 'choose-campus';
+            matches.append(prompt);
+        }
         for (const item of results) {
             const link = document.createElement('a');
             link.href = item.url;
@@ -99,6 +187,7 @@
         matches.hidden = false;
     }
 
+    matches.addEventListener('click', close);
     input.addEventListener('focus', loadIndex);
     input.addEventListener('click', () => loadIndex().then(showResults));
     input.addEventListener('input', () => loadIndex().then(showResults));
@@ -107,7 +196,7 @@
         await loadIndex();
         input.focus();
         showResults();
-        if (!matches.hidden) matches.querySelector('a')?.click();
+        if (!matches.hidden && !matches.querySelector('#choose-campus')) matches.querySelector('a')?.click();
     });
     form.addEventListener('keydown', event => {
         if (event.isComposing) return;

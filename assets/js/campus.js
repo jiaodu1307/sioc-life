@@ -28,7 +28,7 @@ function linkList(target, items) {
 function updateURL() {
     const url = new URL(location.href);
     url.searchParams.set('campus', key);
-    if (site.north && view.pitch===Math.PI/2) url.searchParams.set('view','plan');
+    if (view.pitch===Math.PI/2) url.searchParams.set('view','plan');
     else url.searchParams.delete('view');
     if (selected) url.searchParams.set('place', selected);
     else url.searchParams.delete('place');
@@ -49,6 +49,7 @@ function selectPlace(id, recenter = false) {
         view.pitch=Math.PI/2;
     }
     const label = selected ? nameOf(selected) : site.name;
+    byId('places').classList.toggle('has-selection', !!selected);
     byId('buildings').value = selected;
     byId('place-title').textContent = label + (place && !place.title ? ' · ' + place.name : '');
     byId('description').textContent = selected ? place?.text ||
@@ -65,11 +66,11 @@ function showSite(nextKey, initial = 0, plan = false) {
     site = sites[key];
     geometry = buildModel(site);
     reset();
-    if (plan && site.north) view.pitch=Math.PI/2;
+    if (plan) { view.yaw=-(site.north ?? 0); view.pitch=Math.PI/2; }
     document.querySelectorAll('[data-site]').forEach(btn => btn.setAttribute('aria-pressed',btn.dataset.site===key));
     byId('address').textContent = site.address + ' · 交通 →';
     byId('address').href = 'transportation.html#' + key;
-    byId('plan').title = site.north ? '俯视时上方为北' : '切换俯视';
+    byId('plan').title = '切换俯视，起始方向为上北下南';
     byId('dining').href = 'food.html?campus=' + key;
     byId('sports').href = 'entertainment.html#' + key;
     byId('dorm').href = key==='lingang' ? 'accommodation.html#outside-g' : 'accommodation.html#inside-a';
@@ -205,18 +206,28 @@ byId('buildings').onchange=e=>selectPlace(Number(e.target.value),true);
 document.querySelectorAll('[data-site]').forEach(btn=>btn.onclick=()=>showSite(btn.dataset.site));
 canvas.addEventListener('wheel',e=>{
     if(e.ctrlKey || e.metaKey) return;
+    // Let the page scroll until the viewer is focused, and again at either limit.
+    if (document.activeElement !== canvas || !e.deltaY ||
+        (view.zoom <= .72 && e.deltaY > 0) || (view.zoom >= 3.6 && e.deltaY < 0)) return;
     e.preventDefault();
     zoom(Math.exp(-clamp(e.deltaY,-180,180)*.0016));
 },{passive:false});
 canvas.addEventListener('keydown',e=>{
+    if (e.shiftKey && e.key.startsWith('Arrow')) {
+        e.preventDefault();
+        shift(e.key==='ArrowLeft' ? -24 : e.key==='ArrowRight' ? 24 : 0,
+            e.key==='ArrowUp' ? -24 : e.key==='ArrowDown' ? 24 : 0);
+        return;
+    }
     const actions = {ArrowLeft:()=>orbit(-.16,0),ArrowRight:()=>orbit(.16,0),ArrowUp:()=>orbit(0,.12),
-        ArrowDown:()=>orbit(0,-.12),'+':()=>zoom(1.2),'=':()=>zoom(1.2),'-':()=>zoom(1/1.2),Home:()=>{reset();selectPlace(0);},Escape:()=>selectPlace(0)};
+        ArrowDown:()=>orbit(0,-.12),'+':()=>zoom(1.2),'=':()=>zoom(1.2),'-':()=>zoom(1/1.2),Home:()=>{reset();selectPlace(0);},Escape:()=>{selectPlace(0);canvas.blur();}};
     if (Object.hasOwn(actions,e.key)) { e.preventDefault();actions[e.key](); }
 });
 
 let tap;
 canvas.addEventListener('pointerdown',e=>{
     if (e.button!==0 || pointers.size>=2) return;
+    if (e.pointerType === 'mouse') canvas.focus({preventScroll:true});
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,[e.clientX,e.clientY]);
     tap=pointers.size===1 ? [e.clientX,e.clientY] : null;

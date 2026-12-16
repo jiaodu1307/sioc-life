@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="上海有机所同学整理的研究生生活指南。查课程和宿舍、找开题毕业表格、下载笔记模板，逛逛徐汇和临港园区。">
+    <meta name="description" content="上海有机所同学整理的研究生生活指南。查课程和宿舍、找开题毕业表格、下载笔记模板，逛逛枫林和临港园区。">
     <title>SIOC 生活指南 · 上海有机所研究生手册</title>
     <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/common.css">
@@ -14,7 +14,11 @@
     <header>
         <div class="header-content">
             <a class="brand" href="./"><img src="assets/images/mark.svg" alt="" width="35" height="35">SIOC 生活指南</a>
-            <nav aria-label="主导航">
+            <button type="button" id="menu-button" aria-controls="home-nav" aria-expanded="false" hidden>
+                <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>菜单
+            </button>
+            <nav id="home-nav" aria-label="主导航">
+                <a href="#visit">第一次来所</a>
                 <a href="study/courses.html">课程资料</a>
                 <a href="study/resources.html">学业清单</a>
                 <a href="life/campus.html">3D 导览</a>
@@ -26,19 +30,19 @@
     <main class="container">
         <section class="hero">
             <div class="hero-copy">
-                <p class="eyebrow">徐汇 &nbsp; / &nbsp; 临港</p>
+                <p class="eyebrow">枫林（徐汇） &nbsp; / &nbsp; 临港</p>
                 <h1>在有机所读研</h1>
                 <p>上海有机所同学整理的学习资料与生活经验。</p>
                 <form role="search" action="study/courses.html">
                     <div class="search-bar">
                         <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-                        <input type="search" name="q" id="query" aria-label="搜索指南和课程" placeholder="搜课程、老师、宿舍或办事清单" autocomplete="off" maxlength="80" required>
+                        <input type="search" name="q" id="query" aria-label="搜索课程、老师、楼号和生活指南" aria-controls="matches" placeholder="搜课程、老师、楼号或攻略" autocomplete="off" maxlength="80" required>
                         <button>搜索</button>
                     </div>
                     <div id="matches" hidden></div>
                     <span id="search-status" class="visually-hidden" role="status"></span>
                 </form>
-                <div class="shortcuts"><a href="life/accommodation.html#outside-g">临港宿舍</a><a href="study/resources.html#templates">实验记录模板</a><a href="study/resources.html#graduation">毕业清单</a></div>
+                <div class="shortcuts"><a href="#visit">第一次来所</a><a href="life/accommodation.html#outside-g">临港宿舍</a><a href="study/resources.html#templates">记录模板</a><a href="study/resources.html#graduation">毕业清单</a></div>
             </div>
         </section>
         <section id="guide">
@@ -92,6 +96,40 @@
             </a>
             </div>
         </section>
+        <section id="visit" aria-labelledby="visit-title">
+            <div class="guide-heading">
+                <h2 id="visit-title">第一次来所</h2>
+                <a href="life/transportation.html#transfer">两园区往返</a>
+            </div>
+            <div class="arrival-grid">
+                <article>
+                    <h3>枫林园区 <small>徐汇</small></h3>
+                    <div class="address-row">
+                        <span id="fenglin-address">上海市徐汇区零陵路345号</span>
+                        <button type="button" class="copy" data-copy="fenglin-address" hidden>复制地址</button>
+                    </div>
+                    <nav aria-label="枫林到所指南">
+                        <a href="life/transportation.html#fenglin">来所路线</a>
+                        <a href="life/campus.html?campus=fenglin&amp;view=plan">园区俯视图</a>
+                        <a href="life/food.html?campus=fenglin">7 号楼食堂</a>
+                        <a href="life/accommodation.html#inside-grid">宿舍实拍</a>
+                    </nav>
+                </article>
+                <article>
+                    <h3>临港园区 <small>奉贤</small></h3>
+                    <div class="address-row">
+                        <span id="lingang-address">上海市奉贤区平峰路90号</span>
+                        <button type="button" class="copy" data-copy="lingang-address" hidden>复制地址</button>
+                    </div>
+                    <nav aria-label="临港到所指南">
+                        <a href="life/transportation.html#lingang">来所路线</a>
+                        <a href="life/campus.html?campus=lingang&amp;view=plan">园区俯视图</a>
+                        <a href="life/food.html?campus=lingang">2 号楼食堂</a>
+                        <a href="life/accommodation.html#outside-g">宿舍实拍</a>
+                    </nav>
+                </article>
+            </div>
+        </section>
         <!-- Quick Links -->
         <section class="quick-links" id="links">
             <h2>常用链接</h2>
@@ -117,7 +155,7 @@
     </main>
 
     <footer class="container">
-        <div class="qr-section" id="contact">
+        <div class="qr-section" id="contact" tabindex="-1">
             <div class="qr-item">
                 <img loading="lazy" src="assets/images/contact/sioc-yjsh.jpg" alt="研究生会微信公众号二维码" class="qr-img">
                 <p class="qr-desc">研究生会微信公众号</p>
@@ -141,21 +179,8 @@
             <div class="comments-container">
                 <h3 class="comments-title">评论与讨论</h3>
                 <div id="giscus-container">
-                    <script src="https://giscus.app/client.js"
-                            data-repo="jiaodu1307/sioc-life"
-                            data-repo-id="R_kgDOOV7PfQ"
-                            data-category="General"
-                            data-category-id="DIC_kwDOOV7Pfc4CxHjU"
-                            data-mapping="pathname"
-                            data-strict="0"
-                            data-reactions-enabled="1"
-                            data-emit-metadata="0"
-                            data-input-position="bottom"
-                            data-theme="preferred_color_scheme"
-                            data-lang="zh-CN"
-                            crossorigin="anonymous"
-                            async>
-                    </script>
+                    <span role="status"></span>
+                    <a href="https://github.com/jiaodu1307/sioc-life/discussions" target="_blank" rel="noopener noreferrer">在 GitHub 查看讨论 ↗</a>
                 </div>
                 <div class="comments-info">
                     <p>登录 GitHub 即可参与讨论，请勿在评论中发布私人信息。</p>
@@ -168,6 +193,6 @@
 
     <button id="backToTopBtn" title="回到顶部">↑</button>
     <script src="assets/js/common.js"></script>
-    <script src="assets/js/index.js"></script>
+    <script type="module" src="assets/js/index.js"></script>
 </body>
 </html>

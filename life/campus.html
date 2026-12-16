@@ -8,6 +8,7 @@
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/campus.css">
+    <script src="../assets/js/common.js" defer></script>
     <script type="module" src="../assets/js/campus.js"></script>
 </head>
 <body>
@@ -24,12 +25,15 @@
                 <button data-site="lingang" aria-pressed="true">临港园区</button>
                 <button data-site="fenglin" aria-pressed="false">枫林园区</button>
             </div>
-            <a id="address" href="transportation.html">查看交通路线 →</a>
+            <div class="campus-tools">
+                <a id="address" href="transportation.html">查看交通路线 →</a>
+                <button type="button" class="copy" data-copy="url" title="复制当前园区、楼栋和视图链接" hidden>复制链接</button>
+            </div>
         </div>
         <div class="viewer">
             <div class="scene">
                 <div id="stage">
-                    <canvas id="model" tabindex="0" aria-label="园区立体示意图，可用方向键旋转和倾斜，加减键缩放，Home 复位" aria-describedby="hint"></canvas>
+                    <canvas id="model" tabindex="0" aria-label="园区立体示意图，可用方向键旋转和倾斜，加减键缩放，Shift 配合方向键平移，Home 复位" aria-describedby="hint"></canvas>
                     <div id="labels" aria-hidden="true"></div>
                     <div class="stamp">示意模型 · 非等比例</div>
                     <div id="north" aria-hidden="true"><span>北</span>▲</div>
@@ -43,9 +47,9 @@
                     <button id="toggle" aria-pressed="true">标注</button>
                     <button id="reset">复位</button>
                 </div>
-                <p id="hint">拖动旋转和倾斜，双指或滚轮缩放。放大后可双指或按住 Shift 拖动平移。</p>
+                <p id="hint"><span class="desktop-tip">拖动旋转，点进模型后滚轮缩放，按住 Shift 拖动平移。</span><span class="touch-tip">拖动旋转，双指缩放或平移，点楼看详情。</span></p>
             </div>
-            <aside>
+            <aside id="places">
                 <div class="side-top">
                     <h2>找一栋楼</h2>
                     <select id="buildings" aria-label="按楼号查看"></select>
