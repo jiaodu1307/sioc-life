@@ -61,14 +61,39 @@ export function buildModel(site) {
         for (let i=0;i<count;i++) tree(x+dx*i,y+dy*i,2.4+random()*1.55);
     }
     const [w,d]=site.size;
-    box(0,0,w+4,d+4,-7,5,'91b9ad','a8c5b6');
-    box(0,0,w,d,-2,2,'f9f3dd','dbe6ce');
-    tile(0,0,w-5,d-5,.02,'a1b4b6');
-    tile(0,0,w-23,d-23,.04,'f2ebdb');
-    tile(0,0,w-28,d-28,.06,'c1d9aa');
-    for (const side of [-1,1]) {
-        for(let x=-w/2+10; x<w/2-7; x+=9) tile(x,side*(d/2-7),4,.55,.1,'f9f7e0');
-        for(let y=-d/2+10; y<d/2-7; y+=9) tile(side*(w/2-7),y,.55,4,.1,'f9f7e0');
+    if (site.cornerLot) {
+        // Only the south and east sides meet public roads. The apartment
+        // occupies the short extension at the southwest corner of the site.
+        for (const [x,y,width,depth] of [[18,0,194,216],[-96,74,34,68]]) {
+            box(x,y,width,depth,-7,5,'91b9ad','a8c5b6');
+            box(x,y,width,depth,-2,2,'f9f3dd','dbe6ce');
+            tile(x,y,width,depth,.06,'c1d9aa');
+        }
+        tile(1,99,228,18,.07,'f2ebdb');
+        tile(106,-9,18,198,.07,'f2ebdb');
+        tile(1,101,228,12,.08,'92a9ab');
+        tile(108,-6,12,204,.08,'92a9ab');
+        for (let x=-108;x<102;x+=9) tile(x,101,4,.6,.1,'f9f7e0');
+        for (let y=-103;y<92;y+=9) tile(108,y,.6,4,.1,'f9f7e0');
+        // Neighbouring crescent-shaped building, deliberately unnumbered.
+        tile(53,-81,88,54,.09,'d6ded5');
+        for (let i=-5;i<=5;i++) {
+            const x=54+i*5, y=-79-i*i*.19;
+            box(x,y,5.05,18,0,34,'c1cbc8','e5ebe6');
+            for (let z=2;z<33;z+=4) box(x,y,5.06,18.2,z,1.9,'95a9aa');
+        }
+        oval(54,-81,6,6,34.1,'f2f3ee');
+        oval(54,-81,4,4,34.2,'bdc9c7');
+    } else {
+        box(0,0,w+4,d+4,-7,5,'91b9ad','a8c5b6');
+        box(0,0,w,d,-2,2,'f9f3dd','dbe6ce');
+        tile(0,0,w-5,d-5,.02,'a1b4b6');
+        tile(0,0,w-23,d-23,.04,'f2ebdb');
+        tile(0,0,w-28,d-28,.06,'c1d9aa');
+        for (const side of [-1,1]) {
+            for(let x=-w/2+10; x<w/2-7; x+=9) tile(x,side*(d/2-7),4,.55,.1,'f9f7e0');
+            for(let y=-d/2+10; y<d/2-7; y+=9) tile(side*(w/2-7),y,.55,4,.1,'f9f7e0');
+        }
     }
     // Ground details are composited in z order, independent of the viewing angle.
     for(const [x,y,width,depth] of site.walks) tile(x,y,width,depth,.12,'f4efde');
@@ -84,19 +109,30 @@ export function buildModel(site) {
         box(gate+side*7,d/2-16,1.5,3,.17,4.5,'edebe4');
     }
     if (site.court) {
-        const [x,y]=site.court;
-        tile(x,y,26,15,.28,'478e83');
-        tile(x,y,23,12,.3,'df915b');
+        const [x,y,vertical]=site.court;
+        const paint=(u,v,width,depth,z,hex)=>{
+            if (vertical) tile(x+v,y+u,depth,width,z,hex);
+            else tile(x+u,y+v,width,depth,z,hex);
+        };
+        const post=(u,width,depth,base,height)=>{
+            if (vertical) box(x,y+u,depth,width,base,height,'fffde8');
+            else box(x+u,y,width,depth,base,height,'fffde8');
+        };
+        paint(0,0,32,19,.28,'599ea2');
+        paint(0,0,28,15,.3,'558eb4');
         for(const s of [-1,1]) {
-            tile(x,y+s*5.8,23,.28,.32,'fffde8');
-            tile(x+s*11.3,y,.25,12,.32,'fffde8');
-            tile(x+s*9.45,y,3.5,4.8,.32,'f5be7c');
-            box(x+s*11.9,y,.3,.3,.32,3.2,'ebead2');
-            box(x+s*11.8,y,.35,2,3.4,1.2,'ffffff');
+            paint(0,s*7.35,28,.28,.32,'fffde8');
+            paint(s*13.85,0,.25,15,.32,'fffde8');
+            paint(s*11.25,0,5,5,.32,'ed9768');
+            post(s*14.7,.4,.4,.32,3.2);
+            post(s*14.4,.4,2.2,3.4,1.2);
         }
-        tile(x,y,.25,12,.32,'fffde8');
+        paint(0,0,.25,15,.32,'fffde8');
         oval(x,y,2.4,2.4,.33,'fffde8');
-        oval(x,y,2.1,2.1,.34,'df915b');
+        oval(x,y,2.1,2.1,.34,'558eb4');
+        oval(32,42,8,6,.2,'90ba68');
+        oval(32,42,6,3,.24,'df845a');
+        box(32,42,5,1.6,.26,2.1,'faf1d9');
     }
     for (const row of site.trees) promenade(...row);
     for(const [x,y,dx,dy] of site.paths) {
@@ -111,9 +147,12 @@ export function buildModel(site) {
         blue:['bbcdd5','91b2c5','eff4ef','337198'],
         stone:['ece3cd','c3b6a0','fffaed','587786'],
         red:['c86755','ac5143','f6d1ab','5f747c'],
+        cream:['eadfcf','b68d77','f8f5e8','627b86'],
+        rose:['e6c2ae','a98372','fff7e4','506d77'],
+        sand:['ecd3a9','b4926d','fff5da','667a82'],
         muted:['c5cdc3','aab5ab','e3e8df','93a6a6']
     };
-    for(const [id,x,y,width,depth,floors,style] of site.blocks) {
+    for(const [id,x,y,width,depth,floors,style] of [...site.blocks, ...(site.context ?? [])]) {
         const height = floors * 4.15;
         const [wall,trim,roof,windowColour] = styles[style];
         const low = style==='muted';
@@ -153,6 +192,9 @@ export function buildModel(site) {
         if(!low && width>12 && depth>10) {
             box(x-width*.19,y-depth*.15,width*.29,depth*.3,h+.7,1.7,trim,roof);
             box(x+width*.21,y+depth*.12,width*.18,depth*.29,h+.7,.95,'afc4c4','edf2ea');
+            if (style==='cream') {
+                for (let u=a+4;u<b-2;u+=7) box(u,e+.26,1,.35,1,height-1,'d99678');
+            }
             if(width>20) {
                 box(x,y+depth/2+.12,5,1.1,.28,3.3,'396674');
                 box(x,y+depth/2+1,7,3,3.59,.42,roof);

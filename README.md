@@ -99,6 +99,7 @@ python -m http.server
 ### 园区模型
 
 - `assets/js/campus-data.js` 保存两套园区数据。每栋楼的 `blocks` 参数依次为编号、平面横纵坐标、宽、深、示意层数和外观样式。同一编号可以有多个楼体。编号只在本园区内有效，未确认楼号的建筑可通过 `title` 指定显示名。
-- `places` 保存地点说明和参考链接，`sources` 保存园区资料来源。临港参考现场导览牌，枫林仅表达部分地标及已知的相邻关系。补全楼位和用途时请一并更新依据，避免将规划状态写成已开放。
+- `places` 保存地点说明和参考链接，`sources` 保存园区资料来源。临港参考现场导览牌，枫林参考所方照片、中科院会议手册、卫星图及 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright) 的街区数据。枫林模型的局部横轴沿零陵路指向枫林路，俯视时按约 22° 的夹角校正北向。补全楼位和用途时请一并更新依据，避免将规划状态写成已开放。
 - `campus-model.js` 生成几何模型，`campus-renderer.js` 实现 WebGL 和无 WebGL 时的绘制，`campus.js` 处理交互和分享链接。无需安装 3D 库或构建工具。
 - 启动本地 HTTP 服务后可打开 `life/campus.html?campus=lingang&place=2` 和 `life/campus.html?campus=fenglin&place=7` 检查楼栋高亮、标注、俯视和关联链接。
+- 枫林的 `context` 是不参与点选的灰色楼体。已知用途但无法定位的地点只加入 `places` 并设置 `unlocated: true`，核实后再补楼体。用 `life/campus.html?campus=fenglin&view=plan` 可分享正北朝上的俯视图。
