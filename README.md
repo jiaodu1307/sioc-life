@@ -103,10 +103,17 @@ python -m http.server
 
 - `assets/js/campus-data.js` 保存两套园区数据。每栋楼的 `blocks` 参数依次为编号、平面横纵坐标、宽、深、示意层数和外观样式。同一编号可以有多个楼体。编号只在本园区内有效，未确认楼号的建筑可通过 `title` 指定显示名。
 - `places` 保存地点说明和参考链接，`sources` 保存园区资料来源。临港参考现场导览牌，枫林参考所方照片、中科院会议手册、卫星图及 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright) 的街区数据。枫林模型的局部横轴沿零陵路指向枫林路，俯视时按约 22° 的夹角校正北向。补全楼位和用途时请一并更新依据，避免将规划状态写成已开放。
-- `campus-model.js` 生成几何模型，`campus-renderer.js` 实现 WebGL 和无 WebGL 时的绘制，`campus.js` 处理交互和分享链接。无需安装 3D 库或构建工具。首页按楼号和地点名称自动生成索引。遇到两个园区共用的楼号会提示选择园区。使用 `title` 的地点只按名称索引，避免把内部编号当作楼号。
+- `campus-model.js` 生成几何模型，`campus-fenglin.js` 和 `campus-lingang.js` 分别绘制两园区可辨认的外墙和门牌，`campus-renderer.js` 实现 WebGL 和无 WebGL 时的绘制，`campus.js` 处理交互和分享链接。无需安装 3D 库或构建工具。首页按楼号和地点名称自动生成索引。遇到两个园区共用的楼号会提示选择园区。使用 `title` 的地点只按名称索引，避免把内部编号当作楼号。
 - 启动本地 HTTP 服务后可打开 `life/campus.html?campus=lingang&place=2` 和 `life/campus.html?campus=fenglin&place=7` 检查楼栋高亮、标注、俯视和关联链接。
-- 枫林的 `context` 是不参与点选的灰色楼体。已知用途但无法定位的地点只加入 `places` 并设置 `unlocated: true`，核实后再补楼体。用 `life/campus.html?campus=fenglin&view=plan` 可分享正北朝上的俯视图。两园区均可用“复制链接”分享园区、选中楼栋和俯视模式。
+- 枫林的 `context` 是不参与点选的灰色楼体。已知用途但无法定位的地点只加入 `places` 并设置 `unlocated: true`，核实后再补楼体。用 `life/campus.html?campus=fenglin&view=plan` 可分享正北朝上的俯视图。两园区均可用“复制链接”分享园区、选中楼栋、俯视或近景模式。
 
 ### 评论区
 
-首页和生活栏目共用 `assets/js/common.js` 中的 Giscus 配置，接近评论区时才加载。原有讨论按网页路径匹配，调整文件名时请确认历史评论仍能访问。
+首页和生活栏目共用 `assets/js/common.js` 中的 Giscus 配置，点击“加载评论”后才请求第三方脚本，若无法连接可直接打开 GitHub 讨论。原有讨论按网页路径匹配，调整文件名时请确认历史评论仍能访问。
+
+### 低流量访问与离线导览
+
+- [单文件导览](life/pocket.html) 内置两个园区的模型、地点信息和到所换乘路线。下载后可在支持 JavaScript 的浏览器打开。地图、实拍和站外参考链接仍需联网。修改模型、交通页或共用样式后运行 `node tools/pocket.cjs` 更新，提交前用 `node tools/pocket.cjs --check` 检查同步状态。
+- `places` 中的室外地标使用 `title`、`point: [x, y, z]` 和独立编号。90 对应各园区入口，91 和 92 对应枫林草坪与篮球场。用 `life/campus.html?campus=fenglin&place=2&focus=1` 测试近景旋转和分享。标注和相对尺寸只用于辨认。
+- 在支持 Service Worker 的安全上下文中，`sw.js` 为本站访问过的页面、脚本、样式、列表和缩略图保存副本。通常先展示缓存，再后台检查更新。刷新页面可请求新版本。浏览器可能清理缓存，出发前建议单独下载离线导览。课程附件、原图、查询字符串和第三方资源不写入此缓存。改动不兼容时更新脚本中的缓存版本。
+- 可用 `node tools/mirror.cjs --check` 检查镜像资源，再执行 `node tools/mirror.cjs ../sioc-life-mirror` 输出到仓库外的新目录。把目录内的文件上传到支持 UTF-8 路径、WebP 和原生 ES 模块的静态主机，入口为 `index.html`。镜像保留实拍和预览图，课程附件从原站或原有外部链接下载，讨论直接跳转 GitHub。为避免跨站路径冲突，镜像不注册原站缓存或加载嵌入式讨论。脚本不上传文件，也不配置域名。

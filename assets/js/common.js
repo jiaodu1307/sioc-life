@@ -29,11 +29,15 @@ for (const button of document.querySelectorAll('button[data-copy]')) {
     });
 }
 
+// mirror:omit:start
 const comments = document.getElementById('giscus-container');
 if (comments) {
     // Keep the existing GitHub Discussions mapping on every page.
     const status = comments.querySelector('[role=status]');
-    function loadComments() {
+    const trigger = document.getElementById('load-comments');
+    trigger.hidden = false;
+    trigger.addEventListener('click', () => {
+        trigger.hidden = true;
         const script = document.createElement('script');
         script.src = 'https://giscus.app/client.js';
         script.async = true;
@@ -46,16 +50,26 @@ if (comments) {
         });
         status.textContent = '正在加载评论…';
         script.onload = () => status.remove();
-        script.onerror = () => { status.textContent = '评论暂时无法加载，可以前往 GitHub 参与讨论。'; };
+        script.onerror = () => { script.remove(); trigger.hidden = false; status.textContent = '评论暂时无法加载，可以前往 GitHub 参与讨论。'; };
         comments.append(script);
-    }
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => {
-            if (entries.some(entry => entry.isIntersecting)) {
-                observer.disconnect();
-                loadComments();
-            }
-        }, {rootMargin: '120px'});
-        observer.observe(comments);
-    } else loadComments();
+    });
 }
+
+// Only send the paths of the resources already used by this page, never a search term.
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    const workerURL = new URL('../../sw.js', document.currentScript.src);
+    window.addEventListener('load', async () => {
+        try {
+            const first = !navigator.serviceWorker.controller;
+            await navigator.serviceWorker.register(workerURL);
+            if (!first) return;
+            const registration = await navigator.serviceWorker.ready;
+            const paths = performance.getEntriesByType('resource')
+                .map(entry => new URL(entry.name))
+                .filter(url => url.origin === location.origin)
+                .map(url => url.pathname);
+            registration.active.postMessage({type:'warm', paths:[location.pathname, ...paths]});
+        } catch { /* Private browsing and restrictive webviews can disable offline storage. */ }
+    }, {once:true});
+}
+// mirror:omit:end

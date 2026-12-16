@@ -6,7 +6,10 @@ export function camera(view, width, height, site) {
     const fitW = w*Math.abs(c)+d*Math.abs(s);
     const fitH = (w*Math.abs(s)+d*Math.abs(c))*v + 51*r;
     const scale = Math.min((width-26)/fitW,(height-55)/fitH)*zoom;
-    const centerX=width/2+x, centerY=height/2+11*r+y;
+    // Keep the selected object on the rotation axis when looking at details.
+    const [tx,ty,tz]=view.target || [0,0,0];
+    const centerX=width/2+x-(c*tx-s*ty)*scale;
+    const centerY=height/2+y+(view.target?0:11*r)-((s*tx+c*ty)*v-tz*r)*scale;
     return {
         c, s, v, r, scale, centerX, centerY, width, height,
         screen(px,py,pz) {

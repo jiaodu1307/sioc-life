@@ -121,3 +121,25 @@ select { width: 130px; max-width: 60%; }
     #stage { min-height: clamp(275px, min(90vw,43svh),460px); }
     #hint { line-height: 1.5; }
 }
+
+.place-heading, .pocket-link, #landmarks { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+#landmarks { flex-wrap:wrap; justify-content:flex-start; }
+#landmarks button, #focus, .pocket-link a {
+    font-size:.89rem; padding:7px 10px; border-radius:9px; font-weight:600;
+    color:#086660; background:#e7f3ec; flex:none;
+}
+#landmarks button[aria-pressed=true], #focus:hover, #focus[aria-pressed=true], .pocket-link a:hover { background:#006d66; color:white; }
+#landmarks button:hover { box-shadow:inset 0 0 0 1px #007e76; }
+.pin.landmark:not(.active):not(:hover) { background:#fff5dc; color:#7e481c; }
+.pin.landmark::after { background:#ca7024; }
+#places { gap:13px; }
+#amap { font-size:.9rem; font-weight:600; }
+.pocket-link { margin:18px 0 26px; border:1px solid #c8e1d6; background:#fff; padding:14px 18px; border-radius:13px; flex-wrap:wrap; }
+.pocket-link p { margin:3px 0 0; font-size:.91rem; color:#50675f; }
+@media(max-width:570px){
+    #places { gap:10px; }
+    #amap, #address { font-size:.8rem; }
+    .place-heading h3 { font-size:1.01rem; margin:0; }
+    #landmarks button, #focus { font-size:.84rem; }
+}
+@media(max-width:355px){ #address { flex:1 0 100%; } }

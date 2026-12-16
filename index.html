@@ -9,6 +9,9 @@
     <link rel="stylesheet" href="assets/css/common.css">
     <link rel="stylesheet" href="assets/css/comments.css">
     <link rel="stylesheet" href="assets/css/index.css">
+    <link rel="preload" href="assets/images/campus.svg" as="image">
+    <link rel="modulepreload" href="assets/js/course-index.js">
+    <link rel="modulepreload" href="assets/js/index.js">
 </head>
 <body>
     <header>
@@ -129,6 +132,11 @@
                     </nav>
                 </article>
             </div>
+            <div class="offline-row">
+                <strong>网络慢？</strong>
+                <a href="life/pocket.html">打开轻量导览</a>
+                <a href="life/pocket.html" download="SIOC-双园区导览.html">保存离线版 ↓</a>
+            </div>
         </section>
         <!-- Quick Links -->
         <section class="quick-links" id="links">
@@ -157,15 +165,15 @@
     <footer class="container">
         <div class="qr-section" id="contact" tabindex="-1">
             <div class="qr-item">
-                <img loading="lazy" src="assets/images/contact/sioc-yjsh.jpg" alt="研究生会微信公众号二维码" class="qr-img">
+                <a class="qr-img" target="_blank" rel="noopener noreferrer" href="assets/images/contact/sioc-yjsh.jpg" aria-label="研究生会微信公众号二维码">查看二维码</a>
                 <p class="qr-desc">研究生会微信公众号</p>
             </div>
             <div class="qr-item">
-                <img loading="lazy" src="assets/images/contact/xhs2.png" alt="小红书二维码" class="qr-img">
+                <a class="qr-img" target="_blank" rel="noopener noreferrer" href="assets/images/contact/xhs2.png" aria-label="小红书二维码">查看二维码</a>
                 <p class="qr-desc">作者小红书账号</p>
             </div>
             <div class="qr-item">
-                <img loading="lazy" src="assets/images/contact/二手群二维码.jpg" alt="上海有机所二手闲置交易群二维码" class="qr-img">
+                <a class="qr-img" target="_blank" rel="noopener noreferrer" href="assets/images/contact/二手群二维码.jpg" aria-label="上海有机所二手闲置交易群二维码">查看二维码</a>
                 <p class="qr-desc">二手闲置交易群</p>
             </div>
         </div>
@@ -179,7 +187,7 @@
             <div class="comments-container">
                 <h3 class="comments-title">评论与讨论</h3>
                 <div id="giscus-container">
-                    <span role="status"></span>
+                    <button type="button" id="load-comments" class="copy" hidden>加载评论</button> <span role="status"></span>
                     <a href="https://github.com/jiaodu1307/sioc-life/discussions" target="_blank" rel="noopener noreferrer">在 GitHub 查看讨论 ↗</a>
                 </div>
                 <div class="comments-info">

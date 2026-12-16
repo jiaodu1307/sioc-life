@@ -1,3 +1,6 @@
+import { detailFenglin, fenglinGate } from './campus-fenglin.js';
+import { detailLingang, lingangGate } from './campus-lingang.js';
+
 // Local model coordinates: x increases towards the right of the plan, y towards the
 // bottom, z upwards. All dimensions are illustrative, not geographic coordinates.
 export function buildModel(site) {
@@ -101,14 +104,17 @@ export function buildModel(site) {
         tile(x,y,width,depth,.13,'9fca91');
         tile(x,y,width-2,depth-2,.14,'b1d899');
     }
+    const detail = site.cornerLot ? detailFenglin : detailLingang;
+    const draw = {box, tile, oval, polygon};
     const gate = site.gate;
+    object = 90;
     tile(gate,d/2-20,18,18,.16,'e5decb');
     for (let i=-3;i<=3;i++) tile(gate+2*i,d/2-7,1.3,7,.15,'faf7df');
-    for (const side of [-1,1]) {
-        box(gate+side*12,d/2-16,9,2.5,.17,3.2,'e8d7b6','fff7e3');
-        box(gate+side*7,d/2-16,1.5,3,.17,4.5,'edebe4');
-    }
+    const drawGate = site.cornerLot ? fenglinGate : lingangGate;
+    drawGate(draw,gate,d/2-16);
+    object=0;
     if (site.court) {
+        object=92;
         const [x,y,vertical]=site.court;
         const paint=(u,v,width,depth,z,hex)=>{
             if (vertical) tile(x+v,y+u,depth,width,z,hex);
@@ -118,22 +124,27 @@ export function buildModel(site) {
             if (vertical) box(x,y+u,depth,width,base,height,'fffde8');
             else box(x+u,y,width,depth,base,height,'fffde8');
         };
-        paint(0,0,32,19,.28,'599ea2');
-        paint(0,0,28,15,.3,'558eb4');
+        paint(0,0,32,19,.28,'608fa5');
+        paint(0,0,28,15,.3,'549fcc');
         for(const s of [-1,1]) {
             paint(0,s*7.35,28,.28,.32,'fffde8');
             paint(s*13.85,0,.25,15,.32,'fffde8');
-            paint(s*11.25,0,5,5,.32,'ed9768');
+            paint(s*11.25,0,5,5,.32,'cf765c');
             post(s*14.7,.4,.4,.32,3.2);
             post(s*14.4,.4,2.2,3.4,1.2);
         }
         paint(0,0,.25,15,.32,'fffde8');
         oval(x,y,2.4,2.4,.33,'fffde8');
-        oval(x,y,2.1,2.1,.34,'558eb4');
-        oval(32,42,8,6,.2,'90ba68');
-        oval(32,42,6,3,.24,'df845a');
-        box(32,42,5,1.6,.26,2.1,'faf1d9');
+        oval(x,y,2.1,2.1,.34,'549fcc');
+        object=91;
+        const [lx,ly,lw,ld]=site.lawns[0];
+        tile(lx,ly,lw-1,ld-1,.16,'91c17c');
+        oval(32,42,8,5,.2,'689c53');
+        oval(32,42,6,3,.24,'de6849');
+        box(32,42,6,1.6,.26,1.9,'f8f1e5');
+        object=0;
     }
+    detail(draw, null);
     for (const row of site.trees) promenade(...row);
     for(const [x,y,dx,dy] of site.paths) {
         const length=Math.hypot(dx,dy);
@@ -152,7 +163,8 @@ export function buildModel(site) {
         sand:['ecd3a9','b4926d','fff5da','667a82'],
         muted:['c5cdc3','aab5ab','e3e8df','93a6a6']
     };
-    for(const [id,x,y,width,depth,floors,style] of [...site.blocks, ...(site.context ?? [])]) {
+    for (const block of [...site.blocks, ...(site.context ?? [])]) {
+        const [id,x,y,width,depth,floors,style] = block;
         const height = floors * 4.15;
         const [wall,trim,roof,windowColour] = styles[style];
         const low = style==='muted';
@@ -162,6 +174,7 @@ export function buildModel(site) {
         polygon([[a,c,.24],[a+shift,c-shift,.24],[b+shift,c-shift,.24],[b+shift,e-shift,.24],[b,e,.24],[a,e,.24]],'94ae9d');
         tile(x,y,width+2.8,depth+2.8,.25,'c1c6b7');
         object=id;
+        if (detail(draw, block)) { object=0; continue; }
         box(x,y,width,depth,.26,height,wall,roof);
         // Recessed window ribbons, divided by piers on all four sides.
         for(const axis of [0,1]) for(const s of [-1,1]) {

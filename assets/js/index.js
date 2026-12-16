@@ -40,9 +40,11 @@ function normalize(value) {
     const matches = document.querySelector('#matches');
     const status = document.querySelector('#search-status');
     const items = [];
+    let pending = 0;
     function add(title, section, url, words = [], site = '') {
         items.push({ title, section, url, site, terms: normalize([title, ...words].join('|')) });
     }
+    add('双园区轻量导览', '离线版', 'life/pocket.html', ['下载离线地图 网络慢 单文件 弱网']);
     add('第一次来所', '双园区', '#visit', ['新生 报到 报道 地址 入学指南 园区地址']);
     add('联系与反馈', '首页', '#contact', ['二手群 闲置交易 研究生会 公众号 微信群 站长 小红书 联系方式 纠错']);
     add('常用链接', '首页', '#links', ['官网 邮箱 系统入口']);
@@ -89,7 +91,7 @@ function normalize(value) {
                 // 所公寓 has an internal ID but no public building number.
                 const building = place?.title || id + ' 号楼';
                 const label = place?.title || (place ? building + ' · ' + place.name : building);
-                const words = [building, place?.short, place?.name].filter(Boolean);
+                const words = [building, place?.short, place?.name, ...(place?.aliases || [])].filter(Boolean);
                 add(label, site.name + ' · 3D', 'life/campus.html?campus=' + key + '&place=' + id,
                     words.flatMap(word => [word, campus + word, site.name + word]), key);
             }
@@ -120,7 +122,7 @@ function normalize(value) {
                     'life/accommodation.html#' + room.id, [room.summary, room.shortName.replace('园区', '') + '宿舍', room.shortName.replace('园区', '') + '住宿']));
             }
         };
-        // Apply the sources in a stable order even when a cached module arrives first.
+        // No slow data file should hold up navigation or results from another source.
         const requests = Object.entries(sources).map(async ([file, read]) => {
             const res = await fetch('assets/data/' + file + '.json');
             if (!res.ok) throw new Error();
@@ -128,15 +130,12 @@ function normalize(value) {
             return () => read(data);
         });
         requests.push(import('./campus-data.js').then(module => () => indexPlaces(module)));
-        loading = Promise.allSettled(requests).then(results => {
-            for (const result of results) {
-                if (result.status === 'rejected') {
-                    incomplete = true;
-                    continue;
-                }
-                try { result.value(); } catch { incomplete = true; }
-            }
-        });
+        pending = requests.length;
+        loading = Promise.all(requests.map(async request => {
+            try { (await request)(); } catch { incomplete = true; }
+            pending--;
+            if (!matches.hidden && document.activeElement === input) showResults();
+        }));
         return loading;
     }
 
@@ -161,7 +160,8 @@ function normalize(value) {
             if (title.includes(terms[0])) return 2;
             return 1;
         }
-        results.sort((a, b) => score(b) - score(a));
+        results.sort((a, b) => score(b) - score(a) ||
+            Number(!!a.site) - Number(!!b.site));
         matches.replaceChildren();
         const campuses = new Set(results.map(item => item.site).filter(Boolean));
         if (campuses.size > 1 && byNumber) {
@@ -178,9 +178,9 @@ function normalize(value) {
             link.append(item.title, tag);
             matches.append(link);
         }
-        if (!results.length || incomplete) {
+        if (pending || !results.length || incomplete) {
             const message = document.createElement('p');
-            message.textContent = incomplete ? '部分索引暂时无法加载，可直接打开下方栏目。' : '没有找到相关内容，试试“开题”或“物理有机”。';
+            message.textContent = pending ? '正在补充搜索结果…' : incomplete ? '部分索引暂时无法加载，可直接打开下方栏目。' : '没有找到相关内容，试试“开题”或“物理有机”。';
             matches.append(message);
         }
         status.textContent = '找到 ' + results.length + ' 项';
@@ -189,13 +189,19 @@ function normalize(value) {
 
     matches.addEventListener('click', close);
     input.addEventListener('focus', loadIndex);
-    input.addEventListener('click', () => loadIndex().then(showResults));
-    input.addEventListener('input', () => loadIndex().then(showResults));
+    input.addEventListener('click', showResults);
+    input.addEventListener('input', () => { loadIndex(); showResults(); });
     form.addEventListener('submit', async event => {
         event.preventDefault();
-        await loadIndex();
         input.focus();
+        const ready = loadIndex();
+        const submitted = input.value;
         showResults();
+        if (pending && (!matches.querySelector('a') || normalize(submitted).includes('号楼'))) {
+            await ready;
+            if (matches.hidden || input.value !== submitted || document.activeElement !== input) return;
+            showResults();
+        }
         if (!matches.hidden && !matches.querySelector('#choose-campus')) matches.querySelector('a')?.click();
     });
     form.addEventListener('keydown', event => {
@@ -218,3 +224,23 @@ function normalize(value) {
         if (event.relatedTarget && !form.contains(event.relatedTarget)) close();
     });
 })();
+
+// A browser's default lazy-loading distance can include the whole homepage.
+const contact = document.querySelector('#contact');
+function loadCodes() {
+    for (const link of contact.querySelectorAll('.qr-img')) {
+        const image = new Image();
+        image.alt = link.getAttribute('aria-label');
+        image.onload = () => link.replaceChildren(image);
+        image.src = link.href;
+    }
+}
+if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+            observer.disconnect();
+            loadCodes();
+        }
+    }, {rootMargin:'100px'});
+    observer.observe(contact);
+} else loadCodes();

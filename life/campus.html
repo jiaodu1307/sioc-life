@@ -8,6 +8,11 @@
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/campus.css">
+    <link rel="modulepreload" href="../assets/js/campus-data.js">
+    <link rel="modulepreload" href="../assets/js/campus-model.js">
+    <link rel="modulepreload" href="../assets/js/campus-renderer.js">
+    <link rel="modulepreload" href="../assets/js/campus-fenglin.js">
+    <link rel="modulepreload" href="../assets/js/campus-lingang.js">
     <script src="../assets/js/common.js" defer></script>
     <script type="module" src="../assets/js/campus.js"></script>
 </head>
@@ -27,6 +32,7 @@
             </div>
             <div class="campus-tools">
                 <a id="address" href="transportation.html">查看交通路线 →</a>
+                <a id="amap" href="transportation.html" target="_blank" rel="noopener noreferrer">高德地图 ↗</a>
                 <button type="button" class="copy" data-copy="url" title="复制当前园区、楼栋和视图链接" hidden>复制链接</button>
             </div>
         </div>
@@ -51,12 +57,16 @@
             </div>
             <aside id="places">
                 <div class="side-top">
-                    <h2>找一栋楼</h2>
-                    <select id="buildings" aria-label="按楼号查看"></select>
+                    <h2>楼栋与地标</h2>
+                    <select id="buildings" aria-label="选择楼栋或地标"></select>
                 </div>
                 <div id="picks" role="group" aria-label="常用地点"></div>
+                <div id="landmarks" role="group" aria-label="入口和室外地标"></div>
                 <div id="info" aria-live="polite">
-                    <h3 id="place-title">点击建筑查看详情</h3>
+                    <div class="place-heading">
+                        <h3 id="place-title">点击建筑查看详情</h3>
+                        <button type="button" id="focus" aria-pressed="false" hidden>拉近看</button>
+                    </div>
                     <p id="description"></p>
                     <nav id="links" aria-label="地点相关链接"></nav>
                 </div>
@@ -70,6 +80,10 @@
             <a id="sports" href="entertainment.html">休闲运动</a>
             <a id="gallery" href="lingang.html">临港图集</a>
         </nav>
+        <div class="pocket-link">
+            <div><strong>离线导览</strong><p>出发前保存到手机或电脑，断网也能查楼、看模型和换乘路线。</p></div>
+            <a href="pocket.html" download="SIOC-双园区导览.html">下载单文件版 ↓</a>
+        </div>
         <section class="evidence">
             <h2>模型依据</h2>
             <p id="basis"></p>
