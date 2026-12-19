@@ -17,6 +17,7 @@ function element(tag, className, text) {
 }
 
 function renderAccommodation(data) {
+    roomData = [...data.inside, ...data.outside];
     const details = element('div');
     details.id = 'details-container';
     for (const group of ['inside', 'outside']) {
@@ -40,15 +41,28 @@ function renderAccommodation(data) {
                 info.append(line);
             }
 
-            const [cover, album] = roomGalleries(item);
-            card.append(cover, intro);
-            section.append(element('h2', 'section-title', item.name), album, info);
+            const [cover, album, getPhoto] = roomGalleries(item);
+            const heading = element('div','detail-heading');
+            heading.append(element('h2', 'section-title', item.name),roomButton(item,getPhoto));
+            card.append(cover, intro,roomButton(item,getPhoto));
+            section.append(heading, album, info);
             grid.append(card);
             details.append(section);
         }
     }
     document.querySelector('main .comments-section').before(details);
+    const sample = roomData.find(item=>item.id==='inside-b') || roomData[0];
+    const tour = roomButton(sample,()=>0);
+    tour.textContent='看四号楼模型';
+    tour.setAttribute('aria-label', '看四号楼四人间 3D 模型');
+    document.querySelector('.room-start')?.append(tour);
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    const params=new URLSearchParams(location.search);
+    const requested=roomData.find(item=>item.id===params.get('room'));
+    if (requested) {
+        if (canView) openRoom(requested,Number(params.get('photo'))-1,params.get('view'));
+        else document.getElementById(requested.id)?.scrollIntoView();
+    }
 }
 
 // Keep the selected photo when jumping from a card to its details. Each view
@@ -141,5 +155,60 @@ function roomGalleries({ id, name, images }) {
 
     if (images.length) show(0);
     else for (const view of views) view.photo.hidden = true;
-    return views.map(view => view.gallery);
+    return [...views.map(view => view.gallery),()=>current];
 }
+
+// Keep the ordinary photo gallery usable when the viewer has not been requested.
+const roomDialog = document.getElementById('room-view');
+const roomProgress = document.getElementById('room-progress');
+const canView = !!roomDialog?.showModal && 'ResizeObserver' in window;
+if (!canView) document.querySelector('.dorm-lead')?.setAttribute('hidden','');
+let viewer, roomData, lastOpen, generation=0;
+function roomButton(item, getPhoto) {
+    const button = element('button', 'view-room', '3D 看房');
+    button.type='button';
+    button.setAttribute('aria-label', item.shortName+' 3D 看房');
+    button.setAttribute('aria-haspopup','dialog');
+    button.hidden=!canView;
+    button.onclick=()=>openRoom(item,getPhoto());
+    return button;
+}
+async function openRoom(item, photo, mode) {
+    const ticket=++generation;
+    lastOpen=document.activeElement;
+    if (!viewer) {
+        roomProgress.hidden=false;
+        roomProgress.textContent='正在加载房间…';
+    }
+    try {
+        roomDialog.showModal();
+        const {roomViewer}=await import('./room-viewer.js');
+        if (generation!==ticket || !roomDialog.open) return;
+        viewer ??= roomViewer(roomDialog,roomData);
+        roomProgress.hidden=true;
+        viewer.open(item,photo,mode);
+    } catch(error) {
+        console.error(error);
+        document.getElementById('room-ready').hidden=true;
+        roomProgress.hidden=false;
+        roomProgress.textContent='模型暂时无法加载。关闭后仍可浏览实拍，联网后再试。';
+    }
+}
+document.getElementById('room-close')?.addEventListener('click',()=>roomDialog.close());
+roomDialog?.addEventListener('click',event=>{
+    if (event.target!==roomDialog)return;
+    const rect=roomDialog.getBoundingClientRect();
+    if(event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) roomDialog.close();
+});
+roomDialog?.addEventListener('close',()=>{
+    generation++;
+    viewer?.close();
+    const link=new URL(location.href);
+    if (link.searchParams.has('room')) {
+        link.searchParams.delete('room');
+        link.searchParams.delete('photo');
+        link.searchParams.delete('view');
+        history.replaceState(null,'',link);
+    }
+    if (lastOpen && lastOpen!==document.body) lastOpen.focus({preventScroll:true});
+});

@@ -52,6 +52,7 @@ function normalize(value) {
         ['枫林交通 徐汇交通 枫林地址 零陵路345号 东安路站 1号口 枫林怎么去']);
     add('临港园区到所路线', '交通出行', 'life/transportation.html#lingang',
         ['临港交通 奉贤交通 临港地址 平峰路90号 临港怎么去']);
+    add('宿舍 3D 看房', '实拍对照', 'life/accommodation.html?room=inside-b', ['3D宿舍 宿舍建模 立体看房 三维宿舍 宿舍模型 3D看房 床位布局']);
     add('枫林宿舍', '住宿指南', 'life/accommodation.html#inside-grid', ['枫林住宿 徐汇宿舍 所里宿舍']);
     add('枫林餐饮', '餐饮攻略', 'life/food.html?campus=fenglin', ['枫林吃饭 枫林美食']);
     add('临港餐饮', '餐饮攻略', 'life/food.html?campus=lingang', ['临港吃饭 临港美食']);
@@ -118,8 +119,13 @@ function normalize(value) {
                 });
             },
             accommodation(data) {
-                Object.values(data).flat().forEach(room => add(room.name, '宿舍指南',
-                    'life/accommodation.html#' + room.id, [room.summary, room.shortName.replace('园区', '') + '宿舍', room.shortName.replace('园区', '') + '住宿']));
+                Object.values(data).flat().forEach(room => {
+                    const short=room.shortName.replace('园区', '');
+                    add(room.name, '宿舍指南','life/accommodation.html#'+room.id,
+                        [room.summary,short+'宿舍',short+'住宿']);
+                    add(short+' · 3D 看房','实拍对照','life/accommodation.html?room='+room.id,
+                        [short+'模型',short+'宿舍模型',short+'看房',short+'宿舍3D', '3D'+short]);
+                });
             }
         };
         // No slow data file should hold up navigation or results from another source.

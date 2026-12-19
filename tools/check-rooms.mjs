@@ -1,0 +1,76 @@
+// Run with node tools/check-rooms.mjs. Render the actual CPU fallback in memory.
+import assert from 'node:assert/strict';
+import {readFileSync, statSync} from 'node:fs';
+import {rooms} from '../assets/js/room-layouts.js';
+import {buildRoom, frame} from '../assets/js/room-mesh.js';
+import {software} from '../assets/js/room-software.js';
+
+const page = new URL('../life/accommodation.html', import.meta.url);
+const data = JSON.parse(readFileSync(new URL('../assets/data/accommodation.json', page), 'utf8'));
+const entries = Object.values(data).flat();
+assert.deepEqual(Object.keys(rooms).sort(), entries.map(item => item.id).sort(), '宿舍与模型编号不一致');
+assert(entries.length >= 7 && entries.flatMap(item => item.images).length >= 18, '宿舍或实拍数低于现有收录量');
+
+const width = 128, height = 96;
+let pixels;
+const context = {
+    createImageData: (w, h) => ({width:w, height:h, data:new Uint8ClampedArray(w*h*4)}),
+    putImageData({data}) {
+        // RGB can persist underneath fully transparent pixels between frames.
+        pixels = new Uint32Array(data.buffer).map((p, i) => data[4*i+3] ? p : 0);
+    }
+};
+const paint = software({width, height, getContext: () => context});
+function render(mesh, mode, cut = false) {
+    const label = mesh.room.title + ' / ' + mode;
+    const orbit = mode === 'orbit';
+    const view = {mode, cut, yaw:orbit ? .56 : 0, pitch:orbit ? .75 : 0, zoom:1, dx:0, dy:0};
+    const cam = frame(mesh.room, view, width, height);
+    assert([...cam.eye, ...cam.right, ...cam.up, ...cam.forward, cam.kx, cam.ky].every(Number.isFinite), label);
+    pixels = null;
+    paint(mesh, cam, cut);
+    assert(pixels && pixels.some(p => p && p !== pixels[0]), label + ' 未渲染出有效画面');
+    return pixels;
+}
+
+const originals = new Set();
+let sceneCount = 0;
+for (const {id, images} of entries) {
+    const angles = [];
+    assert(images.length, id + ' 缺少实拍');
+    for (const url of images) {
+        const thumb = url.replace(/\/images\/(?:宿舍|dorms)\//, '/images/thumbs/宿舍/').replace(/\.jpe?g$/i, '.webp');
+        for (const path of [url, thumb]) {
+            const file = statSync(new URL(path, page));
+            assert(file.isFile() && file.size, id + ' 文件无效 ' + path);
+        }
+        const original = new URL(url, page).href;
+        assert(!originals.has(original), id + ' 重复实拍 ' + url);
+        originals.add(original);
+    }
+    for (const base of rooms[id]) {
+        sceneCount++;
+        const label = id + ' / ' + base.title;
+        assert(base.title && base.note && [base.w, base.d, base.h].every(n => Number.isFinite(n) && n > 0), label);
+        const cameras = new Set();
+        for (const angle of [base, ...(base.views ?? [])]) {
+            const room = {...base, ...angle};
+            angles.push(angle.photo);
+            assert([room.eye, room.aim].every(p => p.length === 3 && p.every(Number.isFinite)), label);
+            assert.notDeepEqual(room.eye, room.aim, label + ' 机位与目标重合');
+            assert(room.fov > 0 && room.fov < 180, label + ' 视角无效');
+            const camera = JSON.stringify([room.eye, room.aim, room.fov]);
+            assert(!cameras.has(camera), label + ' 机位重复');
+            cameras.add(camera);
+            const mesh = buildRoom(room);
+            assert(mesh.buffer.length && mesh.buffer.length % 30 === 0 && mesh.buffer.every(Number.isFinite), label);
+            assert.equal(mesh.layers.some(layer => layer.key === 'upper'), !!room.upper, label + ' 上铺开关不匹配');
+            render(mesh, 'photo');
+            render(mesh, 'orbit');
+            const plan = render(mesh, 'plan');
+            if (room.upper) assert.notDeepEqual(render(mesh, 'plan', true), plan, label + ' 隐藏上铺无变化');
+        }
+    }
+    assert.deepEqual(angles.sort((a, b) => a-b), [...images.keys()], id + ' 实拍与机位未一一对应');
+}
+console.log('已检查 %d 处宿舍、%d 个场景、%d 张实拍及对应机位。', entries.length, sceneCount, originals.size);

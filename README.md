@@ -6,7 +6,7 @@
 
 - [第一次来所](index.html#visit) 按园区提供地址复制、到所路线、俯视图、食堂和宿舍实拍入口。
 - [双园区 3D 导览](life/campus.html) 可点选楼栋、查看俯视图，并跳转到餐饮、活动、住宿与交通攻略。
-- [住宿指南](life/accommodation.html) 收录所内外房型和实拍。
+- [住宿指南](life/accommodation.html) 提供房型、费用和 3D 看房。7 处住宿共 13 个场景，可旋转、俯视、隐藏上铺，或对照 18 张照片查看同一角度。
 - [餐饮攻略](life/food.html) 可按园区、楼号、路名或菜品搜索，另列缺少近期确认的往届推荐。
 - [交通出行](life/transportation.html) 提供到所、跨园区和去蓝湾天地的出行参考。
 - [休闲运动](life/entertainment.html) 介绍运动场地和活动报名渠道。
@@ -49,6 +49,12 @@ python -m http.server
 - 空白 Markdown 模板放在 `study/templates/`，在 `study/resources.html` 中增加带 `download` 的链接。保留仓库根目录 `.nojekyll`，让 GitHub Pages 按原文件提供下载。
 - 首页搜索时读取课程、餐饮、宿舍 JSON 和园区模型数据。首页与课程页共用 `assets/js/course-index.js` 中的课程关键词与格式。新增学业主题时，在 `assets/js/index.js` 中补上关键词和锚点。清单勾选状态按复选框的 ID 保存，改文字时尽量保留原 ID。
 - 只提交可公开分享的内容。优先链接研究生部的表格和当期通知。请勿提交未获授权的课件、试题、软件、填好的表格、实验数据、私人路径或联系方式。
+
+### 宿舍模型与实拍
+
+[四号楼示例](life/accommodation.html?room=inside-b&photo=1&view=photo) 中，`room` 取自住宿 JSON 的 `id`，`photo` 从 1 开始，对应相册顺序。`view` 可用 `photo` 或 `plan`，省略时打开立体视图。模型脚本只在看房时加载，优先用 WebGL，不支持时用 Canvas 2D 软件渲染。站点镜像保留此功能，单文件园区导览中的看房链接需要联网。
+
+模型依据已有照片估算比例，不能用于测量。同一处住宿有多种房型时按照片分别建模，不推断未拍到的床位、房间连接关系或楼栋分配。更新图片时同步检查 `assets/js/room-layouts.js`、`room-lingang.js`、`room-shuangfeng.js` 的机位和 `room-viewer.js` 的照片标题，文件中的照片序号从 0 开始。用 Node.js 24在根目录运行 `node tools/check-rooms.mjs`，检查每张实拍的机位、缩略图和各视角渲染结果。
 
 ### 图片
 
