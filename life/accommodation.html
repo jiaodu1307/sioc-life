@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>宿舍实拍与 3D 看房 · SIOC 生活指南</title>
-    <meta name="description" content="对照 18 张实拍，查看上海有机所 7 处住宿的床桌、走道和生活空间。支持立体旋转、俯视和实拍角度对比。">
+    <meta name="description" content="对照 21 张实拍，查看上海有机所 7 处住宿的床桌、走道和生活空间。支持立体旋转、俯视和实拍角度对比。">
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/accommodation.css">
@@ -32,15 +32,17 @@
             <div class="room-start"></div>
         </div>
         <nav aria-label="按园区看住宿" class="dorm-nav">
-            <a href="#outside-g">临港房型与照片 ↓</a>
-            <a href="campus.html?campus=lingang">临港 3D 导览 →</a>
+            <a href="#outside-g">临港楼层与房型 ↓</a>
+            <a href="lingang.html#dorm">临港生活专区 →</a>
+            <a href="campus.html?campus=lingang&amp;place=3">临港 3 号楼位置 →</a>
             <a href="campus.html?campus=fenglin">枫林 3D 导览 →</a>
         </nav>
         <section class="accommodation-section">
             <h2 class="section-title">宿舍概览</h2>
+            <div id="lingang-grid"></div>
             
             <div style="margin-bottom: 2rem;">
-                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-light);">所里宿舍</h3>
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-light);">枫林园区住宿</h3>
                 <div id="inside-grid" class="dorm-grid">
                     <!-- Loaded by JS -->
                     <div style="grid-column: 1/-1; text-align: center;">加载中...</div>
@@ -48,7 +50,7 @@
             </div>
             
             <div>
-                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-light);">所外宿舍</h3>
+                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-light);">其他住宿</h3>
                 <div id="outside-grid" class="dorm-grid">
                     <!-- Loaded by JS -->
                     <div style="grid-column: 1/-1; text-align: center;">加载中...</div>

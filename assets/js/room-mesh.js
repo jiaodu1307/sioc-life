@@ -67,7 +67,7 @@ export function buildRoom(room) {
     box(w/2,d/2,-.019,w+.16,d+.11,.019,room.floorColor ||
         (room.floor==='tile' ? 'tile:#b7b5b0' : 'floor:#d6ad7d'));
     wall('ceiling',()=>box(w/2,d/2,h,w+.1,d+.1,.06,room.ceiling||'#faf9f6'));
-    room.draw({box,rod,oval,wall});
+    room.draw({box,rod,oval,wall,tube});
     const layers=[], buffer=new Float32Array([...groups.values()].reduce((n,g)=>n+g.length,0));
     let offset=0;
     for(const [key,group] of groups) {

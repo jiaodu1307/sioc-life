@@ -1,5 +1,21 @@
 [
   {
+    "campus": "lingang",
+    "category": "所内",
+    "name": "2 号楼食堂",
+    "tags": ["食堂", "校内", "自选", "三餐时间"],
+    "address": "奉贤区平峰路90号 · 2号楼综合服务中心",
+    "shortReview": "先到一楼看自选菜。周末、节假日及临时调餐安排请另查通知。",
+    "images": [
+      "../assets/images/lingang/IMG_20261202_175851.jpg",
+      "../assets/images/lingang/IMG_20261202_175345.jpg"
+    ],
+    "detailId": "lingang-meals",
+    "place": 2,
+    "source": "所方公告（2026 年 7 月）",
+    "sourceUrl": "https://sioc.cas.cn/news/tzgg/202607/t20260702_8237169.html"
+  },
+  {
     "campus": "fenglin",
     "category": "所内",
     "name": "7 号楼二楼食堂",
@@ -10,17 +26,6 @@
     "place": 7,
     "source": "所方食堂介绍（2022）",
     "sourceUrl": "https://sioc.cas.cn/qt/tzgg/202201/t20220105_6334205.html"
-  },
-  {
-    "campus": "lingang",
-    "category": "所内",
-    "name": "2 号楼食堂",
-    "tags": ["食堂", "校内"],
-    "address": "奉贤区平峰路90号 · 2号楼",
-    "shortReview": "先到一楼。所方公告列出的食堂范围为一至三层，首年计划只启用一层。餐次和支付方式请看现场通知。",
-    "place": 2,
-    "source": "所方公告（2026 年 7 月）",
-    "sourceUrl": "https://sioc.cas.cn/news/tzgg/202607/t20260702_8237169.html"
   },
   {
     "campus": "fenglin",

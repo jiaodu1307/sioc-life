@@ -3,141 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>临港新园区图集 - SIOC生活指南</title>
-    <meta name="description" content="上海有机所临港园区实拍图集，记录 2026 年 3 月的园区建筑、报告厅、运动场馆与室内空间。">
+    <title>临港生活专区 · SIOC 生活指南</title>
+    <meta name="description" content="上海有机所临港园区生活指南。查 2 号楼食堂三餐时间和运动场馆、3 号楼入住信息，在 3D 模型里看宿舍家具、找楼，浏览园区实拍。">
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
-    <style>
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
-            gap: 1.5rem;
-            padding: 1rem 0 3rem;
-        }
-        .gallery-item {
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-            border-radius: var(--border-radius-md);
-            box-shadow: var(--shadow-sm);
-            aspect-ratio: 4/3;
-            cursor: zoom-in;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            background-color: #28545b;
-            color: white;
-            padding: 0.85rem;
-        }
-        .gallery-item:target { outline: 4px solid #d77942; outline-offset: 4px; }
-        .gallery-item:hover {
-            color: white;
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-hover);
-        }
-        .gallery-item::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background: linear-gradient(transparent 35%, rgba(3,20,25,0.88));
-        }
-        .gallery-item img {
-            position: absolute;
-            inset: 0;
-            z-index: -2;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        .gallery-item small {
-            color: #d0ebe8;
-        }
-        .gallery-item:hover img {
-            transform: scale(1.05);
-        }
-        body:has(dialog[open]) {
-            overflow: hidden;
-        }
-        dialog::backdrop {
-            background: rgba(5, 16, 21, 0.94);
-        }
-        dialog[open] {
-            display: grid;
-            grid-template-rows: auto minmax(0, 1fr) auto;
-            width: 100%;
-            height: 100%;
-            max-width: 100%;
-            max-height: 100%;
-            padding: 12px;
-            border: 0;
-            background: transparent;
-            color: white;
-        }
-        .photo-stage {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            touch-action: pan-y pinch-zoom;
-            min-width: 0;
-        }
-        .photo-stage img {
-            max-width: 100%;
-            max-height: 100%;
-        }
-        .photo-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding: 0.4rem 0;
-            text-align: center;
-        }
-        dialog button {
-            cursor: pointer;
-            border: 1px solid #ffffff44;
-            border-radius: 50%;
-            background: #ffffff15;
-            color: white;
-            width: 46px;
-            height: 46px;
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-        dialog button:hover {
-            background: var(--primary-color);
-        }
-        @media (max-width: 768px) {
-            .gallery-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 0.75rem;
-            }
-            .gallery-item {
-                font-size: 0.875rem;
-                padding: 0.55rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/lingang.css">
+    <script src="../assets/js/lingang.js" defer></script>
 </head>
 <body>
     <header>
         <div class="header-content">
-            <a href="../index.html" class="back-link">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                返回首页
-            </a>
-            <h1>临港新园区图集</h1>
-            <div style="width: 80px;"></div>
+            <a href="../index.html" class="back-link">← 首页</a>
+            <h1>临港生活专区</h1>
+            <a class="map-link" href="campus.html?campus=lingang">3D 导览</a>
         </div>
     </header>
 
     <main class="container">
-        <section>
-            <h2 class="section-title">临港园区实拍</h2>
-            <p class="section-content">拍摄于 2026 年 3 月。点开照片看原图，左右滑动或按方向键切换。 <a href="campus.html?campus=lingang">对照临港 3D 导览 →</a></p>
+        <section class="welcome" aria-labelledby="arrival">
+            <div>
+                <span class="eyebrow">上海有机所　/　临港园区</span>
+                <h2 id="arrival">初到临港，先认两栋楼</h2>
+                <p>吃饭、打球去 <a href="#food">2 号楼</a>，住宿看北面的 <a href="#dorm">3 号楼</a>。从平峰路一侧进园，两栋楼都在左手边。</p>
+                <div class="address"><span id="address">上海市奉贤区平峰路90号</span><button type="button" class="copy" data-copy="address" hidden>复制地址</button></div>
+                <div class="actions">
+                    <a class="primary" href="campus.html?campus=lingang&amp;place=2">打开园区 3D</a>
+                    <a href="transportation.html#lingang">到所交通 →</a>
+                    <a href="#map">导览牌</a>
+                </div>
+            </div>
+            <a class="cover" href="../assets/images/lingang/IMG_20261205_121656.jpg" data-photo>
+                <img src="../assets/images/thumbs/lingang/IMG_20261205_121656.webp" alt="橙色的 2 号楼与后方红色高楼" fetchpriority="high" width="760" height="570">
+                <span>2 号楼 · 综合服务中心</span>
+            </a>
+        </section>
+        <nav class="jump" aria-label="临港生活目录">
+            <a href="#food">食堂时间</a><a href="#dorm">宿舍楼层</a><a href="#sports">运动与服务</a><a href="#photos">园区实拍</a>
+        </nav>
+        <section id="food" class="block" aria-labelledby="dining-title">
+            <div class="text">
+                <span class="eyebrow">2 号楼 · 一楼</span>
+                <h2 id="dining-title">食堂几点开餐？</h2>
+                <dl class="times">
+                    <div><dt>早餐</dt><dd>07:00–08:30</dd></div>
+                    <div><dt>午餐</dt><dd>11:00–12:30</dd></div>
+                    <div><dt>晚餐</dt><dd>17:00–18:30</dd></div>
+                </dl>
+                <p class="note">根据 <a data-photo href="../assets/images/lingang/IMG_20261010_114128.jpg">2026 年 10 月 10 日门口告示</a>整理。周末、节假日及临时调整请看现场通知。</p>
+                <div class="actions">
+                    <a href="food.html?campus=lingang">食堂和周边餐馆 →</a>
+                    <a data-photo href="../assets/images/lingang/IMG_20261118_115539.jpg">看 11 月 16–22 日菜单样例</a>
+                </div>
+            </div>
+            <div class="pair">
+                <a data-photo href="../assets/images/lingang/IMG_20261202_175851.jpg"><img loading="lazy" src="../assets/images/thumbs/lingang/IMG_20261202_175851.webp" alt="食堂饭菜、米饭和汤"><span>12 月的一餐</span></a>
+                <a data-photo href="../assets/images/lingang/IMG_20261202_175345.jpg"><img loading="lazy" src="../assets/images/thumbs/lingang/IMG_20261202_175345.webp" alt="取餐台上分开摆放的菜品"><span>自选取餐台</span></a>
+            </div>
+        </section>
+        <section id="dorm" class="block" aria-labelledby="room-title">
+            <div class="text">
+                <span class="eyebrow">3 号楼 · 2026 年 12 月同学反馈</span>
+                <h2 id="room-title">现在住在哪几层？</h2>
+                <dl class="floors">
+                    <div><dt>2–4 层</dt><dd>男生</dd></div>
+                    <div><dt>5–6 层</dt><dd>女生</dd></div>
+                    <div><dt>10–12 层</dt><dd>研究生部老师和其他任课老师</dd></div>
+                </dl>
+                <p class="note">目前住在 3 号楼。其他楼层的安排和 4 号楼是否已开放尚未确认，入住请以本人分配通知为准。</p>
+                <div class="actions">
+                    <a href="campus.html?campus=lingang&amp;place=3&amp;focus=1">在地图找 3 号楼 →</a>
+                    <a href="accommodation.html#outside-g">户型与入住说明</a>
+                </div>
+            </div>
+            <div class="furniture">
+                <h3>对照实拍看宿舍 3D</h3>
+                <div class="rooms">
+                    <a href="accommodation.html?room=outside-g&amp;photo=5&amp;view=photo"><img loading="lazy" src="../assets/images/thumbs/宿舍/临港园区/lingang_5.webp" alt="阳台门旁的上下铺和四级抽屉梯"><span>上下铺</span></a>
+                    <a href="accommodation.html?room=outside-g&amp;photo=6&amp;view=photo"><img loading="lazy" src="../assets/images/thumbs/宿舍/临港园区/lingang_6.webp" alt="带中间隔板的两组桌椅"><span>双人书桌</span></a>
+                    <a href="accommodation.html?room=outside-g&amp;photo=7&amp;view=photo"><img loading="lazy" src="../assets/images/thumbs/宿舍/临港园区/lingang_7.webp" alt="打开的衣柜和内部收纳格"><span>衣柜内部</span></a>
+                </div>
+                <p class="note">点照片转动模型。三个视角独立还原，家具尺寸为估算，各房间配置可能不同。</p>
+            </div>
+        </section>
+        <section id="sports" class="block" aria-labelledby="sport-title">
+            <div class="text">
+                <span class="eyebrow">综合服务中心与室外场地</span>
+                <h2 id="sport-title">约球、健身去哪儿？</h2>
+                <dl class="floors">
+                    <div><dt>2 号楼一层</dt><dd>羽毛球馆、<a data-photo href="../assets/images/lingang/IMG_20261010_114304.jpg">乒乓球馆</a></dd></div>
+                    <div><dt>2 号楼二层</dt><dd>健身房、舞蹈房、医务室</dd></div>
+                    <div><dt>4 号楼旁</dt><dd><a href="campus.html?campus=lingang&amp;place=92&amp;focus=1">室外篮球场、足球场 →</a></dd></div>
+                </dl>
+                <p class="note">楼层取自 <a data-photo href="../assets/images/lingang/IMG_20261010_114146.jpg">现场楼层牌</a>。场馆开放、预约方式和医务室值班时间请查看最新通知。</p>
+                <div class="actions"><a href="entertainment.html#lingang">更多运动与周末去处 →</a></div>
+            </div>
+            <div class="pair courts">
+                <a data-photo href="../assets/images/lingang/IMG_20261010_114315.jpg"><img loading="lazy" src="../assets/images/thumbs/lingang/IMG_20261010_114315.webp" alt="羽毛球馆的球网和蓝色地面"><span>羽毛球馆</span></a>
+                <a data-photo href="../assets/images/lingang/IMG_20261010_111129.jpg"><img loading="lazy" src="../assets/images/thumbs/lingang/IMG_20261010_111129.webp" alt="4 号楼、室外球场和草坪"><span>室外球场</span></a>
+            </div>
+        </section>
+
+        <section id="photos" aria-labelledby="gallery-title">
+            <h2 id="gallery-title">临港园区实拍</h2>
+            <p class="note">点开看大图，左右滑动或按方向键切换。3 月导览牌展示的是规划楼号，现场以最新标识为准。</p>
+            <div class="filters" role="group" aria-label="按拍摄时间选图" hidden>
+                <button type="button" data-filter="autumn" aria-pressed="true">10–12 月生活</button>
+                <button type="button" data-filter="march" aria-pressed="false">3 月园区</button>
+                <button type="button" data-filter="all" aria-pressed="false">全部</button>
+                <span id="photo-count" role="status"></span>
+            </div>
             <div class="gallery-grid" id="gallery-grid">
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20261022_113428.jpg">平峰路入口与所名墙</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20261130_121416.jpg">从步道看 2 号楼</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20261205_121656.jpg">综合服务中心与后方高楼</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20261010_111129.jpg">4 号楼和室外球场</a>
+                <a class="gallery-item" id="hours" href="../assets/images/lingang/IMG_20261010_114128.jpg">10 月食堂开餐告示</a>
+                <a class="gallery-item" id="menu" href="../assets/images/lingang/IMG_20261118_115539.jpg">11 月 16–22 日菜单样例</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20261202_175345.jpg">自选取餐台</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20261202_175851.jpg">12 月的一餐</a>
+                <a class="gallery-item" id="directory" href="../assets/images/lingang/IMG_20261010_114146.jpg">综合服务中心楼层牌</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20261010_114304.jpg">室内乒乓球馆</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20261010_114315.jpg">室内羽毛球馆</a>
+                <a class="gallery-item" id="cat" href="../assets/images/lingang/IMG_20261210_120508.jpg">路过的花猫</a>
+                <a class="gallery-item" href="../assets/images/lingang/IMG_20261213_131325.jpg">园区周边的水岸秋色</a>
                 <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_115311.jpg">园区入口标牌</a>
                 <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_120136.jpg">临港远景</a>
                 <a class="gallery-item" href="../assets/images/lingang/IMG_20260306_120158.jpg">楼宇与连廊</a>
@@ -188,81 +176,5 @@
 
     <button id="backToTopBtn" aria-label="回到顶部" title="回到顶部">↑</button>
     <script src="../assets/js/common.js"></script>
-    <script>
-        const photos = document.querySelectorAll('.gallery-item');
-        const viewer = document.getElementById('imageModal');
-        const stage = viewer.querySelector('.photo-stage');
-        const fullImage = document.getElementById('fullImage');
-        const statusText = document.getElementById('load-state');
-        let current = 0;
-
-        function showPhoto(index) {
-            current = (index + photos.length) % photos.length;
-            const photo = photos[current];
-            document.getElementById('position').textContent = `${current + 1} / ${photos.length}`;
-            document.getElementById('caption').textContent = photo.firstChild.textContent;
-            fullImage.hidden = true;
-            statusText.textContent = '正在加载原图…';
-            fullImage.src = photo.href;
-        }
-
-        fullImage.onload = () => {
-            statusText.textContent = '';
-            fullImage.hidden = false;
-        };
-        fullImage.onerror = () => {
-            statusText.textContent = '原图加载失败，请稍后重试。';
-        };
-
-        photos.forEach((photo, index) => {
-            const thumbnail = new Image();
-            thumbnail.alt = '';
-            thumbnail.loading = 'lazy';
-            thumbnail.decoding = 'async';
-            thumbnail.onerror = () => {
-                thumbnail.remove();
-                const notice = document.createElement('small');
-                notice.textContent = '预览不可用，查看原图';
-                photo.append(notice);
-            };
-            thumbnail.src = photo.href.replace('/images/lingang/', '/images/thumbs/lingang/').replace(/\.jpg$/, '.webp');
-            photo.append(thumbnail);
-
-            photo.addEventListener('click', event => {
-                if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                event.preventDefault();
-                viewer.showModal();
-                showPhoto(index);
-            });
-        });
-
-        document.getElementById('prev').onclick = () => showPhoto(current - 1);
-        document.getElementById('next').onclick = () => showPhoto(current + 1);
-        viewer.querySelector('.close-modal').onclick = () => viewer.close();
-        viewer.addEventListener('click', event => {
-            if (event.target === viewer || event.target === stage) viewer.close();
-        });
-        viewer.addEventListener('keydown', event => {
-            if (event.key === 'ArrowLeft') showPhoto(current - 1);
-            if (event.key === 'ArrowRight') showPhoto(current + 1);
-        });
-        viewer.addEventListener('close', () => {
-            if (!viewer.open) fullImage.removeAttribute('src');
-        });
-
-        let start;
-        stage.addEventListener('touchstart', event => {
-            start = event.touches.length === 1 ? event.touches[0] : null;
-        }, { passive: true });
-        stage.addEventListener('touchend', event => {
-            if (!start || window.visualViewport?.scale > 1) return;
-            const dx = event.changedTouches[0].clientX - start.clientX;
-            const dy = event.changedTouches[0].clientY - start.clientY;
-            if (Math.abs(dx) > Math.max(50, Math.abs(dy))) {
-                event.preventDefault();
-                showPhoto(current + (dx < 0 ? 1 : -1));
-            }
-        });
-    </script>
 </body>
 </html>

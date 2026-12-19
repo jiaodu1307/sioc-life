@@ -16,10 +16,33 @@ function element(tag, className, text) {
     return node;
 }
 
+function floorGuide({source, floors, note}) {
+    const guide = element('div', 'dorm-allocation');
+    const title = element('h3', '', '3 号楼楼层安排');
+    const list = element('dl');
+    for (const [level, residents] of floors) {
+        list.append(element('dt', '', level), element('dd', '', residents));
+    }
+    guide.append(title, element('small', '', source), list, element('p', '', note));
+    return guide;
+}
+
+function furnitureTour(item) {
+    const nav = element('div', 'furniture-tour');
+    for (const [index, label] of [[4, '上下铺'], [5, '双人书桌'], [6, '衣柜内部']]) {
+        const button = roomButton(item, () => index, 'photo');
+        button.textContent = label;
+        button.setAttribute('aria-label', '对照临港' + label + '实拍与模型');
+        nav.append(button);
+    }
+    return nav;
+}
+
 function renderAccommodation(data) {
     roomData = [...data.inside, ...data.outside];
     const details = element('div');
     details.id = 'details-container';
+    const lingang = document.getElementById('lingang-grid');
     for (const group of ['inside', 'outside']) {
         const grid = document.getElementById(group + '-grid');
         grid.replaceChildren();
@@ -35,9 +58,10 @@ function renderAccommodation(data) {
             const section = element('section', 'accommodation-section');
             section.id = item.id;
             const info = element('div', 'dorm-details');
+            if (item.allocation) info.append(floorGuide(item.allocation));
             for (const [key, value] of Object.entries(item.details)) {
                 const line = element('p');
-                line.append(element('strong', '', key + '：'), value);
+                line.append(element('strong', '', key), '　', value);
                 info.append(line);
             }
 
@@ -46,15 +70,18 @@ function renderAccommodation(data) {
             heading.append(element('h2', 'section-title', item.name),roomButton(item,getPhoto));
             card.append(cover, intro,roomButton(item,getPhoto));
             section.append(heading, album, info);
-            grid.append(card);
+            if (lingang && item.id === 'outside-g') {
+                if (item.images.length >= 7) intro.append(furnitureTour(item));
+                lingang.append(card);
+            } else grid.append(card);
             details.append(section);
         }
     }
     document.querySelector('main .comments-section').before(details);
-    const sample = roomData.find(item=>item.id==='inside-b') || roomData[0];
-    const tour = roomButton(sample,()=>0);
-    tour.textContent='看四号楼模型';
-    tour.setAttribute('aria-label', '看四号楼四人间 3D 模型');
+    const sample = roomData.find(item=>item.id==='outside-g') || roomData[0];
+    const tour = roomButton(sample,()=>(sample.coverPhoto || 1)-1);
+    tour.textContent='看临港上下铺';
+    tour.setAttribute('aria-label', '看临港 3 号楼上下铺 3D 模型');
     document.querySelector('.room-start')?.append(tour);
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
     const params=new URLSearchParams(location.search);
@@ -67,7 +94,7 @@ function renderAccommodation(data) {
 
 // Keep the selected photo when jumping from a card to its details. Each view
 // has just one lazy image, so the other slides make no requests until selected.
-function roomGalleries({ id, name, images }) {
+function roomGalleries({ id, name, images, coverPhoto = 1 }) {
     let current = 0;
     const views = [createView(false), createView(true)];
 
@@ -153,7 +180,7 @@ function roomGalleries({ id, name, images }) {
         return { gallery, photo, img, dots, unavailable, detail };
     }
 
-    if (images.length) show(0);
+    if (images.length) show(coverPhoto - 1);
     else for (const view of views) view.photo.hidden = true;
     return [...views.map(view => view.gallery),()=>current];
 }
@@ -164,13 +191,13 @@ const roomProgress = document.getElementById('room-progress');
 const canView = !!roomDialog?.showModal && 'ResizeObserver' in window;
 if (!canView) document.querySelector('.dorm-lead')?.setAttribute('hidden','');
 let viewer, roomData, lastOpen, generation=0;
-function roomButton(item, getPhoto) {
+function roomButton(item, getPhoto, mode) {
     const button = element('button', 'view-room', '3D 看房');
     button.type='button';
     button.setAttribute('aria-label', item.shortName+' 3D 看房');
     button.setAttribute('aria-haspopup','dialog');
     button.hidden=!canView;
-    button.onclick=()=>openRoom(item,getPhoto());
+    button.onclick=()=>openRoom(item,getPhoto(),mode);
     return button;
 }
 async function openRoom(item, photo, mode) {

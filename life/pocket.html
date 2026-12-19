@@ -610,7 +610,7 @@ select { width: 130px; max-width: 60%; }
                 <article id="lingang">
                     <h3>临港园区</h3>
                     <p>上海市奉贤区平峰路90号</p>
-                    <p>按<a href="https://sioc.cas.cn/news/tzgg/202607/t20260702_8237169.html">所方公布的门牌</a>定位，确认目的地在奉贤区。第一次去可以先看<a href="lingang.html">园区实拍</a>，再向接待人确认集合地点。</p>
+                    <p>按<a href="https://sioc.cas.cn/news/tzgg/202607/t20260702_8237169.html">所方公布的门牌</a>定位，确认目的地在奉贤区。第一次去可以先看<a href="lingang.html">临港生活专区</a>，再向接待人确认集合地点。</p>
 
                 </article>
             </div><div class="itineraries">
@@ -675,7 +675,7 @@ select { width: 130px; max-width: 60%; }
             <a id="dining" href="food.html">餐饮攻略</a>
             <a id="dorm" href="accommodation.html">宿舍实拍</a>
             <a id="sports" href="entertainment.html">休闲运动</a>
-            <a id="gallery" href="lingang.html">临港图集</a>
+            <a id="gallery" href="lingang.html">临港生活专区</a>
         </nav>
 
         <section class="evidence">
@@ -694,20 +694,26 @@ const visit = 'https://sioc.cas.cn/news/zhxw/202609/t20260903_8278419.html';
 const gateInfo = 'https://sioc.cas.cn/yjsb/zsgz/sszs/202603/t20260313_8159138.html';
 const lawn = 'https://sioc.cas.cn/news/zhxw/202606/t20260622_8231833.html';
 const court = 'https://sioc.cas.cn/news/tzgg/202407/t20240709_7214696.html';
-const photo = id => '../assets/images/lingang/IMG_20260306_' + id + '.jpg';
+const photo = (id, date='0306') => '../assets/images/lingang/IMG_2026' + date + '_' + id + '.jpg';
+const outdoorPhoto = photo('111129','1010');
+const entrancePhoto = photo('113428','1022');
+const diningPhoto = photo('121416','1130');
 
 const sites = {
     lingang: {
         name:'临港园区', address:'奉贤区平峰路 90 号', gate:0, size:[302,330],
-        summary:'按 2026 年 3 月现场导览牌排列 25 个楼号。浅灰楼体只标图上位置。建筑高度、外观和建成情况以现场为准。',
-        intro:'平峰路在图的南侧。从南侧看，左边是 1 号楼和 2 号楼，右边是 5 号楼。先找食堂，可以直接选 2 号楼。',
-        note:'楼号和相对位置取自同学拍摄的导览牌。道路、树木、层数和外观经过简化。现场照片与导览牌所示建设进度可能不同。',
-        sources:[['实拍导览牌',photo('120916')],['西侧楼群',photo('120248')],['高层立面',photo('120317')],['上海有机所 · 园区介绍',visit],['上海有机所 · 食堂楼层',notice],['建设方 · 一期实景',construction]],
+        yaw:.32, pitch:.92,
+        // Only draw the four plan footprints when looking up one of them.
+        planOnly:[22,23,24,25],
+        summary:'浅灰楼体仅表示导览牌上的位置。西北侧按 10 月球场实拍绘制，选 22–25 号楼可对照 3 月导览牌。',
+        intro:'从平峰路入口进来，左边依次是 1 号楼、2 号楼食堂和 3 号楼宿舍。找室外球场，往 4 号楼方向看。',
+        note:'25 个楼号取自 2026 年 3 月导览牌。西北侧球场、草地和凉棚按 10 月实拍示意，2、3、4 号楼外观参照秋冬照片。道路、层数与距离均有简化，入住情况更新至 2026 年 12 月。',
+        sources:[['3 月导览牌',photo('120916')],['入口与旗台',entrancePhoto],['2 号楼与宿舍',diningPhoto],['4 号楼与球场',outdoorPhoto],['上海有机所 · 园区介绍',visit],['上海有机所 · 食堂楼层',notice],['建设方 · 一期实景',construction]],
         roads:[['江山路',0,-157],['正旭路',-143,0],['正博路',143,0],['平峰路',0,157]],
         blocks:[
             [1,-96,108,40,60,6,'brick'],[1,-56,122,40,32,5,'brick'],
             [2,-83,45,64,34,3,'hall'],[2,-94,25,42,7,3,'brick'],
-            [3,-83,-3,59,15,12,'red'],[4,-102,-56,28,14,13,'red'],
+            [3,-83,-3,59,15,12,'red'],[4,-100,-56,35,16,13,'red'],
             [5,87,119,80,26,7,'brick'],
             [6,60,-114,15,11,1,'muted'],[7,60,-134,15,10,1,'muted'],
             [8,86,-124,13,27,2,'muted'],[9,121,-122,20,30,2,'muted'],
@@ -728,17 +734,18 @@ const sites = {
             [101,-25,6,152],[4,-137,44,5],[33,-121,6,40],[-124,1,6,285]],
         lawns:[[-18,2,26,51],[32,2,26,51],[-80,-37,67,8],[7,-120,41,27],
             [31,121,17,34],[-12,120,16,36],[82,-14,28,27]],
-        trees:[[-133,-135,0,12,24],[135,-135,0,12,24],[-113,145,10,0,10],[22,145,10,0,11],
+        trees:[[-133,-135,0,12,24],[135,-135,0,12,24],[-113,145,10,0,9],[22,145,10,0,11],
             [-39,-89,0,13,15],[52,-90,0,13,14],[-110,14,11,0,6],[-105,76,10,0,6],
             [61,100,10,0,7],[-6,-25,0,9,7],[19,-25,0,9,7],[-113,-34,10,0,7],
-            [69,29,10,0,4],[-105,-116,9,0,5],[-10,-112,10,0,6]],
+            [69,29,10,0,4],[-111,-133,9,0,6],[-10,-112,10,0,6]],
         paths:[[-31,30,29,-56],[18,30,26,-56]],
         places:{
-            90:{title:'平峰路入口',short:'平峰路入口',name:'南侧大门',aliases:['南门','大门','平峰路大门'],point:[0,149,4],text:'来所请定位奉贤区平峰路 90 号。江山路正博路公交站在园区北侧，图示入口仅供参考，访客请以接待通知为准。',links:[['交通与换乘','transportation.html#lingang'],['入口实拍',photo('115311')],['所方地址',notice]]},
+            90:{title:'平峰路入口',short:'平峰路入口',name:'南侧大门',aliases:['南门','大门','平峰路大门'],point:[0,149,4],focus:[.22,.63,3.6],text:'来所请定位奉贤区平峰路 90 号。江山路正博路公交站在园区北侧，图示入口仅供参考，访客请以接待通知为准。',links:[['交通与换乘','transportation.html#lingang'],['入口实拍',entrancePhoto],['所方地址',notice]]},
+            92:{title:'临港室外球场',short:'室外球场',name:'篮球场与足球场',aliases:['篮球场','足球场','运动场','室外运动场','草坪','凉棚'],point:[-59,-112,1],focus:[.09,1.3,3.45],text:'4 号楼旁有一片草地，往北能看到蓝色篮球场和绿色足球场。这里按 2026 年 10 月实拍示意，使用时间与预约方式请查看现场通知。',links:[['球场实拍',outdoorPhoto],['临港运动指南','lingang.html#sports'],['对照 3 月导览牌',photo('120916')]]},
             1:{name:'公共技术支撑平台',short:'公共平台',text:'平峰路一侧的 L 形楼体，在 2 号楼以南。建设方介绍了楼内的阅读空间，参观和使用请先向接待人确认。',links:[['建设方介绍',construction],['园区入口实拍',photo('115311')]]},
-            2:{name:'综合服务中心',short:'食堂 · 球馆',text:'找食堂先去一楼。所方公告列出的食堂范围是 1 至 3 层，首年计划先启用一层。楼内还有室内球馆，开放时段请看现场通知。',links:[['临港吃饭指南','food.html?campus=lingang'],['室内球场实拍',photo('122558')],['食堂公告',notice]]},
-            3:{name:'西侧楼群',short:'西侧楼群',text:'导览牌上，3 号楼位于食堂北侧。园区有职工及学生住宿配套，具体入住楼栋请核对分配通知。',links:[['临港样板间 3D','accommodation.html?room=outside-g'],['临港住宿照片','accommodation.html#outside-g'],['西侧楼群实拍',photo('120248')]]},
-            4:{name:'宿舍楼',short:'宿舍楼',text:'2026 年 11 月发布的采购意向提到了 4 号宿舍楼装修工程。楼号不代表已开放入住，请以实际分配通知为准。',links:[['采购意向转载','https://yfbzb.com/inviteBid/detail/20261119_649157232.html'],['临港样板间 3D','accommodation.html?room=outside-g'],['临港住宿参考','accommodation.html#outside-g']]},
+            2:{name:'综合服务中心',short:'食堂 · 球馆',aliases:['食堂','羽毛球馆','乒乓球馆','健身房','舞蹈房','医务室'],focus:[.54,.86,3.45],text:'认准橙色楼角的 2 字。吃饭先到一楼，同层还有羽毛球馆、乒乓球馆。楼层牌将健身房、舞蹈房和医务室标在二楼，开放安排以现场为准。',links:[['开餐时间','lingang.html#food'],['运动场馆','lingang.html#sports'],['楼层牌',photo('114146','1010')],['楼外实拍',diningPhoto]]},
+            3:{name:'宿舍楼',short:'宿舍',aliases:['学生宿舍','住宿','公寓','研究生宿舍','寝室'],focus:[.35,.63,3.5],text:'食堂北侧这栋带成排阳台的红色高楼是当前住宿楼。2026 年 12 月的楼层安排可在住宿页查看，个人入住以分配通知为准。',links:[['宿舍家具 3D','accommodation.html?room=outside-g&photo=5&view=photo'],['楼层安排与实拍','accommodation.html#outside-g'],['楼外实拍',diningPhoto]]},
+            4:{name:'宿舍楼 · 开放待确认',short:'4 号楼',aliases:['宿舍','宿舍楼'],focus:[.51,.96,3.5],text:'靠近室外球场，灰色窗格外有红色竖框。截至 2026 年 12 月，尚未确认 4 号楼开放入住。当前住宿楼是 3 号楼，请按分配通知报到。',links:[['4 号楼实拍',outdoorPhoto],['3 号楼住宿指南','accommodation.html#outside-g'],['室外运动','lingang.html#sports']]},
             5:{name:'关键技术攻关平台',short:'科研楼',text:'在导览牌东南角，靠近平峰路和正博路。园区里不止一栋科研楼，约见前请核对楼号。',links:[['建设方介绍',construction],['查看导览牌',photo('120916')]]},
             11:{name:'平峰路一侧的中轴位置',short:'中轴',text:'导览牌将 11 号标在平峰路一侧的中轴线上，12、13 号在它北面。此处只表示图示位置，现场建设状态请另行确认。',links:[['查看导览牌',photo('120916')]]}
         }
@@ -907,8 +914,8 @@ function detailFenglin({box, tile, polygon}, block) {
     } else box(x+w*.27,y,w*.22,d*.38,h+.57,1.9,'a0988b','eee9da');
     return true;
 }
-// Lingang. The sign (IMG_20260306_120916) supplies the plan, the views
-// 115311, 120248 and 120317 supply the facade motifs. Counts are illustrative.
+// The March sign supplies the plan. Autumn views supplement the facades and
+// the outdoor spaces around buildings 2–4. Dimensions remain illustrative.
 
 // IMG_20260306_115311. The pale name wall is to the left when facing in.
 // At campus scale the blue lettering reads as three strokes.
@@ -925,6 +932,73 @@ function lingangGate({box,polygon}, x, y) {
     box(x+10.5,y-1,6,4,.17,3.45,'626667','636b70');
     box(x+10.5,y-1,6.08,4.08,1.3,1.95,'395969');
     box(x+10.5,y-1,8,5.4,3.62,.47,'583b37','af5b4b');
+    // Three flagpoles on the island behind the entrance (IMG_20261022_113428).
+    box(x,y-16,15,5,.18,.55,'688562','71995c');
+    box(x,y-15,12,2.2,.72,1.2,'d3d3c9','fff9e9');
+    for (const offset of [-4,0,4]) {
+        box(x+offset,y-15.4,.31,.31,1.92,offset ? 11 : 13,'bdcbd3');
+    }
+}
+
+// IMG_20261010_111129, looking north. The court outlines indicate the type
+// of activity, not surveyed boundaries, court counts or bookable slots.
+function lingangSports({box,tile,oval,polygon}) {
+    const line='ffffec', rail='386762';
+    // Footpaths and grass between the tower and the playing fields.
+    tile(-65,-56,34,32,.28,'a9c775');
+    tile(-102,-76,35,18,.28,'a9c775');
+    tile(-82,-71,73,2,.3,'eee9d7');
+    tile(-83,-98,2,52,.3,'eee9d7');
+    tile(-65,-36,29,2,.3,'eee9d7');
+    // Football pitch and alternating grass strips.
+    const x=-65, y=-101;
+    tile(x,y,31,48,.3,'387856');
+    for(let i=0;i<10;i++) tile(x,y-19.8+i*4.4,27,4.4,.32,i%2 ? '529853' : '6eae66');
+    for(const s of [-1,1]) {
+        tile(x+s*13.5,y,.38,44,.35,line);
+        tile(x,y+s*22,27.3,.38,.35,line);
+        tile(x,y+s*15,16,.38,.35,line);
+        for(const side of [-1,1]) {
+            tile(x+side*8,y+s*18.5,.38,7,.35,line);
+            box(x+side*3,y+s*22,.38,.38,.35,2.9,line);
+        }
+        box(x,y+s*22,6.35,.38,3.25,.4,line);
+    }
+    for(let i=0;i<24;i++) {
+        const vertex=(j,r)=>[x+r*Math.cos(j*Math.PI/12),y+r*Math.sin(j*Math.PI/12),.36];
+        polygon([vertex(i,4.6),vertex(i+1,4.6),vertex(i+1,4.2),vertex(i,4.2)],line);
+    }
+    tile(x,y,27,.36,.37,line);
+    // Blue playing surface and hoops left of the pitch.
+    tile(-101,y,34,34,.3,'4089b6');
+    for(const u of [-109,-93]) {
+        tile(u,y,14,28,.32,'599dd5');
+        for (const s of [-1,1]) {
+            tile(u+s*7,y,.32,28,.34,line);
+            tile(u,y+s*14,14,.32,.34,line);
+            tile(u,y+s*11.3,5.5,5,.35,'b7d659');
+            box(u,y+s*14.7,.45,.45,.35,3.35,'235884');
+            box(u,y+s*14.25,2.5,.37,3.4,1.5,'d6f0f2');
+            oval(u,y+s*13.7,.61,.61,3.58,'d75538');
+        }
+        tile(u,y,14,.32,.36,line);
+        oval(u,y,2.5,2.5,.37,line);
+        oval(u,y,2.1,2.1,.38,'319bd1');
+    }
+    for(const [u,width,span] of [[-101,34,34],[x,31,48]]) {
+        for(const s of [-1,1]) {
+            const edge=u+s*width/2;
+            box(edge,y,.22,span,3.85,.23,rail);
+            for(let i=0;i<=6;i++) box(edge,y+span*(i/6-.5),.3,.3,.35,3.5,rail);
+        }
+    }
+    // Small cluster of faceted shade roofs south of the lawn.
+    tile(-75,-29,21,13,.3,'a8ac9d');
+    for(const [u,v] of [[-80,-31],[-70,-31],[-75,-25]]) {
+        box(u,v,.47,.47,.31,5.1,'eff2eb');
+        const point=i=>[u+5*Math.cos(i*Math.PI/3),v+4*Math.sin(i*Math.PI/3),4.55];
+        for(let i=0;i<6;i++) polygon([point(i),point(i+1),[u,v,5.45]],i%2 ? 'daedec' : 'a7c5c9');
+    }
 }
 
 // Return true only when we have drawn the whole block, including the roof.
@@ -945,7 +1019,7 @@ function detailLingang({box, tile, polygon}, block) {
     if (id<1 || id>5) return false;
     const high = id===3 || id===4;
     const dining = id===2;
-    const brick = high ? 'b8574b' : dining ? 'dd795a' : 'cd6851';
+    const brick = id===4 ? 'cd6752' : high ? 'b8574b' : dining ? 'e37840' : 'cd6851';
     const dark = '46575e';
     const floor = 4.15;
     const base = .26;
@@ -966,26 +1040,65 @@ function detailLingang({box, tile, polygon}, block) {
             polygon([point(a,z0),point(b,z0),point(b,z1),point(a,z1)],colour,shade);
         }
         const half=span/2;
-        if (high) {
+        if (id===4) {
+            // Five groups of grey infill. Double-storey red crosspieces
+            // alternate between neighbouring bays in the October photo.
+            if (!axis) {
+                const step=(span-.8)/5;
+                for(let i=0;i<5;i++) {
+                    const u=(i-2)*step, r=step*.4;
+                    panel(u-r,u+r,base,h-(i%2 ? 1.4 : .5),'a8b1b5');
+                    for(let j=0;j<floors;j++) {
+                        const z=base+j*floor;
+                        panel(u-r,u+r,z+.64,z+3.05,'45545b',.17);
+                        if ((i+j)%2===0 && j) panel(u-r,u+r,z-.84,z+.55,brick,.24);
+                    }
+                    for(const s of [-1,1]) panel(u+s*r/3-.15,u+s*r/3+.15,base,h-1.6,'a8b1b5',.22);
+                }
+                if (side===1) {
+                    box(x,front+.4,6.5,1.1,base,3.7,'34535a');
+                    box(x,front+1,7,2.3,3.95,.33,'707a7a','e8e8dd');
+                    box(x,front+1.9,8,3.1,base,.36,'a8b3b4','deddd6');
+                }
+            } else {
+                for(let j=0;j<floors;j++) {
+                    const z=base+j*floor;
+                    panel(-2.1,.36,z+.27,z+3.71,'415563');
+                    panel(-half,-half+1.25,z+.27,z+3.71,'485657');
+                    if(j%2===1) panel(-half,.55,z-.12,z+.23,'efd4ba',.17);
+                    else panel(-2.1,.36,z+3.4,z+4.6,'d1d7d5',.17);
+                }
+                if (side===1) {
+                    // White numeral on the east end, towards the grass.
+                    panel(3.5,4.03,11.1,14.3,'fff9e8');
+                    panel(3.5,6.12,11,11.57,'fff9e8');
+                    panel(5.22,5.8,9.86,14.42,'fff9e8');
+                }
+            }
+            continue;
+        }
+        if (id===3) {
             // Deep red end walls, narrow vertical lights and stacked balcony bays.
             const a=1-half,b=half-1;
             for (let i=0;i<floors;i++) {
                 const z=base+i*floor;
                 if (axis) {
-                    panel(-1,.55,z+.25,z+3.7,'87a8b3');
-                    panel(.55,half,z+.62,z+1.02,'f5dfc9');
+                    panel(-2.8,-1.5,z+.25,z+3.7,'87a8b3');
+                    panel(1.45,half-1.3,z+1.6,z+3.2,'354553');
+                    panel(1.45,half-1.3,z+2.35,z+3.2,'a5bcc2',.16);
+                    if(i%2===1) panel(-half,half,z+.62,z+1.02,'f5dfc9');
                 } else {
                     panel(a,b,z+.18,z+3.82,dark);
                     panel(a,b,z+1.67,z+3.3,i%3 ? '7998a5' : '87acb2',.17);
                     panel(a,b,z+.74,z+1.05,'d7cdc2',.26);
-                    panel(a,b,z+3.5,z+4.13,'d68067',.24);
+                    panel(a,b,z+3.5,z+4.13,i%2 ? 'db7358' : '59626a',.24);
                 }
             }
             if (!axis) {
-                const bays=Math.round((span-2)/6);
+                const bays=Math.round((span-2)/4);
                 for (let i=0;i<=bays;i++) {
                     const u=a+i*(b-a)/bays;
-                    box(x+u,edge+side*.52,1.08,1.12,base,h-base,brick,'efbf9e');
+                    box(x+u,edge+side*.52,.62,1.12,base,h-base,i===0?'f3eade':brick,'efbf9e');
                 }
             }
             continue;
@@ -995,13 +1108,21 @@ function detailLingang({box, tile, polygon}, block) {
             // Double-height vertical openings under a bright terracotta parapet.
             if (span<9) continue;
             const n=Math.round(span/5.4), bay=span/n;
-            const frame=side>0 ? '50585b' : 'bf684e';
-            const start=Math.round(n*.25);
+            const frame=side>0 ? '57595a' : 'bf684e';
+            const start=axis && side>0 ? 0 : Math.round(n*.25);
             panel(start*bay-half,half,base,h-2.55,frame);
             for(let i=0;i<n;i++) {
-                const u=(i+.5)*bay-half, r=bay*.22;
+                const u=(i+.5)*bay-half, r=bay*.18;
                 panel(u-r,u+r,base+.4,h-3.2,'263f49',.19);
                 panel(u-r,u+r,h-6.4,h-3.25,'68848f',.28);
+                if(side>0 && i>=start) panel(u-r,u+r,h-8,h-7,'dee1d7',.28);
+            }
+            if (axis && side>0) {
+                // The white 2 over the east corner also serves as a wayfinding cue.
+                const u=half-3;
+                for(const z of [h-2.25,h-1.31,h-.37]) panel(u,u+1.72,z,z+.29,'fffae8');
+                panel(u+1.4,u+1.72,h-1.31,h-.37,'fffae8');
+                panel(u,u+.32,h-2.25,h-1.31,'fffae8');
             }
             continue;
         }
@@ -1041,13 +1162,15 @@ function detailLingang({box, tile, polygon}, block) {
     // Pale coping over the brick perimeter, flat recessed roof and setbacks.
     box(x,y,width+.35,depth+.35,h,.45,brick,'f4d9bc');
     tile(x,y,width-1.9,depth-1.9,h+.5,high?'bcc2bc':dining?'95a09f':'aeb9b7');
-    if (high) {
+    if (id===4) {
+        for(const u of [left+7,right-7]) box(u,y,12,depth-1,h+.51,1.3,brick,'dad9cf');
+    } else if (id===3) {
         for(const u of [left+4,right-4]) {
             box(u,y,7,depth-1,h+.51,2.6,'b65b52','efd0b3');
         }
         // Narrow stacked slabs read as balconies even in the untextured renderer.
         for(let i=1;i<floors;i++) {
-            box(x,front+.52,width-2,1.18,base+i*floor-.32,.36,'ac5949','f6c6a4');
+            box(x,front+.52,width-2,1.18,base+i*floor-.32,.36,i%2 ? 'cc543f' : '858989','f6c6a4');
         }
     } else if (dining) {
         if (depth>10) {
@@ -1078,7 +1201,7 @@ function detailLingang({box, tile, polygon}, block) {
 
 // Local model coordinates: x increases towards the right of the plan, y towards the
 // bottom, z upwards. All dimensions are illustrative, not geographic coordinates.
-function buildModel(site) {
+function buildModel(site,showPlanBlocks=false) {
     const vertices = [];
     let object = 0;
     let seed = 1512;
@@ -1188,6 +1311,11 @@ function buildModel(site) {
     const drawGate = site.cornerLot ? fenglinGate : lingangGate;
     drawGate(draw,gate,d/2-16);
     object=0;
+    if (site.planOnly && !showPlanBlocks) {
+        object=92;
+        lingangSports(draw);
+        object=0;
+    }
     if (site.court) {
         object=92;
         const [x,y,vertical]=site.court;
@@ -1240,6 +1368,7 @@ function buildModel(site) {
     };
     for (const block of [...site.blocks, ...(site.context ?? [])]) {
         const [id,x,y,width,depth,floors,style] = block;
+        if (!showPlanBlocks && site.planOnly?.includes(id)) continue;
         const height = floors * 4.15;
         const [wall,trim,roof,windowColour] = styles[style];
         const low = style==='muted';
@@ -1468,7 +1597,7 @@ const canvas = byId('model');
 let renderer = createRenderer(canvas);
 const params = new URLSearchParams(location.search);
 const view = {};
-let site, key, selected, geometry, markers, pending;
+let site, key, selected, geometry, markers, pending, showPlanBlocks;
 const clamp = (n,min,max) => Math.min(max,Math.max(min,n));
 const nameOf = id => site.places[id]?.title || id + ' 号楼';
 const pointers = new Map();
@@ -1501,7 +1630,7 @@ function updateURL() {
 }
 
 function reset() {
-    Object.assign(view, {yaw: site.north ? -site.north : -.47, pitch: site.pitch ?? .74, zoom: 1, x: 0, y: 0, target:null});
+    Object.assign(view, {yaw: site.yaw ?? -(site.north ?? 0), pitch: site.pitch ?? .74, zoom: 1, x: 0, y: 0, target:null});
     requestDraw();
 }
 
@@ -1519,10 +1648,11 @@ function focusPlace(on) {
     view.zoom=1;
     if (on && marker) {
         view.target=[marker.x,marker.y,marker.z*.47];
-        view.zoom=marker.place?.point ? 3.2 : 2.45;
+        const [yaw,pitch,zoom]=marker.place?.focus ?? (marker.place?.point ? [-.12,1.1,3.2] : [-.62,.62,2.45]);
+        view.zoom=zoom;
         if (view.pitch!==Math.PI/2) {
-            view.yaw=marker.place?.point ? -.12 : -.62;
-            view.pitch=marker.place?.point ? 1.1 : .62;
+            view.yaw=yaw;
+            view.pitch=pitch;
         }
     }
     byId('focus').textContent=view.target ? '看全园' : '拉近看';
@@ -1535,6 +1665,13 @@ function selectPlace(id, recenter = false) {
     const wasFocused=!!view.target;
     selected = (site.places[id]?.unlocated || site.places[id]?.point || site.blocks.some(block => block[0] === id)) ? id : 0;
     const place = site.places[selected];
+    // The March sign and October photo show different uses for the same area.
+    // Never display sports facilities underneath the sign's grey buildings.
+    const planBlocks = !!site.planOnly?.includes(selected);
+    if (!geometry || showPlanBlocks !== planBlocks) {
+        showPlanBlocks = planBlocks;
+        geometry = buildModel(site,showPlanBlocks);
+    }
     // The tall lecture building masks the smaller dorm at the opening angle.
     if (recenter && place?.preferPlan) {
         view.yaw=-(site.north ?? 0);
@@ -1549,7 +1686,8 @@ function selectPlace(id, recenter = false) {
     byId('focus').hidden=!selected || !!place?.unlocated;
     byId('buildings').value = selected;
     byId('place-title').textContent = label + (place && !place.title ? ' · ' + place.name : '');
-    byId('description').textContent = selected ? place?.text ||
+    byId('description').textContent = showPlanBlocks ?
+        '这里显示 3 月导览牌上 22–25 号楼的相对位置，实际建设情况待核实。选择「室外球场」可切回 10 月实拍示意。' : selected ? place?.text ||
         '现场导览牌标有这个楼号。楼宇用途和启用情况尚未核实，请以现场标识或接待通知为准。' : site.intro;
     linkList('links', place?.links || (selected ? [site.sources[0]] : [['到达与换乘','transportation.html#'+key],site.sources[0]]));
     document.querySelectorAll('#picks button, #landmarks button').forEach(btn => btn.setAttribute('aria-pressed', Number(btn.dataset.id) === selected));
@@ -1560,7 +1698,7 @@ function selectPlace(id, recenter = false) {
 function showSite(nextKey, initial = 0, plan = false) {
     key = nextKey;
     site = sites[key];
-    geometry = buildModel(site);
+    geometry = null;
     reset();
     if (plan) { view.yaw=-(site.north ?? 0); view.pitch=Math.PI/2; }
     document.querySelectorAll('[data-site]').forEach(btn => btn.setAttribute('aria-pressed',btn.dataset.site===key));
@@ -1572,7 +1710,7 @@ function showSite(nextKey, initial = 0, plan = false) {
     byId('sports').href = 'entertainment.html#' + key;
     byId('dorm').href = key==='lingang' ? 'accommodation.html#outside-g' : 'accommodation.html#inside-a';
     byId('gallery').href = key==='lingang' ? 'lingang.html' : 'https://sioc.cas.cn/about/yq/';
-    byId('gallery').textContent = key==='lingang' ? '临港图集' : '官网园区风貌';
+    byId('gallery').textContent = key==='lingang' ? '临港生活专区' : '官网园区风貌';
     byId('scope').textContent = site.summary;
     byId('basis').textContent = site.note;
     linkList('sources', site.sources);
@@ -1587,11 +1725,12 @@ function showSite(nextKey, initial = 0, plan = false) {
     }
     for (const id of [...ids].sort((a,b)=>a-b)) {
         const place = site.places[id];
-        byId('buildings').add(new Option(nameOf(id) + (place?.unlocated ? ' · 待核' : ''), id));
+        const suffix = place?.unlocated ? ' · 待核' : site.planOnly?.includes(id) ? ' · 3 月图示' : '';
+        byId('buildings').add(new Option(nameOf(id) + suffix, id));
         const title = place?.short || nameOf(id);
         if (place) {
             const button = document.createElement('button');
-            button.textContent = title;
+            button.textContent = key==='lingang' && !place.title && !title.includes('号楼') ? id+' · '+title : title;
             button.dataset.id = id;
             button.onclick = () => { selectPlace(id,true); showModel(); };
             byId(place.point ? 'landmarks' : 'picks').append(button);
@@ -1627,11 +1766,12 @@ function drawLabels(cam) {
     for (const m of ordered) {
         const {el,id,place}=m;
         const active = id===selected;
+        if (site.planOnly && (showPlanBlocks ? id===92 : site.planOnly.includes(id))) {el.hidden=true;continue;}
         if (view.target && !active && id) {el.hidden=true;continue;}
         const number = !!id && !place && !active;
         if (id) {
             const short = place?.short || String(id);
-            const showNumber = place && !place.title && !short.includes('号楼') && (!tiny || active);
+            const showNumber = place && !place.title && !short.includes('号楼') && (!tiny || active || (key==='lingang' && id<=4));
             const name = showNumber ? id+' · '+short : active && !place ? nameOf(id) : short;
             if(el.textContent!==name) el.textContent=name;
             el.classList.toggle('active',active);
@@ -1639,8 +1779,8 @@ function drawLabels(cam) {
         }
         const [px,py]=cam.screen(m.x,m.y,m.z);
         const y=py-(id && !number ? 23:0);
-        const w=(tiny?11:13)*el.textContent.replace(/[0-9 ·]{2}/g,'x').length+(number?5:14);
-        const h=number?18:25;
+        const w=(tiny?11:13)*el.textContent.replace(/[0-9 ·]{2}/g,'x').length+(number?8:tiny?13:20);
+        const h=number?18:tiny?23:27;
         const box=[px-w/2,y-h/2,px+w/2,y+h/2];
         const overlap=used.some(([a,b,c,d])=> box[0]<c+3 && box[2]>a-3 && box[1]<d+3 && box[3]>b-3);
         el.hidden = !active && (overlap || box[0]<0 || box[2]>cam.width || box[1]<0 || box[3]>cam.height);

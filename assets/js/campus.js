@@ -7,7 +7,7 @@ const canvas = byId('model');
 let renderer = createRenderer(canvas);
 const params = new URLSearchParams(location.search);
 const view = {};
-let site, key, selected, geometry, markers, pending;
+let site, key, selected, geometry, markers, pending, showPlanBlocks;
 const clamp = (n,min,max) => Math.min(max,Math.max(min,n));
 const nameOf = id => site.places[id]?.title || id + ' 号楼';
 const pointers = new Map();
@@ -40,7 +40,7 @@ function updateURL() {
 }
 
 function reset() {
-    Object.assign(view, {yaw: site.north ? -site.north : -.47, pitch: site.pitch ?? .74, zoom: 1, x: 0, y: 0, target:null});
+    Object.assign(view, {yaw: site.yaw ?? -(site.north ?? 0), pitch: site.pitch ?? .74, zoom: 1, x: 0, y: 0, target:null});
     requestDraw();
 }
 
@@ -58,10 +58,11 @@ function focusPlace(on) {
     view.zoom=1;
     if (on && marker) {
         view.target=[marker.x,marker.y,marker.z*.47];
-        view.zoom=marker.place?.point ? 3.2 : 2.45;
+        const [yaw,pitch,zoom]=marker.place?.focus ?? (marker.place?.point ? [-.12,1.1,3.2] : [-.62,.62,2.45]);
+        view.zoom=zoom;
         if (view.pitch!==Math.PI/2) {
-            view.yaw=marker.place?.point ? -.12 : -.62;
-            view.pitch=marker.place?.point ? 1.1 : .62;
+            view.yaw=yaw;
+            view.pitch=pitch;
         }
     }
     byId('focus').textContent=view.target ? '看全园' : '拉近看';
@@ -74,6 +75,13 @@ function selectPlace(id, recenter = false) {
     const wasFocused=!!view.target;
     selected = (site.places[id]?.unlocated || site.places[id]?.point || site.blocks.some(block => block[0] === id)) ? id : 0;
     const place = site.places[selected];
+    // The March sign and October photo show different uses for the same area.
+    // Never display sports facilities underneath the sign's grey buildings.
+    const planBlocks = !!site.planOnly?.includes(selected);
+    if (!geometry || showPlanBlocks !== planBlocks) {
+        showPlanBlocks = planBlocks;
+        geometry = buildModel(site,showPlanBlocks);
+    }
     // The tall lecture building masks the smaller dorm at the opening angle.
     if (recenter && place?.preferPlan) {
         view.yaw=-(site.north ?? 0);
@@ -88,7 +96,8 @@ function selectPlace(id, recenter = false) {
     byId('focus').hidden=!selected || !!place?.unlocated;
     byId('buildings').value = selected;
     byId('place-title').textContent = label + (place && !place.title ? ' · ' + place.name : '');
-    byId('description').textContent = selected ? place?.text ||
+    byId('description').textContent = showPlanBlocks ?
+        '这里显示 3 月导览牌上 22–25 号楼的相对位置，实际建设情况待核实。选择「室外球场」可切回 10 月实拍示意。' : selected ? place?.text ||
         '现场导览牌标有这个楼号。楼宇用途和启用情况尚未核实，请以现场标识或接待通知为准。' : site.intro;
     linkList('links', place?.links || (selected ? [site.sources[0]] : [['到达与换乘','transportation.html#'+key],site.sources[0]]));
     document.querySelectorAll('#picks button, #landmarks button').forEach(btn => btn.setAttribute('aria-pressed', Number(btn.dataset.id) === selected));
@@ -99,7 +108,7 @@ function selectPlace(id, recenter = false) {
 function showSite(nextKey, initial = 0, plan = false) {
     key = nextKey;
     site = sites[key];
-    geometry = buildModel(site);
+    geometry = null;
     reset();
     if (plan) { view.yaw=-(site.north ?? 0); view.pitch=Math.PI/2; }
     document.querySelectorAll('[data-site]').forEach(btn => btn.setAttribute('aria-pressed',btn.dataset.site===key));
@@ -111,7 +120,7 @@ function showSite(nextKey, initial = 0, plan = false) {
     byId('sports').href = 'entertainment.html#' + key;
     byId('dorm').href = key==='lingang' ? 'accommodation.html#outside-g' : 'accommodation.html#inside-a';
     byId('gallery').href = key==='lingang' ? 'lingang.html' : 'https://sioc.cas.cn/about/yq/';
-    byId('gallery').textContent = key==='lingang' ? '临港图集' : '官网园区风貌';
+    byId('gallery').textContent = key==='lingang' ? '临港生活专区' : '官网园区风貌';
     byId('scope').textContent = site.summary;
     byId('basis').textContent = site.note;
     linkList('sources', site.sources);
@@ -126,11 +135,12 @@ function showSite(nextKey, initial = 0, plan = false) {
     }
     for (const id of [...ids].sort((a,b)=>a-b)) {
         const place = site.places[id];
-        byId('buildings').add(new Option(nameOf(id) + (place?.unlocated ? ' · 待核' : ''), id));
+        const suffix = place?.unlocated ? ' · 待核' : site.planOnly?.includes(id) ? ' · 3 月图示' : '';
+        byId('buildings').add(new Option(nameOf(id) + suffix, id));
         const title = place?.short || nameOf(id);
         if (place) {
             const button = document.createElement('button');
-            button.textContent = title;
+            button.textContent = key==='lingang' && !place.title && !title.includes('号楼') ? id+' · '+title : title;
             button.dataset.id = id;
             button.onclick = () => { selectPlace(id,true); showModel(); };
             byId(place.point ? 'landmarks' : 'picks').append(button);
@@ -166,11 +176,12 @@ function drawLabels(cam) {
     for (const m of ordered) {
         const {el,id,place}=m;
         const active = id===selected;
+        if (site.planOnly && (showPlanBlocks ? id===92 : site.planOnly.includes(id))) {el.hidden=true;continue;}
         if (view.target && !active && id) {el.hidden=true;continue;}
         const number = !!id && !place && !active;
         if (id) {
             const short = place?.short || String(id);
-            const showNumber = place && !place.title && !short.includes('号楼') && (!tiny || active);
+            const showNumber = place && !place.title && !short.includes('号楼') && (!tiny || active || (key==='lingang' && id<=4));
             const name = showNumber ? id+' · '+short : active && !place ? nameOf(id) : short;
             if(el.textContent!==name) el.textContent=name;
             el.classList.toggle('active',active);
@@ -178,8 +189,8 @@ function drawLabels(cam) {
         }
         const [px,py]=cam.screen(m.x,m.y,m.z);
         const y=py-(id && !number ? 23:0);
-        const w=(tiny?11:13)*el.textContent.replace(/[0-9 ·]{2}/g,'x').length+(number?5:14);
-        const h=number?18:25;
+        const w=(tiny?11:13)*el.textContent.replace(/[0-9 ·]{2}/g,'x').length+(number?8:tiny?13:20);
+        const h=number?18:tiny?23:27;
         const box=[px-w/2,y-h/2,px+w/2,y+h/2];
         const overlap=used.some(([a,b,c,d])=> box[0]<c+3 && box[2]>a-3 && box[1]<d+3 && box[3]>b-3);
         el.hidden = !active && (overlap || box[0]<0 || box[2]>cam.width || box[1]<0 || box[3]>cam.height);

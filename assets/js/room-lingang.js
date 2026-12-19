@@ -1,4 +1,6 @@
-// Four independent views of the sample flats. The photographs establish the
+import {furniture} from './room-lingang-furniture.js';
+
+// Keep the original sample flat photo indices stable. The photographs establish the
 // visible fittings and sight lines, but not the connections between rooms.
 const paint = '#f5f1eb', oak = 'wood:#c99e7b', trim = 'wood:#927563';
 const enamel = '#f7f7f3', steel = '#a7b3b9', frame = '#353f4d';
@@ -227,6 +229,7 @@ export const lingang = [
         w:5.05,d:4.42,h:2.65,floor:'tile',eye:[3.94,.31,1.425],aim:[3.27,2.19,1.257],fov:60.14,draw:corner},
     {title:'卫生间',note:'可见洗手台、镜面、马桶和毛巾架。照片未拍全淋浴区，未补画其位置。',photo:2,
         w:1.54,d:1.58,h:2.4,floor:'tile',eye:[.99,-.497,1.443],aim:[.428,1.372,1.006],fov:77.74,draw:bathroom},
-    {title:'空房与门廊',note:'按照片保留凸墙和通向房门的过道。照片中没有床和书桌，家具配置待确认。',photo:3,
-        w:3.24,d:5.90,h:2.7,floor:'wood',floorColor:'floor:#c8b6a6',eye:[1.072,-.115,1.398],aim:[1.401,1.846,1.178],fov:57.89,draw:emptyRoom}
+    {title:'空房与门廊',note:'样板间保留了凸墙和通向房门的过道。想看家具，可切换到上下铺、书桌或衣柜。',photo:3,
+        w:3.24,d:5.90,h:2.7,floor:'wood',floorColor:'floor:#c8b6a6',eye:[1.072,-.115,1.398],aim:[1.401,1.846,1.178],fov:57.89,draw:emptyRoom},
+    ...furniture
 ];

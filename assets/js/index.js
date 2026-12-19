@@ -56,6 +56,15 @@ function normalize(value) {
     add('枫林宿舍', '住宿指南', 'life/accommodation.html#inside-grid', ['枫林住宿 徐汇宿舍 所里宿舍']);
     add('枫林餐饮', '餐饮攻略', 'life/food.html?campus=fenglin', ['枫林吃饭 枫林美食']);
     add('临港餐饮', '餐饮攻略', 'life/food.html?campus=lingang', ['临港吃饭 临港美食']);
+    add('临港食堂开餐时间', '临港生活', 'life/lingang.html#food',
+        ['临港食堂时间 临港食堂几点 临港食堂营业时间 临港早餐 临港午餐 临港晚餐 临港菜单 临港2号楼食堂']);
+    add('临港 3 号楼宿舍楼层', '临港生活', 'life/lingang.html#dorm',
+        ['临港宿舍楼层 临港住宿分配 临港宿舍分配 临港男生宿舍 临港女生宿舍 临港3号楼分配']);
+    add('临港运动与医务室', '临港生活', 'life/lingang.html#sports',
+        ['临港打球 临港健身房 临港乒乓球 临港羽毛球 临港篮球 临港足球 临港舞蹈房 临港医务室']);
+    add('临港宿舍上下铺', '3D 看房', 'life/accommodation.html?room=outside-g&photo=5&view=photo', ['临港床位 临港上下铺']);
+    add('临港双人书桌', '3D 看房', 'life/accommodation.html?room=outside-g&photo=6&view=photo', ['临港书桌 临港宿舍书桌']);
+    add('临港衣柜内部', '3D 看房', 'life/accommodation.html?room=outside-g&photo=7&view=photo', ['临港衣柜 临港宿舍衣柜']);
 
     [
         ['proposal', '开题报告', '开题清单 开题申请 登记表'],

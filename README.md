@@ -6,14 +6,15 @@
 
 - [第一次来所](index.html#visit) 按园区提供地址复制、到所路线、俯视图、食堂和宿舍实拍入口。
 - [双园区 3D 导览](life/campus.html) 可点选楼栋、查看俯视图，并跳转到餐饮、活动、住宿与交通攻略。
-- [住宿指南](life/accommodation.html) 提供房型、费用和 3D 看房。7 处住宿共 13 个场景，可旋转、俯视、隐藏上铺，或对照 18 张照片查看同一角度。
+- [住宿指南](life/accommodation.html) 提供房型、费用和 3D 看房。7 处住宿共 16 个场景，可旋转、俯视、隐藏上铺，或对照 21 张照片查看同一角度。
 - [餐饮攻略](life/food.html) 可按园区、楼号、路名或菜品搜索，另列缺少近期确认的往届推荐。
 - [交通出行](life/transportation.html) 提供到所、跨园区和去蓝湾天地的出行参考。
 - [休闲运动](life/entertainment.html) 介绍运动场地和活动报名渠道。
 - [文献检索与传递](study/resources.html#library) 提供馆藏查询、数据库和文献传递入口。
 - [课程资料](study/courses.html) 支持按教师、课程简称与资源名搜索，筛选条件可以用网址分享。
 - [学业清单与模板](study/resources.html) 收录开题、中期、转博与毕业清单，以及课程、组会和计算实验记录模板。勾选项仅保存在访问者浏览器中。
-- [猫猫图鉴](life/cats.html) 与 [临港图集](life/lingang.html) 点击缩略图查看原图。
+- [临港生活专区](life/lingang.html) 提供食堂时间、宿舍楼层、场馆和 41 张园区实拍。楼层按同学反馈标注月份，开放和入住以最新通知为准。
+- [猫猫图鉴](life/cats.html) 点击缩略图查看大图。
 
 ## 如何访问
 
@@ -81,6 +82,10 @@ python -m http.server
 }
 ```
 
+### 临港生活专区
+
+为方便弱网查看，`life/lingang.html` 直接列出楼层和餐次。更新临港信息时，同步修改 `assets/data/accommodation.json` 中的 `allocation` 和 `life/food.html` 中的开餐告示，并运行 `node tools/check-site.cjs` 核对。修改模型后运行 `node tools/pocket.cjs` 更新离线导览。
+
 ### 餐饮攻略
 
 每个地点在 `assets/data/food.json` 中占一项。下面是临港食堂的精简示例。
@@ -120,6 +125,6 @@ python -m http.server
 ### 低流量访问与离线导览
 
 - [单文件导览](life/pocket.html) 内置两个园区的模型、地点信息和到所换乘路线。下载后可在支持 JavaScript 的浏览器打开。地图、实拍和站外参考链接仍需联网。修改模型、交通页或共用样式后运行 `node tools/pocket.cjs` 更新，提交前用 `node tools/pocket.cjs --check` 检查同步状态。
-- `places` 中的室外地标使用 `title`、`point: [x, y, z]` 和独立编号。90 对应各园区入口，91 和 92 对应枫林草坪与篮球场。用 `life/campus.html?campus=fenglin&place=2&focus=1` 测试近景旋转和分享。标注和相对尺寸只用于辨认。
+- `places` 中的室外地标使用 `title`、`point: [x, y, z]` 和独立编号。90 对应各园区入口，枫林的 91 和 92 对应草坪与篮球场，临港的 92 对应 4 号楼旁的室外球场。临港默认显示秋季场地，选择 22–25 号楼时才恢复 3 月导览牌上的规划楼体。用 `life/campus.html?campus=fenglin&place=2&focus=1` 测试近景旋转和分享。标注和相对尺寸只用于辨认。
 - 在支持 Service Worker 的安全上下文中，`sw.js` 为本站访问过的页面、脚本、样式、列表和缩略图保存副本。通常先展示缓存，再后台检查更新。刷新页面可请求新版本。浏览器可能清理缓存，出发前建议单独下载离线导览。课程附件、原图、查询字符串和第三方资源不写入此缓存。改动不兼容时更新脚本中的缓存版本。
 - 可用 `node tools/mirror.cjs --check` 检查镜像资源，再执行 `node tools/mirror.cjs ../sioc-life-mirror` 输出到仓库外的新目录。把目录内的文件上传到支持 UTF-8 路径、WebP 和原生 ES 模块的静态主机，入口为 `index.html`。镜像保留实拍和预览图，课程附件从原站或原有外部链接下载，讨论直接跳转 GitHub。为避免跨站路径冲突，镜像不注册原站缓存或加载嵌入式讨论。脚本不上传文件，也不配置域名。

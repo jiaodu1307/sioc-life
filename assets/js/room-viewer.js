@@ -9,12 +9,12 @@ const captions={
     'outside-d':['靠窗床位'],
     'outside-e':['书桌','角窗'],
     'outside-f':['盥洗区','床铺','上铺'],
-    'outside-g':['双门洞','转角台面','卫生间','空房']
+    'outside-g':['双门洞','转角台面','卫生间','空房','上下铺','双人书桌','衣柜内部']
 };
 // Retain the camera framing even if the original and thumbnail are offline.
 const proportions={
     'inside-a':[16/9,9/16,9/16], 'inside-c':[3/4], 'outside-d':[16/9],
-    'outside-g':[1.48,1.48,.674,1.48]
+    'outside-g':[1.48,1.48,.674,1.48,4/3,4/3,3/4]
 };
 const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
 const preview=url=>url.replace(/\/images\/(?:宿舍|dorms)\//,'/images/thumbs/宿舍/').replace(/\.jpe?g$/i,'.webp');
@@ -74,7 +74,8 @@ export function roomViewer(dialog,data) {
     }
     function cut(on) {
         view.cut=on;
-        get('cut').textContent=on?'显示上铺':'隐藏上铺';
+        const part=typeof room.upper==='string' ? room.upper : '上铺';
+        get('cut').textContent=(on?'显示':'隐藏')+part;
         get('cut').setAttribute('aria-pressed',String(on));
         schedule();
     }
@@ -139,7 +140,8 @@ export function roomViewer(dialog,data) {
             return button;
         });
         get('photos').replaceChildren(...options);
-        choose(index,mode==='photo'||mode==='plan' ? mode : 'orbit');
+        const photo=Number.isInteger(index) && entry.images[index] ? index : (entry.coverPhoto || 0)-1;
+        choose(photo,mode==='photo'||mode==='plan' ? mode : 'orbit');
         dialog.scrollTop=0;
     }
     get('detail').onclick=event=>{

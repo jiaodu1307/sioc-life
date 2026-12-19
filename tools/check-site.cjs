@@ -82,6 +82,23 @@ for (const [script, page] of [['index', 'index.html'], ['campus', 'life/campus.h
     for (const [, url] of read(file).matchAll(/["']([\w./-]+\.html#[\w-]+)["']/g)) links.push([page, url, file]);
 }
 
+// The Lingang hub is static so its essential directions work on a weak connection.
+// Check the repeated floor and meal listings when updating the detailed guides.
+const hub = read('life/lingang.html');
+const rooms = JSON.parse(read('assets/data/accommodation.json'));
+const allocation = rooms.outside.find(r => r.id === 'outside-g')?.allocation;
+if (!allocation || !hub.includes(allocation.source)) errors.push('临港住宿来源或日期不一致');
+for (const [level, residents] of allocation?.floors || []) {
+    if (!hub.includes('<dt>' + level + '</dt><dd>' + residents + '</dd>')) errors.push('临港楼层分配不一致 ' + level);
+}
+const times = [...read('life/food.html').matchAll(/<dt>(早餐|午餐|晚餐)<\/dt><dd>[^<]+<\/dd>/g)];
+if (times.length !== 3 || times.some(([row]) => !hub.includes(row))) errors.push('临港食堂时间不一致');
+const gallery = [...hub.matchAll(/class="gallery-item"[^>]* href="([^"]+)"/g)].map(m => m[1]);
+if (!gallery.length || new Set(gallery).size !== gallery.length) errors.push('临港图集缺少图片或有重复条目');
+for (const [, tag] of hub.matchAll(/(<a\b[^>]*\bdata-photo\b[^>]*>)/g)) {
+    if (!gallery.includes(tag.match(/href="([^"]+)"/)?.[1])) errors.push('临港大图缺少对应图集项 ' + tag);
+}
+
 let local = 0, skipped = 0;
 for (const [page, ref, source = page] of links) {
     try {

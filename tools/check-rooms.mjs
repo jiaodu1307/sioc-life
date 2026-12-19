@@ -9,7 +9,7 @@ const page = new URL('../life/accommodation.html', import.meta.url);
 const data = JSON.parse(readFileSync(new URL('../assets/data/accommodation.json', page), 'utf8'));
 const entries = Object.values(data).flat();
 assert.deepEqual(Object.keys(rooms).sort(), entries.map(item => item.id).sort(), '宿舍与模型编号不一致');
-assert(entries.length >= 7 && entries.flatMap(item => item.images).length >= 18, '宿舍或实拍数低于现有收录量');
+assert(entries.length >= 7 && entries.flatMap(item => item.images).length >= 21, '宿舍或实拍数低于现有收录量');
 
 const width = 128, height = 96;
 let pixels;
@@ -35,9 +35,10 @@ function render(mesh, mode, cut = false) {
 
 const originals = new Set();
 let sceneCount = 0;
-for (const {id, images} of entries) {
+for (const {id, images, coverPhoto=1} of entries) {
     const angles = [];
     assert(images.length, id + ' 缺少实拍');
+    assert(Number.isInteger(coverPhoto) && images[coverPhoto-1], id + ' 封面照片不存在');
     for (const url of images) {
         const thumb = url.replace(/\/images\/(?:宿舍|dorms)\//, '/images/thumbs/宿舍/').replace(/\.jpe?g$/i, '.webp');
         for (const path of [url, thumb]) {
@@ -68,7 +69,7 @@ for (const {id, images} of entries) {
             render(mesh, 'photo');
             render(mesh, 'orbit');
             const plan = render(mesh, 'plan');
-            if (room.upper) assert.notDeepEqual(render(mesh, 'plan', true), plan, label + ' 隐藏上铺无变化');
+            if (room.upper) assert.notDeepEqual(render(mesh, 'plan', true), plan, label + ' 隐藏上层无变化');
         }
     }
     assert.deepEqual(angles.sort((a, b) => a-b), [...images.keys()], id + ' 实拍与机位未一一对应');

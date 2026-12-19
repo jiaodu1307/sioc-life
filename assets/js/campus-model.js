@@ -1,9 +1,9 @@
 import { detailFenglin, fenglinGate } from './campus-fenglin.js';
-import { detailLingang, lingangGate } from './campus-lingang.js';
+import { detailLingang, lingangGate, lingangSports } from './campus-lingang.js';
 
 // Local model coordinates: x increases towards the right of the plan, y towards the
 // bottom, z upwards. All dimensions are illustrative, not geographic coordinates.
-export function buildModel(site) {
+export function buildModel(site,showPlanBlocks=false) {
     const vertices = [];
     let object = 0;
     let seed = 1512;
@@ -113,6 +113,11 @@ export function buildModel(site) {
     const drawGate = site.cornerLot ? fenglinGate : lingangGate;
     drawGate(draw,gate,d/2-16);
     object=0;
+    if (site.planOnly && !showPlanBlocks) {
+        object=92;
+        lingangSports(draw);
+        object=0;
+    }
     if (site.court) {
         object=92;
         const [x,y,vertical]=site.court;
@@ -165,6 +170,7 @@ export function buildModel(site) {
     };
     for (const block of [...site.blocks, ...(site.context ?? [])]) {
         const [id,x,y,width,depth,floors,style] = block;
+        if (!showPlanBlocks && site.planOnly?.includes(id)) continue;
         const height = floors * 4.15;
         const [wall,trim,roof,windowColour] = styles[style];
         const low = style==='muted';

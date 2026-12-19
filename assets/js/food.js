@@ -4,13 +4,19 @@ function foodGallery(name, images) {
     const main = new Image();
     main.className = 'main-img';
     main.loading = 'lazy';
-    media.append(main);
+    const photo = document.createElement('a');
+    photo.target = '_blank';
+    photo.rel = 'noopener';
+    photo.append(main);
+    media.append(photo);
 
     let index = 0;
     function show(i) {
         index = (i + images.length) % images.length;
         const original = images[index];
         main.alt = `${name}，第 ${index + 1} 张`;
+        photo.href = original;
+        photo.setAttribute('aria-label', `查看${name}原图，第 ${index + 1} 张（新标签页）`);
         main.onerror = () => {
             if (main.getAttribute('src') !== original) {
                 main.src = original;
@@ -22,7 +28,7 @@ function foodGallery(name, images) {
                 show(index);
             }
         };
-        main.src = original.replace('/images/food/', '/images/thumbs/food/').replace(/\.jpe?g$/i, '.webp');
+        main.src = original.replace('/images/', '/images/thumbs/').replace(/\.jpe?g$/i, '.webp');
     }
 
     if (images.length > 1) {
@@ -94,6 +100,11 @@ function addFood(item) {
         content.querySelector('.food-card__tags').append(price);
     }
     const links = content.querySelector('.food-card__links');
+    const detail = item.detailId && document.getElementById(item.detailId)?.content;
+    if (detail) {
+        card.classList.add('food-card--detailed');
+        links.before(detail.cloneNode(true));
+    }
     if (item.place) {
         const guide = document.createElement('a');
         guide.href = 'campus.html?campus=' + item.campus + '&place=' + item.place;
@@ -113,6 +124,7 @@ function addFood(item) {
     const group = item.historical ? 'past-food' : item.category === '所内' ? 'internal-food' : 'external-food';
     document.getElementById(group).querySelector('.food-grid').append(card);
     const text = [campusName, item.category, item.name, item.address, item.mapQuery, item.shortReview, ...item.tags];
+    if (detail) text.push(detail.textContent);
     if (item.category === '所内' && item.name.includes('食堂')) text.push(campusName + '食堂');
     cards.push({ card, campus: item.campus, name: normalize(item.name), text: normalize(text.join('|')) });
 }

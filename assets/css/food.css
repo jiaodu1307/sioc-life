@@ -91,6 +91,8 @@
     flex: 0 0 32%;
     background: var(--secondary-color);
 }
+.food-card__media > a { display: block; position: absolute; inset: 0; cursor: zoom-in; }
+.food-card__media > a:focus-visible { outline-offset: -4px; }
 .main-img {
     position: absolute;
     width: 100%;
@@ -142,6 +144,28 @@
 .food-card__links a { padding: 6px 0; }
 .food-card__links a + a { color: #516b65; font-weight: 500; }
 
+.food-card--detailed { grid-column: 1 / -1; }
+.food-card--detailed .food-card__content { flex: 1; min-width: 0; }
+.meal-info { font-size: .9rem; color: #475f59; }
+.meal-info p { margin: 4px 0; }
+.meal-info a { text-decoration: underline; text-underline-offset: 3px; }
+.meal-info dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 6px 0 10px;
+    padding: 9px 0;
+    background: #edf6f2;
+    color: #174d44;
+    text-align: center;
+    border-radius: 9px;
+}
+.meal-info dl div + div { border-left: 1px solid #caddd6; }
+.meal-info dd { margin: 0; font-weight: 700; font-size: 1rem; font-variant-numeric: tabular-nums; }
+@media (min-width: 1040px) {
+    #internal-food .food-grid:has(.food-card--detailed:not([hidden])) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
 @media (max-width: 920px) {
     .food-grid { grid-template-columns: 1fr; }
 }
@@ -153,10 +177,16 @@
     .campus-options button { padding: 8px 10px; }
     .food-card__content { padding: 16px 16px 10px; }
     .food-card__review { font-size: .95rem; }
+    .meal-info dd { font-size: .86rem; }
     .to-comments { font-size: .81rem; }
 }
 @media (max-width: 520px) {
     .food-card { flex-direction: column; }
     .food-card__media { flex: none; aspect-ratio: 16 / 9; }
     .food-grid { gap: 12px; }
+}
+@media (max-width: 370px) {
+    .meal-info dl { grid-template-columns: 1fr; padding: 4px 14px; }
+    .meal-info dl div { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+    .meal-info dl div + div { border-left: 0; border-top: 1px solid #caddd6; }
 }

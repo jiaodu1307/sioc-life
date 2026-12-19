@@ -56,6 +56,59 @@
     font-weight: 600;
 }
 
+.dorm-allocation {
+    padding: .95rem 1.1rem;
+    background: #eff7f4;
+    border-radius: var(--border-radius-sm);
+    margin-bottom: .9rem;
+}
+
+.dorm-allocation h3 { font-size: 1.05rem; margin-bottom: 0; }
+.dorm-allocation small { font-size: .82rem; }
+.dorm-allocation dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: .25rem 1rem;
+    margin: .55rem 0;
+    color: var(--text-main);
+}
+.dorm-allocation dd { margin: 0; }
+.dorm-allocation dt { font-weight: 600; color: var(--primary-color); }
+.dorm-allocation p { font-size: .88rem; }
+
+#lingang-grid { margin-bottom: 1.65rem; }
+#lingang-grid .dorm-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+    background: linear-gradient(90deg, #fff, #f1f7f5);
+}
+#lingang-grid .dorm-info { padding: 1.3rem 2rem; }
+#lingang-grid .dorm-title { font-size: 1.25rem; }
+#lingang-grid .gallery-nav { max-width: 98%; }
+#lingang-grid .gallery-dot { min-width: 0; }
+#lingang-grid .image-gallery { height: 100%; min-height: 190px; }
+.furniture-tour {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .85rem;
+}
+#lingang-grid > .dorm-card > .view-room { left: .6rem; top: .6rem; right: auto; }
+@media (max-width: 900px) {
+    #lingang-grid .dorm-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #lingang-grid .dorm-info { padding: 1rem; }
+}
+@media (max-width: 680px) {
+    #lingang-grid .dorm-card { grid-template-columns: minmax(0, 1fr); }
+    #lingang-grid .image-gallery { height: auto; min-height: 0; }
+    #lingang-grid .dorm-title { font-size: 1.12rem; }
+    .furniture-tour { gap: .3rem; }
+    .furniture-tour .view-room { padding: .35rem .43rem; font-size: .85rem; }
+    .furniture-tour .view-room::before { display: none; }
+}
+
 .image-gallery {
     position: relative;
     aspect-ratio: 16/10;
@@ -160,6 +213,7 @@
     .dorm-grid { gap: 1rem; }
     .dorm-info { padding: .85rem 1rem; }
     .gallery-dot { width: 42px; height: 42px; }
+    .gallery-nav { max-width: 98%; }
 }
 
 .view-room[hidden], .dorm-lead[hidden] { display: none; }
