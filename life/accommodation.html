@@ -26,15 +26,14 @@
     <main class="container">
         <div class="dorm-lead">
             <div>
-                <h2>住进来是什么样？</h2>
-                <p>在实拍和 3D 模型之间对照床位、书桌与走道。模型尺寸为估算，入住安排和费用以当期通知为准。</p>
+                <h2>宿舍 3D</h2>
+                <p>拖动旋转，点照片看细节。</p>
             </div>
             <div class="room-start"></div>
         </div>
         <nav aria-label="按园区看住宿" class="dorm-nav">
-            <a href="#outside-g">临港楼层与房型 ↓</a>
+            <a href="#outside-g">临港楼层 ↓</a>
             <a href="lingang.html#dorm">临港生活专区 →</a>
-            <a href="campus.html?campus=lingang&amp;place=3">临港 3 号楼位置 →</a>
             <a href="campus.html?campus=fenglin">枫林 3D 导览 →</a>
         </nav>
         <section class="accommodation-section">
@@ -63,13 +62,13 @@
         <!-- 评论与讨论区域 -->
         <section class="comments-section">
             <div class="comments-container">
-                <h3 class="comments-title">💬 评论与讨论</h3>
+                <h3 class="comments-title">讨论</h3>
                 <div id="giscus-container">
                     <button type="button" id="load-comments" class="copy" hidden>加载评论</button> <span role="status"></span>
                     <a href="https://github.com/jiaodu1307/sioc-life/discussions" target="_blank" rel="noopener noreferrer">在 GitHub 查看讨论 ↗</a>
                 </div>
                 <div class="comments-info">
-                    <p>💡 评论功能基于GitHub Discussions，需要GitHub账号登录</p>
+                    <p>评论需登录 GitHub。</p>
                 </div>
             </div>
         </section>
@@ -90,10 +89,11 @@
         <p id="room-progress" role="status">正在加载房间…</p>
         <div id="room-ready" hidden>
             <div class="room-title">
-                <h3 id="room-label"></h3>
+                <div class="room-location"><h3 id="room-label"></h3><a id="room-campus" hidden></a></div>
                 <div role="group" id="room-angles" aria-label="选择视角">
                     <button type="button" data-angle="orbit">立体</button>
                     <button type="button" data-angle="plan">俯视</button>
+                    <button type="button" data-angle="inside" hidden>走进去</button>
                     <button type="button" data-angle="photo">实拍视角</button>
                 </div>
             </div>
@@ -101,7 +101,13 @@
                 <div class="room-model">
                     <div class="room-stage">
                         <canvas id="room-canvas" tabindex="0" aria-label="宿舍立体模型，方向键调视角，加减键缩放，Home 复位"></canvas>
-                        <span class="room-stamp">3D 示意 · 非实测</span>
+                        <span class="room-stamp">非实测</span>
+                    </div>
+                    <div id="room-path" hidden>
+                        <span>门口</span>
+                        <input id="room-walk" type="range" min="0" max="100" aria-label="沿过道移动，从房门到阳台">
+                        <span>阳台</span>
+                        <button type="button" id="room-turn">转身</button>
                     </div>
                     <div class="room-controls">
                         <button id="room-cut" type="button" aria-pressed="false">隐藏上铺</button>
@@ -114,11 +120,11 @@
                     <div class="room-source"><a id="room-original" target="_blank" rel="noopener noreferrer">
                         <img id="room-photo" alt=""><span>实拍原图 ↗</span>
                     </a><p id="room-missing" role="status" hidden>暂时无法加载实拍，联网后请重新选择这张照片。</p></div>
-                    <div id="room-photos" role="group" aria-label="切换照片和对应场景"></div>
+                    <div id="room-photos" role="group" aria-label="选择实拍视角"></div>
                 </div>
             </div>
             <p class="room-instructions" id="room-guide"></p>
-            <p class="room-note"><span id="room-note" aria-live="polite"></span> <a id="room-detail">房费与设施 →</a></p>
+            <p class="room-note"><span id="room-note" aria-live="polite"></span> <a id="room-detail">住宿详情 →</a></p>
         </div>
     </dialog>
     <button id="backToTopBtn" title="回到顶部">↑</button>

@@ -33,9 +33,8 @@
     <main class="container">
         <section class="hero">
             <div class="hero-copy">
-                <p class="eyebrow">枫林（徐汇） &nbsp; / &nbsp; 临港</p>
+                <p class="eyebrow">枫林（徐汇） &nbsp; / &nbsp; 临港（奉贤）</p>
                 <h1>在有机所读研</h1>
-                <p>上海有机所同学整理的学习资料与生活经验。</p>
                 <form role="search" action="study/courses.html">
                     <div class="search-bar">
                         <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -45,7 +44,12 @@
                     <div id="matches" hidden></div>
                     <span id="search-status" class="visually-hidden" role="status"></span>
                 </form>
-                <div class="shortcuts"><a href="#visit">第一次来所</a><a href="life/lingang.html">临港生活专区</a><a href="study/resources.html#templates">记录模板</a><a href="study/resources.html#graduation">毕业清单</a></div>
+                <nav class="shortcuts" aria-label="快捷入口">
+                    <a href="#visit">第一次来所</a>
+                    <a href="life/lingang.html">临港专区</a>
+                    <a href="study/resources.html#templates">记录模板</a>
+                    <a href="study/resources.html#graduation">毕业清单</a>
+                </nav>
             </div>
         </section>
         <section id="guide">
@@ -57,45 +61,45 @@
                 </nav>
             </div>
             <div class="nav-grid">
-            <a href="study/courses.html" class="nav-card" data-terms="学习 研一 课件 期末 考试 选课 课表 书籍">
+            <a href="study/courses.html" class="nav-card" data-terms="学习 研一 课件 期末 考试 选课 课表 书籍 必修课 选修课">
                 <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
                 <h3>课程资料</h3>
-                <p>必修与选修课复习资料</p>
+                <p>课件与复习资料</p>
             </a>
             <a href="study/resources.html" class="nav-card" data-terms="实验 模板 研究生 学习 答辩 论文 培养">
                 <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="white"/><path d="m8 13 3 3 5-6"/></svg></span>
                 <h3>学业清单</h3>
-                <p>从开题到毕业的准备</p>
+                <p>开题、中期与毕业</p>
             </a>
-            <a href="life/accommodation.html" class="nav-card" data-terms="住宿 住处 洗衣 水电 房租 宿舍费">
+            <a href="life/accommodation.html" class="nav-card" data-terms="住宿 住处 洗衣 水电 房租 宿舍费 房型实拍">
                 <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span>
                 <h3>宿舍指南</h3>
-                <p>房型实拍与 3D 看房</p>
+                <p>实拍与 3D 看房</p>
             </a>
-            <a href="life/food.html" class="nav-card" data-terms="吃饭 外卖 美食 饭店 面条 咖啡">
+            <a href="life/food.html" class="nav-card" data-terms="吃饭 外卖 美食 饭店 面条 咖啡 两园区食堂">
                 <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg></span>
                 <h3>餐饮攻略</h3>
-                <p>两园区食堂与周边餐馆</p>
+                <p>食堂与周边餐馆</p>
             </a>
-            <a href="life/transportation.html" class="nav-card" data-terms="新生 报到 机场 高铁 火车站 上海南站 东安路 浦东 虹桥 徐汇 临港 公交 零陵路 平峰路">
+            <a href="life/transportation.html" class="nav-card" data-terms="新生 报到 机场 高铁 火车站 上海南站 东安路 浦东 虹桥 徐汇 临港 公交 零陵路 平峰路 跨园区">
                 <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></span>
                 <h3>交通出行</h3>
-                <p>跨园区公交与地铁换乘</p>
+                <p>公交与地铁换乘</p>
             </a>
-            <a href="life/entertainment.html" class="nav-card" data-terms="运动 健身 羽毛球 游泳 篮球 社团 活动 娱乐 影院 桌游">
+            <a href="life/entertainment.html" class="nav-card" data-terms="运动 健身 羽毛球 游泳 篮球 社团 活动 娱乐 影院 桌游 运动场馆 校园活动">
                 <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg></span>
                 <h3>休闲运动</h3>
-                <p>运动场馆与校园活动</p>
+                <p>场馆与活动</p>
             </a>
             <a href="life/cats.html" class="nav-card" data-terms="猫咪 小猫 流浪猫">
                 <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3.1-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.67.26 6.43 2.26.64-.17 1.33-.26 2-.26z"></path><circle cx="9" cy="13" r="1"></circle><circle cx="15" cy="13" r="1"></circle><path d="M8 17h8"></path></svg></span>
                 <h3>猫猫图鉴</h3>
-                <p>认识在所里遇见的猫</p>
+                <p>园区里的猫</p>
             </a>
-            <a href="life/lingang.html" class="nav-card" data-terms="新校区 临港园区 临港图集 临港照片 新园区 生活指南 临港新生">
+            <a href="life/lingang.html" class="nav-card" data-terms="新校区 临港园区 临港图集 临港照片 新园区 生活指南 临港新生 食堂时间 宿舍楼层 园区实拍">
                 <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></span>
                 <h3>临港生活专区</h3>
-                <p>食堂时间、宿舍楼层与园区实拍</p>
+                <p>食堂、住宿与实拍</p>
             </a>
             </div>
         </section>
@@ -128,7 +132,7 @@
                         <a href="life/transportation.html#lingang">来所路线</a>
                         <a href="life/campus.html?campus=lingang&amp;view=plan">园区俯视图</a>
                         <a href="life/food.html?campus=lingang">2 号楼食堂</a>
-                        <a href="life/lingang.html#dorm">3 号楼住宿</a>
+                        <a href="life/accommodation.html?room=outside-g">宿舍 3D</a>
                     </nav>
                 </article>
             </div>
@@ -166,21 +170,21 @@
         <div class="qr-section" id="contact" tabindex="-1">
             <div class="qr-item">
                 <a class="qr-img" target="_blank" rel="noopener noreferrer" href="assets/images/contact/sioc-yjsh.jpg" aria-label="研究生会微信公众号二维码">查看二维码</a>
-                <p class="qr-desc">研究生会微信公众号</p>
+                <p class="qr-desc">研究生会公众号</p>
             </div>
             <div class="qr-item">
                 <a class="qr-img" target="_blank" rel="noopener noreferrer" href="assets/images/contact/xhs2.png" aria-label="小红书二维码">查看二维码</a>
-                <p class="qr-desc">作者小红书账号</p>
+                <p class="qr-desc">作者小红书</p>
             </div>
             <div class="qr-item">
                 <a class="qr-img" target="_blank" rel="noopener noreferrer" href="assets/images/contact/二手群二维码.jpg" aria-label="上海有机所二手闲置交易群二维码">查看二维码</a>
-                <p class="qr-desc">二手闲置交易群</p>
+                <p class="qr-desc">二手闲置群</p>
             </div>
         </div>
 
         <div class="footer-content">
-            <p>本站由同学个人维护，办事要求以研究生部和所在课题组的通知为准。<br>
-                欢迎<a href="mailto:hantaolin23@mails.ucas.ac.cn">联系站长</a>补充或纠正信息，也可在 <a href="https://github.com/jiaodu1307/sioc-life/issues">GitHub 上反馈</a>。</p>
+            <p>同学维护，办事请以研究生部和课题组通知为准。<br>
+                <a href="mailto:hantaolin23@mails.ucas.ac.cn">联系站长</a>　·　<a href="https://github.com/jiaodu1307/sioc-life/issues">GitHub 反馈</a></p>
         </div>
 
         <section class="comments-section" style="margin-top: 3rem;">
@@ -188,10 +192,10 @@
                 <h3 class="comments-title">评论与讨论</h3>
                 <div id="giscus-container">
                     <button type="button" id="load-comments" class="copy" hidden>加载评论</button> <span role="status"></span>
-                    <a href="https://github.com/jiaodu1307/sioc-life/discussions" target="_blank" rel="noopener noreferrer">在 GitHub 查看讨论 ↗</a>
+                    <a href="https://github.com/jiaodu1307/sioc-life/discussions" target="_blank" rel="noopener noreferrer">GitHub 讨论 ↗</a>
                 </div>
                 <div class="comments-info">
-                    <p>登录 GitHub 即可参与讨论，请勿在评论中发布私人信息。</p>
+                    <p>请勿在公开评论中留下个人信息。</p>
                 </div>
             </div>
         </section>

@@ -6,7 +6,7 @@
 
 - [第一次来所](index.html#visit) 按园区提供地址复制、到所路线、俯视图、食堂和宿舍实拍入口。
 - [双园区 3D 导览](life/campus.html) 可点选楼栋、查看俯视图，并跳转到餐饮、活动、住宿与交通攻略。
-- [住宿指南](life/accommodation.html) 提供房型、费用和 3D 看房。7 处住宿共 16 个场景，可旋转、俯视、隐藏上铺，或对照 21 张照片查看同一角度。
+- [住宿指南](life/accommodation.html) 提供房型、费用和 3D 看房。7 处住宿共 14 个场景，可旋转、俯视、隐藏上铺，或对照 21 张照片查看同一角度。
 - [餐饮攻略](life/food.html) 可按园区、楼号、路名或菜品搜索，另列缺少近期确认的往届推荐。
 - [交通出行](life/transportation.html) 提供到所、跨园区和去蓝湾天地的出行参考。
 - [休闲运动](life/entertainment.html) 介绍运动场地和活动报名渠道。
@@ -52,6 +52,8 @@ python -m http.server
 - 只提交可公开分享的内容。优先链接研究生部的表格和当期通知。请勿提交未获授权的课件、试题、软件、填好的表格、实验数据、私人路径或联系方式。
 
 ### 宿舍模型与实拍
+
+[临港 3 号楼](life/accommodation.html?room=outside-g) 默认打开整间卧室。加 `&view=inside` 可沿过道移动。第 5–7 张照片共用这个模型，床、桌、柜分别对应三个机位。朝向和间距根据阳台门及窗帘位置估算。第 1–4 张仍单列为样板间，未推定其与卧室的连接关系。园区和宿舍通过 `campus-data.js` 的 `places[].room` 关联。
 
 [四号楼示例](life/accommodation.html?room=inside-b&photo=1&view=photo) 中，`room` 取自住宿 JSON 的 `id`，`photo` 从 1 开始，对应相册顺序。`view` 可用 `photo` 或 `plan`，省略时打开立体视图。模型脚本只在看房时加载，优先用 WebGL，不支持时用 Canvas 2D 软件渲染。站点镜像保留此功能，单文件园区导览中的看房链接需要联网。
 

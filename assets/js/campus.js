@@ -92,13 +92,26 @@ function selectPlace(id, recenter = false) {
         byId('focus').setAttribute('aria-pressed','false');
         byId('focus').textContent='拉近看';
     }
+    // An explicit selection always takes priority over the overview shortcut.
+    const dormId = selected || site.featuredDorm;
+    const dorm = site.places[dormId];
+    const entry = byId('room-entry');
+    byId('dorm').href = 'accommodation.html#' + (dorm?.room || (key === 'lingang' ? 'outside-g' : 'inside-a'));
+    entry.hidden = !dorm?.room;
+    if (dorm?.room) {
+        entry.href = 'accommodation.html?room=' + dorm.room;
+        byId('room-building').textContent = dorm.unlocated ? dorm.short : nameOf(dormId);
+    } else {
+        entry.removeAttribute('href');
+    }
     byId('places').classList.toggle('has-selection', !!selected);
+    byId('scope').hidden = !!selected;
     byId('focus').hidden=!selected || !!place?.unlocated;
     byId('buildings').value = selected;
     byId('place-title').textContent = label + (place && !place.title ? ' · ' + place.name : '');
     byId('description').textContent = showPlanBlocks ?
-        '这里显示 3 月导览牌上 22–25 号楼的相对位置，实际建设情况待核实。选择「室外球场」可切回 10 月实拍示意。' : selected ? place?.text ||
-        '现场导览牌标有这个楼号。楼宇用途和启用情况尚未核实，请以现场标识或接待通知为准。' : site.intro;
+        '楼位据 3 月导览牌，建设情况待核实。选「室外球场」切回 10 月实景。' : selected ? place?.text ||
+        '仅标示楼位，用途和开放情况待核实。' : site.intro;
     linkList('links', place?.links || (selected ? [site.sources[0]] : [['到达与换乘','transportation.html#'+key],site.sources[0]]));
     document.querySelectorAll('#picks button, #landmarks button').forEach(btn => btn.setAttribute('aria-pressed', Number(btn.dataset.id) === selected));
     if (wasFocused || recenter) focusPlace(false);
@@ -118,7 +131,6 @@ function showSite(nextKey, initial = 0, plan = false) {
     byId('plan').title = '切换俯视，起始方向为上北下南';
     byId('dining').href = 'food.html?campus=' + key;
     byId('sports').href = 'entertainment.html#' + key;
-    byId('dorm').href = key==='lingang' ? 'accommodation.html#outside-g' : 'accommodation.html#inside-a';
     byId('gallery').href = key==='lingang' ? 'lingang.html' : 'https://sioc.cas.cn/about/yq/';
     byId('gallery').textContent = key==='lingang' ? '临港生活专区' : '官网园区风貌';
     byId('scope').textContent = site.summary;

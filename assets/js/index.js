@@ -58,6 +58,9 @@ function normalize(value) {
     add('临港餐饮', '餐饮攻略', 'life/food.html?campus=lingang', ['临港吃饭 临港美食']);
     add('临港食堂开餐时间', '临港生活', 'life/lingang.html#food',
         ['临港食堂时间 临港食堂几点 临港食堂营业时间 临港早餐 临港午餐 临港晚餐 临港菜单 临港2号楼食堂']);
+    add('临港宿舍 · 3D 看整间', '3 号楼', 'life/accommodation.html?room=outside-g',
+        ['临港3号楼宿舍3D', '临港3号楼3D', '临港整间宿舍', '临港宿舍整间', '临港宿舍布局', '临港宿舍全景',
+            '临港宿舍模型', '临港房间', '临港寝室', '临港模型', '临港看房', '临港3D看房', '临港3D宿舍', '3D临港']);
     add('临港 3 号楼宿舍楼层', '临港生活', 'life/lingang.html#dorm',
         ['临港宿舍楼层 临港住宿分配 临港宿舍分配 临港男生宿舍 临港女生宿舍 临港3号楼分配']);
     add('临港运动与医务室', '临港生活', 'life/lingang.html#sports',
@@ -132,6 +135,8 @@ function normalize(value) {
                     const short=room.shortName.replace('园区', '');
                     add(room.name, '宿舍指南','life/accommodation.html#'+room.id,
                         [room.summary,short+'宿舍',short+'住宿']);
+                    // The Lingang full-room link is indexed before any data fetch.
+                    if (room.id === 'outside-g') return;
                     add(short+' · 3D 看房','实拍对照','life/accommodation.html?room='+room.id,
                         [short+'模型',short+'宿舍模型',short+'看房',short+'宿舍3D', '3D'+short]);
                 });

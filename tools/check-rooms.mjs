@@ -1,6 +1,7 @@
 // Run with node tools/check-rooms.mjs. Render the actual CPU fallback in memory.
 import assert from 'node:assert/strict';
 import {readFileSync, statSync} from 'node:fs';
+import {sites} from '../assets/js/campus-data.js';
 import {rooms} from '../assets/js/room-layouts.js';
 import {buildRoom, frame} from '../assets/js/room-mesh.js';
 import {software} from '../assets/js/room-software.js';
@@ -21,10 +22,10 @@ const context = {
     }
 };
 const paint = software({width, height, getContext: () => context});
-function render(mesh, mode, cut = false) {
+function render(mesh, mode, cut = false, options = {}) {
     const label = mesh.room.title + ' / ' + mode;
     const orbit = mode === 'orbit';
-    const view = {mode, cut, yaw:orbit ? .56 : 0, pitch:orbit ? .75 : 0, zoom:1, dx:0, dy:0};
+    const view = {mode, cut, yaw:orbit ? .56 : 0, pitch:orbit ? .75 : 0, zoom:1, dx:0, dy:0, ...options};
     const cam = frame(mesh.room, view, width, height);
     assert([...cam.eye, ...cam.right, ...cam.up, ...cam.forward, cam.kx, cam.ky].every(Number.isFinite), label);
     pixels = null;
@@ -74,4 +75,32 @@ for (const {id, images, coverPhoto=1} of entries) {
     }
     assert.deepEqual(angles.sort((a, b) => a-b), [...images.keys()], id + ' 实拍与机位未一一对应');
 }
+// All three furniture views belong to the same room as the aisle.
+const dorm = sites.lingang.places[3].room;
+assert.equal(dorm, 'outside-g');
+for (const site of Object.values(sites)) {
+    for (const place of Object.values(site.places)) {
+        if (place.room) assert(rooms[place.room], '地图入口缺少房间模型 ' + place.room);
+    }
+}
+const bedroom = rooms[dorm].find(r => r.walk);
+assert(bedroom, '临港缺少整间模型');
+assert.deepEqual([bedroom, ...bedroom.views].map(r => r.photo), [4, 5, 6]);
+const mesh = buildRoom(bedroom);
+let previous;
+for (let step = 0; step <= 100; step++) {
+    const progress = step/100;
+    const {eye} = bedroom.walk(progress);
+    const [x,y,z] = eye;
+    assert(bedroom.floorParts.some(([a,b,c,d]) => x>=a && y>=b && x<=c && y<=d), '机位偏离过道');
+    assert(z > 0 && z < bedroom.h);
+    assert(!mesh.solids.some(([lo,hi]) => eye.every((n,i) => n >= lo[i] && n <= hi[i])), '机位进入家具');
+    if (previous) assert(Math.hypot(...eye.map((n,i)=>n-previous[i])) < .08, '过道移动不连续');
+    previous = eye;
+}
+const doorway = render(mesh,'inside',false,{progress:0});
+const balcony = render(mesh,'inside',false,{progress:1,yaw:Math.PI});
+assert.notDeepEqual(doorway, balcony, '转身后画面未变');
+mesh.room = {...bedroom, ...bedroom.views[1]};
+assert.notDeepEqual(render(mesh,'photo',false,{open:true}), render(mesh,'photo'), '衣柜开门画面未变');
 console.log('已检查 %d 处宿舍、%d 个场景、%d 张实拍及对应机位。', entries.length, sceneCount, originals.size);

@@ -27,21 +27,11 @@ function floorGuide({source, floors, note}) {
     return guide;
 }
 
-function furnitureTour(item) {
-    const nav = element('div', 'furniture-tour');
-    for (const [index, label] of [[4, '上下铺'], [5, '双人书桌'], [6, '衣柜内部']]) {
-        const button = roomButton(item, () => index, 'photo');
-        button.textContent = label;
-        button.setAttribute('aria-label', '对照临港' + label + '实拍与模型');
-        nav.append(button);
-    }
-    return nav;
-}
-
 function renderAccommodation(data) {
     roomData = [...data.inside, ...data.outside];
     const details = element('div');
     details.id = 'details-container';
+    details.append(element('h2','section-title','住宿详情'));
     const lingang = document.getElementById('lingang-grid');
     for (const group of ['inside', 'outside']) {
         const grid = document.getElementById(group + '-grid');
@@ -56,7 +46,9 @@ function renderAccommodation(data) {
             intro.append(title, element('p', 'dorm-details', item.summary));
 
             const section = element('section', 'accommodation-section');
-            section.id = item.id;
+            const panel = element('details','dorm-panel');
+            panel.id = item.id;
+            panel.append(element('summary','',item.name),section);
             const info = element('div', 'dorm-details');
             if (item.allocation) info.append(floorGuide(item.allocation));
             for (const [key, value] of Object.entries(item.details)) {
@@ -66,29 +58,42 @@ function renderAccommodation(data) {
             }
 
             const [cover, album, getPhoto] = roomGalleries(item);
-            const heading = element('div','detail-heading');
-            heading.append(element('h2', 'section-title', item.name),roomButton(item,getPhoto));
-            card.append(cover, intro,roomButton(item,getPhoto));
-            section.append(heading, album, info);
+            card.append(cover, intro, roomButton(item,getPhoto));
+            info.append(roomButton(item,getPhoto));
+            section.append(album, info);
             if (lingang && item.id === 'outside-g') {
-                if (item.images.length >= 7) intro.append(furnitureTour(item));
+                const map=element('a','building-link','园区 3D · 3 号楼 →');
+                map.href='campus.html?campus=lingang&place=3&focus=1';
+                intro.append(map);
                 lingang.append(card);
             } else grid.append(card);
-            details.append(section);
+            if(item.id==='outside-g') details.children[0].after(panel);
+            else details.append(panel);
         }
     }
     document.querySelector('main .comments-section').before(details);
     const sample = roomData.find(item=>item.id==='outside-g') || roomData[0];
     const tour = roomButton(sample,()=>(sample.coverPhoto || 1)-1);
-    tour.textContent='看临港上下铺';
-    tour.setAttribute('aria-label', '看临港 3 号楼上下铺 3D 模型');
+    tour.textContent='临港 · 3D 看整间';
+    tour.setAttribute('aria-label', '进入临港 3 号楼 3D 看整间');
     document.querySelector('.room-start')?.append(tour);
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    // Re-open a collapsed room for both bookmarked and repeated in-page links.
+    function openPanel() {
+        const panel=document.getElementById(location.hash.slice(1));
+        if (panel?.classList.contains('dorm-panel')) panel.open=true;
+        panel?.scrollIntoView();
+    }
+    window.addEventListener('hashchange',openPanel);
+    document.addEventListener('click',event=>{
+        const link=event.target.closest('a[href^="#"]');
+        if(link && link.hash===location.hash) openPanel();
+    });
+    openPanel();
     const params=new URLSearchParams(location.search);
     const requested=roomData.find(item=>item.id===params.get('room'));
     if (requested) {
         if (canView) openRoom(requested,Number(params.get('photo'))-1,params.get('view'));
-        else document.getElementById(requested.id)?.scrollIntoView();
+        else { location.hash=requested.id; openPanel(); }
     }
 }
 

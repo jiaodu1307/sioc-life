@@ -497,6 +497,19 @@ h2, h3 { font-size: 1.15rem; margin: 0; }
 select { width: 130px; max-width: 60%; }
 #picks, #links, #sources, #jump { flex-wrap: wrap; }
 #picks button { font-weight: 500; padding: 6px 10px; }
+#room-entry:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    min-height: 46px;
+    border-radius: 10px;
+    color: white;
+    background: #006d66;
+    font-size: .95rem;
+}
+#room-entry:hover { background: #07504b; }
+#room-entry strong { margin-left: auto; }
 #info { border-top: 1px solid #dbe6e1; padding-top: 20px; }
 #info h3 { color: #00635b; }
 #description { line-height: 1.8; margin: 10px 0; }
@@ -543,6 +556,7 @@ select { width: 130px; max-width: 60%; }
     .touch-tip { display: inline; }
 }
 @media (max-width: 920px) {
+    #room-entry { order: -1; }
     #places.has-selection #info { order: -1; border: 0; padding: 0; }
     #places.has-selection .side-top { border-top: 1px solid #dbe6e1; padding-top: 12px; }
     #info h3 { margin-bottom: 6px; }
@@ -604,32 +618,32 @@ select { width: 130px; max-width: 60%; }
                 <article id="fenglin">
                     <h3>枫林园区（徐汇）</h3>
                     <p>上海市徐汇区零陵路345号</p>
-                    <p>乘地铁 4 或 7 号线到<strong>东安路站</strong>，按<a href="https://sioc.cas.cn/yjsb/zsgz/sszs/202603/t20260313_8159138.html">所方指引</a>从 <strong>1 号口</strong>出站后步行到所。</p>
+                    <p>地铁 4、7 号线<strong>东安路站 1 号口</strong>步行到所。<a href="https://sioc.cas.cn/yjsb/zsgz/sszs/202603/t20260313_8159138.html">所方指引 ↗</a></p>
 
                 </article>
                 <article id="lingang">
                     <h3>临港园区</h3>
                     <p>上海市奉贤区平峰路90号</p>
-                    <p>按<a href="https://sioc.cas.cn/news/tzgg/202607/t20260702_8237169.html">所方公布的门牌</a>定位，确认目的地在奉贤区。第一次去可以先看<a href="lingang.html">临港生活专区</a>，再向接待人确认集合地点。</p>
+                    <p>按<a href="https://sioc.cas.cn/news/tzgg/202607/t20260702_8237169.html">门牌</a>定位，入口请向接待人确认。<a href="lingang.html">临港生活专区 →</a></p>
 
                 </article>
             </div><div class="itineraries">
                 <article>
                     <h3>枫林 → 临港</h3>
                     <ol>
-                        <li><strong>东安路</strong>上地铁 7 号线，往花木路方向坐到<strong>耀华路</strong>。</li>
-                        <li>换 8 号线往<strong>沈杜公路</strong>方向，坐到终点出站。</li>
-                        <li>在沈杜公路地铁站换<strong>江平专线</strong>，到<strong>江山路正博路</strong>下车。</li>
-                        <li>公交站在园区北侧一带。下车后导航到南侧的<strong>平峰路90号</strong>，按现场指引入园。</li>
+                        <li><strong>东安路</strong>乘 7 号线（往花木路）到<strong>耀华路</strong>。</li>
+                        <li>换 8 号线到终点<strong>沈杜公路</strong>。</li>
+                        <li>出站换<strong>江平专线</strong>，到<strong>江山路正博路</strong>下车。</li>
+                        <li>从园区北侧公交站导航至南侧<strong>平峰路90号</strong>。</li>
                     </ol>
                 </article>
                 <article>
                     <h3>临港 → 枫林</h3>
                     <ol>
-                        <li>从园区导航到<a href="https://uri.amap.com/search?keyword=江山路正博路公交站&amp;city=310000&amp;view=map&amp;src=sioc-life">江山路正博路公交站</a>，确认站牌方向。</li>
-                        <li>坐<strong>江平专线</strong>往<strong>沈杜公路地铁站</strong>方向，到终点换地铁。</li>
-                        <li>坐 8 号线往市光路方向，到<strong>耀华路</strong>换 7 号线往美兰湖方向。</li>
-                        <li>在<strong>东安路</strong>下车，走 1 号口到零陵路345号。</li>
+                        <li>导航至<a href="https://uri.amap.com/search?keyword=江山路正博路公交站&amp;city=310000&amp;view=map&amp;src=sioc-life">江山路正博路公交站</a>。</li>
+                        <li>乘<strong>江平专线</strong>到终点<strong>沈杜公路地铁站</strong>。</li>
+                        <li>乘 8 号线（往市光路）到<strong>耀华路</strong>，换 7 号线（往美兰湖）。</li>
+                        <li><strong>东安路 1 号口</strong>出站，步行至零陵路345号。</li>
                     </ol>
                 </article>
             </div><p>公交班次、开放入口请在出行前向接待人确认。地图和外部链接需联网。</p></details>
@@ -650,7 +664,7 @@ select { width: 130px; max-width: 60%; }
                     <button id="toggle" aria-pressed="true">标注</button>
                     <button id="reset">复位</button>
                 </div>
-                <p id="hint"><span class="desktop-tip">拖动旋转，点进模型后滚轮缩放，按住 Shift 拖动平移。</span><span class="touch-tip">拖动旋转，双指缩放或平移，点楼看详情。</span></p>
+                <p id="hint"><span class="desktop-tip">拖动旋转 · 点击后滚轮缩放 · Shift 拖动平移</span><span class="touch-tip">点楼查看 · 拖动旋转 · 双指缩放、平移</span></p>
             </div>
             <aside id="places">
                 <div class="side-top">
@@ -659,6 +673,13 @@ select { width: 130px; max-width: 60%; }
                 </div>
                 <div id="picks" role="group" aria-label="常用地点"></div>
                 <div id="landmarks" role="group" aria-label="入口和室外地标"></div>
+                <a id="room-entry" hidden>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 21h18M5 21V3h14v18M5 3l9 2v16M11 12v1"/>
+                    </svg>
+                    <span id="room-building"></span>
+                    <strong>进入宿舍 3D</strong><span aria-hidden="true">→</span>
+                </a>
                 <div id="info" aria-live="polite">
                     <div class="place-heading">
                         <h3 id="place-title">点击建筑查看详情</h3>
@@ -670,7 +691,7 @@ select { width: 130px; max-width: 60%; }
                 <p id="scope"></p>
             </aside>
         </div>
-        <noscript>交互模型需要 JavaScript。也可以直接看<a href="../assets/images/lingang/IMG_20260306_120916.jpg">临港实拍导览牌</a>和<a href="transportation.html">来所路线</a>。</noscript>
+        <noscript>启用 JavaScript 查看模型，或看<a href="../assets/images/lingang/IMG_20260306_120916.jpg">临港实拍导览牌</a>和<a href="transportation.html">来所路线</a>。</noscript>
         <nav id="jump" aria-label="继续浏览">
             <a id="dining" href="food.html">餐饮攻略</a>
             <a id="dorm" href="accommodation.html">宿舍实拍</a>
@@ -678,11 +699,11 @@ select { width: 130px; max-width: 60%; }
             <a id="gallery" href="lingang.html">临港生活专区</a>
         </nav>
 
-        <section class="evidence">
-            <h2>模型依据</h2>
+        <details class="evidence">
+            <summary style="cursor:pointer">模型依据与来源</summary>
             <p id="basis"></p>
             <div id="sources"></div>
-        </section>
+        </details>
     </main>
 <script type="module">
 // Block tuples: [id, x, y, width, depth, visual storeys, facade].
@@ -702,12 +723,12 @@ const diningPhoto = photo('121416','1130');
 const sites = {
     lingang: {
         name:'临港园区', address:'奉贤区平峰路 90 号', gate:0, size:[302,330],
-        yaw:.32, pitch:.92,
+        yaw:.32, pitch:.92, featuredDorm:3,
         // Only draw the four plan footprints when looking up one of them.
         planOnly:[22,23,24,25],
-        summary:'浅灰楼体仅表示导览牌上的位置。西北侧按 10 月球场实拍绘制，选 22–25 号楼可对照 3 月导览牌。',
-        intro:'从平峰路入口进来，左边依次是 1 号楼、2 号楼食堂和 3 号楼宿舍。找室外球场，往 4 号楼方向看。',
-        note:'25 个楼号取自 2026 年 3 月导览牌。西北侧球场、草地和凉棚按 10 月实拍示意，2、3、4 号楼外观参照秋冬照片。道路、层数与距离均有简化，入住情况更新至 2026 年 12 月。',
+        summary:'浅灰楼体仅示意楼位。选 22–25 号楼查看 3 月图示。',
+        intro:'平峰路进门左侧依次是 1 号楼、2 号楼食堂、3 号楼宿舍。',
+        note:'楼号取自 2026 年 3 月导览牌。西北侧球场、草地和凉棚参照 10 月实拍，2–4 号楼外观参照秋冬照片。道路、层数和距离均有简化，住宿信息更新至 12 月。',
         sources:[['3 月导览牌',photo('120916')],['入口与旗台',entrancePhoto],['2 号楼与宿舍',diningPhoto],['4 号楼与球场',outdoorPhoto],['上海有机所 · 园区介绍',visit],['上海有机所 · 食堂楼层',notice],['建设方 · 一期实景',construction]],
         roads:[['江山路',0,-157],['正旭路',-143,0],['正博路',143,0],['平峰路',0,157]],
         blocks:[
@@ -740,14 +761,14 @@ const sites = {
             [69,29,10,0,4],[-111,-133,9,0,6],[-10,-112,10,0,6]],
         paths:[[-31,30,29,-56],[18,30,26,-56]],
         places:{
-            90:{title:'平峰路入口',short:'平峰路入口',name:'南侧大门',aliases:['南门','大门','平峰路大门'],point:[0,149,4],focus:[.22,.63,3.6],text:'来所请定位奉贤区平峰路 90 号。江山路正博路公交站在园区北侧，图示入口仅供参考，访客请以接待通知为准。',links:[['交通与换乘','transportation.html#lingang'],['入口实拍',entrancePhoto],['所方地址',notice]]},
-            92:{title:'临港室外球场',short:'室外球场',name:'篮球场与足球场',aliases:['篮球场','足球场','运动场','室外运动场','草坪','凉棚'],point:[-59,-112,1],focus:[.09,1.3,3.45],text:'4 号楼旁有一片草地，往北能看到蓝色篮球场和绿色足球场。这里按 2026 年 10 月实拍示意，使用时间与预约方式请查看现场通知。',links:[['球场实拍',outdoorPhoto],['临港运动指南','lingang.html#sports'],['对照 3 月导览牌',photo('120916')]]},
-            1:{name:'公共技术支撑平台',short:'公共平台',text:'平峰路一侧的 L 形楼体，在 2 号楼以南。建设方介绍了楼内的阅读空间，参观和使用请先向接待人确认。',links:[['建设方介绍',construction],['园区入口实拍',photo('115311')]]},
-            2:{name:'综合服务中心',short:'食堂 · 球馆',aliases:['食堂','羽毛球馆','乒乓球馆','健身房','舞蹈房','医务室'],focus:[.54,.86,3.45],text:'认准橙色楼角的 2 字。吃饭先到一楼，同层还有羽毛球馆、乒乓球馆。楼层牌将健身房、舞蹈房和医务室标在二楼，开放安排以现场为准。',links:[['开餐时间','lingang.html#food'],['运动场馆','lingang.html#sports'],['楼层牌',photo('114146','1010')],['楼外实拍',diningPhoto]]},
-            3:{name:'宿舍楼',short:'宿舍',aliases:['学生宿舍','住宿','公寓','研究生宿舍','寝室'],focus:[.35,.63,3.5],text:'食堂北侧这栋带成排阳台的红色高楼是当前住宿楼。2026 年 12 月的楼层安排可在住宿页查看，个人入住以分配通知为准。',links:[['宿舍家具 3D','accommodation.html?room=outside-g&photo=5&view=photo'],['楼层安排与实拍','accommodation.html#outside-g'],['楼外实拍',diningPhoto]]},
-            4:{name:'宿舍楼 · 开放待确认',short:'4 号楼',aliases:['宿舍','宿舍楼'],focus:[.51,.96,3.5],text:'靠近室外球场，灰色窗格外有红色竖框。截至 2026 年 12 月，尚未确认 4 号楼开放入住。当前住宿楼是 3 号楼，请按分配通知报到。',links:[['4 号楼实拍',outdoorPhoto],['3 号楼住宿指南','accommodation.html#outside-g'],['室外运动','lingang.html#sports']]},
-            5:{name:'关键技术攻关平台',short:'科研楼',text:'在导览牌东南角，靠近平峰路和正博路。园区里不止一栋科研楼，约见前请核对楼号。',links:[['建设方介绍',construction],['查看导览牌',photo('120916')]]},
-            11:{name:'平峰路一侧的中轴位置',short:'中轴',text:'导览牌将 11 号标在平峰路一侧的中轴线上，12、13 号在它北面。此处只表示图示位置，现场建设状态请另行确认。',links:[['查看导览牌',photo('120916')]]}
+            90:{title:'平峰路入口',short:'平峰路入口',name:'南侧大门',aliases:['南门','大门','平峰路大门'],point:[0,149,4],focus:[.22,.63,3.6],text:'南门在平峰路 90 号，江山路正博路公交站在园区北侧。访客按接待通知入园。',links:[['交通与换乘','transportation.html#lingang'],['入口实拍',entrancePhoto],['所方地址',notice]]},
+            92:{title:'临港室外球场',short:'室外球场',name:'篮球场与足球场',aliases:['篮球场','足球场','运动场','室外运动场','草坪','凉棚'],point:[-59,-112,1],focus:[.09,1.3,3.45],text:'4 号楼旁草地以北，蓝色为篮球场，绿色为足球场。预约看现场通知。',links:[['球场实拍',outdoorPhoto],['临港运动指南','lingang.html#sports'],['对照 3 月导览牌',photo('120916')]]},
+            1:{name:'公共技术支撑平台',short:'公共平台',text:'2 号楼南侧、平峰路边的 L 形楼。使用阅读空间前请联系接待人。',links:[['建设方介绍',construction],['园区入口实拍',photo('115311')]]},
+            2:{name:'综合服务中心',short:'食堂 · 球馆',aliases:['食堂','羽毛球馆','乒乓球馆','健身房','舞蹈房','医务室'],focus:[.54,.86,3.45],text:'一楼有食堂、羽毛球馆和乒乓球馆。健身房、舞蹈房、医务室在二楼，开放以现场为准。',links:[['开餐时间','lingang.html#food'],['运动场馆','lingang.html#sports'],['楼层牌',photo('114146','1010')],['楼外实拍',diningPhoto]]},
+            3:{name:'宿舍楼',short:'宿舍',room:'outside-g',aliases:['学生宿舍','住宿','公寓','研究生宿舍','寝室'],focus:[.35,.63,3.5],text:'食堂北侧带阳台的红楼，现为住宿楼。入住以分配通知为准。',links:[['楼层安排与实拍','accommodation.html#outside-g'],['楼外实拍',diningPhoto]]},
+            4:{name:'宿舍楼 · 开放待确认',short:'4 号楼',aliases:['宿舍','宿舍楼'],focus:[.51,.96,3.5],text:'室外球场旁，红框灰窗。2026 年 12 月同学反馈，目前住在 3 号楼。',links:[['4 号楼实拍',outdoorPhoto],['3 号楼住宿指南','accommodation.html#outside-g'],['室外运动','lingang.html#sports']]},
+            5:{name:'关键技术攻关平台',short:'科研楼',text:'园区东南角，靠近平峰路和正博路。来访请核对楼号。',links:[['建设方介绍',construction],['查看导览牌',photo('120916')]]},
+            11:{name:'平峰路一侧的中轴位置',short:'中轴',text:'在 12、13 号楼南侧。仅标示导览牌上的位置，建设情况待核实。',links:[['查看导览牌',photo('120916')]]}
         }
     },
     fenglin: {
@@ -755,9 +776,9 @@ const sites = {
         // Local x follows Lingling Road towards Fenglin Road. True north is
         // clockwise from the top of this street-aligned plan.
         north:22*Math.PI/180, pitch:.96, cornerLot:true,
-        summary:'灰色楼体仅作参照，东北侧弧形楼在相邻地块。4 号宿舍楼位置待核实，暂不标点。楼高、外观和道路均为示意。',
-        intro:'从零陵路 345 号进门，右边是君谋楼，左边是 7 号楼食堂。沿主路往里走，左侧经过篮球场和 5 号楼，右侧是君谋楼外草坪和 3 号楼。',
-        note:'以零陵路和枫林路为参照，对照卫星影像、中科院会议手册和所方照片。所方早期航拍未显示现有的 7 号楼。点「俯视」可切到上北下南的视角。Google 地图的文字可能偏离实景，建议关闭标签对照。',
+        summary:'灰楼仅作参照。4 号宿舍楼位置待核实，暂未标点。',
+        intro:'零陵路进门左侧是 7 号楼食堂，右侧是君谋楼。',
+        note:'楼位参照零陵路、枫林路、卫星图、中科院会议手册和所方照片。东北侧弧形楼在园外。早期航拍未显示 7 号楼，Google 地图标签可能偏移。俯视图上北下南。',
         sources:[
             ['Google 地图 · 卫星图','https://www.google.com/maps/@31.19445,121.45175,18z/data=!3m1!1e3'],
             ['高德 · 零陵路入口','https://ditu.amap.com/place/B00155LAEO'],
@@ -795,17 +816,17 @@ const sites = {
             [21,-57,9,0,9],[18,-94,0,8,4],[92,-96,0,8,5]],
         paths:[],
         places:{
-            90:{title:'零陵路入口',short:'345 号门',name:'正门',aliases:['大门','零陵路大门'],point:[10,92,3],text:'零陵路 345 号，靠近东安路地铁站 1 号口。面对大门，左侧是 7 号楼食堂，右侧是君谋楼。',links:[['交通与换乘','transportation.html#fenglin'],['大门实景','https://sioc.cas.cn/about/yq/202306/W020230606414567389486.jpg']]},
-            91:{title:'君谋楼外草坪',short:'草坪',name:'大草坪',point:[31,42,1],text:'从零陵路大门进来，主路右侧、君谋楼前的草坪。所方曾在这里举办毕业歌会。',links:[['草坪活动',lawn],['所方实景','https://sioc.cas.cn/about/yq/202306/W020230606414982737149.jpg']]},
-            92:{title:'篮球场',short:'篮球场',name:'室外球场',point:[-41,27,1],text:'在主路西侧、7 号楼与 5 号楼之间。场地开放安排以现场通知为准。',links:[['运动场地','entertainment.html#fenglin'],['所方公告',court]]},
-            1:{name:'科研楼',short:'1 号楼',text:'从零陵路进门沿主路向里，位于 5 号楼后方。所方资料记载地上九层，含设备层。',links:[['所方建筑介绍','https://www.sioc.ac.cn/news/tzgg/202312/t20231205_6940191.html'],['园区风貌','https://sioc.cas.cn/about/yq/']]},
-            2:{name:'君谋楼',short:'君谋楼',text:'零陵路大门右侧，靠近枫林路口。主楼十五层，裙房两层。一楼有报告厅，二楼有多功能厅。',links:[['落成与命名','https://sioc.cas.cn/xwzx/tpxw/201111/t20111128_3402998.html'],['近期学术活动','https://sioc.cas.cn/hzjl/'],['枫林论坛','https://sioc.cas.cn/yjsb/xywh/zxhd/202604/t20260424_8190947.html']]},
-            3:{name:'科研楼',short:'3 号楼',text:'从大门沿主路往里，过右侧草坪可见这栋六层长楼，隔着主路与 5 号楼相望。',links:[['所方楼宇资料','https://sioc.cas.cn/shkjl/tzgg/202303/t20230314_6697410.html'],['从君谋楼看过去','https://sioc.cas.cn/about/yq/202306/W020230606415346757594.jpg']]},
-            4:{name:'宿舍 · 楼位待核实',short:'4 号楼 · 待核',unlocated:true,text:'目前的公开图没有标清 4 号宿舍楼的位置，暂不在图上高亮。可先查看同学拍摄的四人间，报到前核对住宿分配通知。',links:[['四人间 3D 看房','accommodation.html?room=inside-b'],['看房间照片','accommodation.html#inside-b'],['所方公寓介绍','https://sioc.cas.cn/yjsb/tg/xsbg/202112/t20211213_6297683.html']]},
-            5:{name:'长恭厅与文献服务',short:'长恭厅',aliases:['寿樑厅','寿梁厅','鸣龙厅','文献传递服务点'],text:'从大门往里走，过左侧篮球场即到。长恭厅、寿樑厅和鸣龙厅在一楼，图书馆文献传递服务点在二楼 204。',links:[['长恭厅',notice],['寿樑厅','https://www.sioc.cas.cn/news/tzgg/202603/t20260303_8147490.html'],['鸣龙厅','https://sioc.cas.cn/news/tzgg/202506/t20250611_7801804.html'],['文献检索与传递','../study/resources.html#library']]},
-            6:{name:'六号楼宿舍',short:'6 号楼',preferPlan:true,text:'靠枫林路一侧，在 3 号楼与君谋楼之间。站内收录了房间实拍和生活设施记录。',links:[['所方实景 · 楼号','https://sioc.cas.cn/about/yq/202306/W020230606416020117665.jpg'],['六号楼 3D 看房','accommodation.html?room=inside-c'],['查看宿舍详情','accommodation.html#inside-c']]},
-            7:{name:'食堂与咖啡吧',short:'食堂',text:'进门左侧，位于所公寓和主路之间。往届同学记录的一楼咖啡吧、二楼自选餐和三楼面食窗口都在这栋楼里。具体窗口以现场为准。',links:[['枫林吃饭指南','food.html?campus=fenglin'],['三楼面食实拍','../assets/images/food/所食堂三楼面.jpg'],['建设时期照片','https://sioc.cas.cn/news/zhxw/201607/t20160701_6769522.html']]},
-            8:{name:'所公寓',short:'所公寓',title:'所公寓',text:'在园区西南角，沿零陵路与 7 号楼相邻。所方资料记载共十五层。往届同学使用零陵路 357 号门牌，寄件前请核对收件地址。',links:[['所方位置说明','https://www.sioc.ac.cn/news/tzgg/202209/t20220902_6771816.html'],['所公寓 3D 看房','accommodation.html?room=inside-a'],['公寓房型和设施','accommodation.html#inside-a']]}
+            90:{title:'零陵路入口',short:'345 号门',name:'正门',aliases:['大门','零陵路大门'],point:[10,92,3],text:'零陵路 345 号，近东安路地铁站 1 号口。',links:[['交通与换乘','transportation.html#fenglin'],['大门实景','https://sioc.cas.cn/about/yq/202306/W020230606414567389486.jpg']]},
+            91:{title:'君谋楼外草坪',short:'草坪',name:'大草坪',point:[31,42,1],text:'进门后在主路右侧，君谋楼前。曾举办毕业歌会。',links:[['草坪活动',lawn],['所方实景','https://sioc.cas.cn/about/yq/202306/W020230606414982737149.jpg']]},
+            92:{title:'篮球场',short:'篮球场',name:'室外球场',point:[-41,27,1],text:'主路西侧，7 号楼和 5 号楼之间。开放时间见现场通知。',links:[['运动场地','entertainment.html#fenglin'],['所方公告',court]]},
+            1:{name:'科研楼',short:'1 号楼',text:'从零陵路进门沿主路走，在 5 号楼后。地上九层，含设备层。',links:[['所方建筑介绍','https://www.sioc.ac.cn/news/tzgg/202312/t20231205_6940191.html'],['园区风貌','https://sioc.cas.cn/about/yq/']]},
+            2:{name:'君谋楼',short:'君谋楼',text:'进门右侧，近枫林路口。主楼十五层，裙房两层。一楼报告厅，二楼多功能厅。',links:[['落成与命名','https://sioc.cas.cn/xwzx/tpxw/201111/t20111128_3402998.html'],['近期学术活动','https://sioc.cas.cn/hzjl/'],['枫林论坛','https://sioc.cas.cn/yjsb/xywh/zxhd/202604/t20260424_8190947.html']]},
+            3:{name:'科研楼',short:'3 号楼',text:'主路右侧草坪后的六层长楼，正对 5 号楼。',links:[['所方楼宇资料','https://sioc.cas.cn/shkjl/tzgg/202303/t20230314_6697410.html'],['从君谋楼看过去','https://sioc.cas.cn/about/yq/202306/W020230606415346757594.jpg']]},
+            4:{name:'宿舍 · 楼位待核实',room:'inside-b',short:'4 号楼 · 待核',unlocated:true,text:'楼位尚未标注。四人间实拍供参考，入住请核对分配通知。',links:[['看房间照片','accommodation.html#inside-b'],['所方公寓介绍','https://sioc.cas.cn/yjsb/tg/xsbg/202112/t20211213_6297683.html']]},
+            5:{name:'长恭厅与文献服务',short:'长恭厅',aliases:['寿樑厅','寿梁厅','鸣龙厅','文献传递服务点'],text:'左侧篮球场后。长恭厅、寿樑厅、鸣龙厅在一楼，文献传递服务点在二楼 204。',links:[['长恭厅',notice],['寿樑厅','https://www.sioc.cas.cn/news/tzgg/202603/t20260303_8147490.html'],['鸣龙厅','https://sioc.cas.cn/news/tzgg/202506/t20250611_7801804.html'],['文献检索与传递','../study/resources.html#library']]},
+            6:{name:'宿舍',aliases:['六号楼宿舍'],room:'inside-c',short:'6 号楼',preferPlan:true,text:'靠枫林路，在 3 号楼与君谋楼之间。',links:[['所方实景 · 楼号','https://sioc.cas.cn/about/yq/202306/W020230606416020117665.jpg'],['查看宿舍详情','accommodation.html#inside-c']]},
+            7:{name:'食堂与咖啡吧',short:'食堂',text:'进门左侧，所公寓与主路之间。往届记录为一楼咖啡、二楼自选餐、三楼面食，以现场为准。',links:[['枫林吃饭指南','food.html?campus=fenglin'],['三楼面食实拍','../assets/images/food/所食堂三楼面.jpg'],['建设时期照片','https://sioc.cas.cn/news/zhxw/201607/t20160701_6769522.html']]},
+            8:{name:'所公寓',room:'inside-a',short:'所公寓',title:'所公寓',text:'园区西南角，紧邻 7 号楼，共十五层。往届使用零陵路 357 号，寄件前请核对。',links:[['所方位置说明','https://www.sioc.ac.cn/news/tzgg/202209/t20220902_6771816.html'],['公寓房型和设施','accommodation.html#inside-a']]}
         }
     }
 };
@@ -1682,13 +1703,26 @@ function selectPlace(id, recenter = false) {
         byId('focus').setAttribute('aria-pressed','false');
         byId('focus').textContent='拉近看';
     }
+    // An explicit selection always takes priority over the overview shortcut.
+    const dormId = selected || site.featuredDorm;
+    const dorm = site.places[dormId];
+    const entry = byId('room-entry');
+    byId('dorm').href = 'accommodation.html#' + (dorm?.room || (key === 'lingang' ? 'outside-g' : 'inside-a'));
+    entry.hidden = !dorm?.room;
+    if (dorm?.room) {
+        entry.href = 'accommodation.html?room=' + dorm.room;
+        byId('room-building').textContent = dorm.unlocated ? dorm.short : nameOf(dormId);
+    } else {
+        entry.removeAttribute('href');
+    }
     byId('places').classList.toggle('has-selection', !!selected);
+    byId('scope').hidden = !!selected;
     byId('focus').hidden=!selected || !!place?.unlocated;
     byId('buildings').value = selected;
     byId('place-title').textContent = label + (place && !place.title ? ' · ' + place.name : '');
     byId('description').textContent = showPlanBlocks ?
-        '这里显示 3 月导览牌上 22–25 号楼的相对位置，实际建设情况待核实。选择「室外球场」可切回 10 月实拍示意。' : selected ? place?.text ||
-        '现场导览牌标有这个楼号。楼宇用途和启用情况尚未核实，请以现场标识或接待通知为准。' : site.intro;
+        '楼位据 3 月导览牌，建设情况待核实。选「室外球场」切回 10 月实景。' : selected ? place?.text ||
+        '仅标示楼位，用途和开放情况待核实。' : site.intro;
     linkList('links', place?.links || (selected ? [site.sources[0]] : [['到达与换乘','transportation.html#'+key],site.sources[0]]));
     document.querySelectorAll('#picks button, #landmarks button').forEach(btn => btn.setAttribute('aria-pressed', Number(btn.dataset.id) === selected));
     if (wasFocused || recenter) focusPlace(false);
@@ -1708,7 +1742,6 @@ function showSite(nextKey, initial = 0, plan = false) {
     byId('plan').title = '切换俯视，起始方向为上北下南';
     byId('dining').href = 'food.html?campus=' + key;
     byId('sports').href = 'entertainment.html#' + key;
-    byId('dorm').href = key==='lingang' ? 'accommodation.html#outside-g' : 'accommodation.html#inside-a';
     byId('gallery').href = key==='lingang' ? 'lingang.html' : 'https://sioc.cas.cn/about/yq/';
     byId('gallery').textContent = key==='lingang' ? '临港生活专区' : '官网园区风貌';
     byId('scope').textContent = site.summary;

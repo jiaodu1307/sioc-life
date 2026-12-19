@@ -1,3 +1,4 @@
+import {sites} from './campus-data.js';
 import {rooms} from './room-layouts.js';
 import {buildRoom} from './room-mesh.js';
 import {renderer} from './room-renderer.js';
@@ -36,7 +37,21 @@ export function roomViewer(dialog,data) {
     }
     const pointers=new Map();
 
-    for (const entry of data) list.add(new Option(entry.shortName,entry.id));
+    const locations=new Map();
+    for(const [campus,site] of Object.entries(sites)) {
+        for(const [id,place] of Object.entries(site.places)) {
+            if(!place.room)continue;
+            locations.set(place.room,{
+                label:place.unlocated?'园区导览 →':campus==='lingang'?'定位 3 号楼 →':(place.title||id+' 号楼')+'位置 →',
+                url:'campus.html?campus='+campus+'&place='+id+(place.unlocated?'':'&focus=1')
+            });
+        }
+    }
+    for (const entry of data) {
+        const whole=rooms[entry.id].some(r=>r.walk);
+        list.add(new Option(whole?'临港 · 整间':entry.shortName,entry.id));
+        if(whole)list.add(new Option('临港 · 样板间','sample'));
+    }
 
     function schedule() {
         if (pending || !dialog.open) return;
@@ -66,6 +81,9 @@ export function roomViewer(dialog,data) {
         } else if(view.mode==='orbit') {
             view.yaw-=dx*.009;
             view.pitch=clamp(view.pitch+dy*.007,.15,1.55);
+        } else if(view.mode==='inside'){
+            view.yaw-=dx*.006;
+            view.pitch=clamp(view.pitch-dy*.005,-1.21,1.13);
         } else {
             view.yaw=clamp(view.yaw-dx*.004,-.77,.77);
             view.pitch=clamp(view.pitch-dy*.004,-.48,.59);
@@ -79,35 +97,61 @@ export function roomViewer(dialog,data) {
         get('cut').setAttribute('aria-pressed',String(on));
         schedule();
     }
+
+    function move(value) {
+        view.progress=clamp(value,0,1);
+        get('walk').value=Math.round(view.progress*100);
+        schedule();
+    }
+
     function setMode(mode,keepCut=false) {
-        const orbit=mode==='orbit';
-        Object.assign(view,{mode,yaw:orbit ? (room.yaw ?? .46) : 0,pitch:orbit ? .72 : 0,dx:0,dy:0,zoom:1});
-        cut(keepCut && !!view.cut);
+        const orbit=mode==='orbit', whole=!!room.walk;
+        Object.assign(view,{mode,yaw:orbit ? (room.yaw ?? .46) : 0,pitch:orbit ? (room.pitch ?? .72) : 0,
+            dx:0,dy:0,zoom:1,open:whole && mode==='photo' && room.photo===6});
+        cut(mode!=='inside' && keepCut && !!view.cut);
         zoom(1);
-        get('ready').dataset.mode=mode;
+        if (mode==='inside') move(.48);
+        const ready=get('ready');
+        ready.dataset.mode=mode;
+        ready.classList.toggle('whole',whole);
+        get('path').hidden=mode!=='inside';
+        get('cut').hidden=!room.upper || mode==='inside';
+        get('label').textContent=whole ? (mode==='photo' ? captions[item.id][room.photo] : '3 号楼 · 双人间') : room.title;
+        get('note').textContent=room.note;
+        get('photos').querySelectorAll('button').forEach(button=>{
+            const active=(!whole || mode==='photo') && Number(button.dataset.photo)===room.photo;
+            button.setAttribute('aria-pressed',String(active));
+        });
+        for(const btn of get('angles').children) {
+            btn.hidden=btn.dataset.angle===(whole?'photo':'inside');
+            btn.setAttribute('aria-pressed',String(btn.dataset.angle===mode));
+            if(btn.dataset.angle==='orbit')btn.textContent=whole?'整间':'立体';
+        }
         const url=new URL(location.href);
         url.searchParams.set('room',item.id);
-        url.searchParams.set('photo',room.photo+1);
+        if(whole && mode!=='photo')url.searchParams.delete('photo');
+        else url.searchParams.set('photo',room.photo+1);
         if(mode==='orbit')url.searchParams.delete('view');
         else url.searchParams.set('view',mode);
         if(location.href!==url.href)history.replaceState(null,'',url);
-        for(const btn of get('angles').children) btn.setAttribute('aria-pressed',String(btn.dataset.angle===mode));
         get('guide').textContent=({
-            orbit:'拖动旋转 · 双指缩放或平移 · 选择「实拍视角」对照照片',
-            plan:'拖动平移 · 双指或加减键缩放 · 画面上方为房间深处',
-            photo:'按实拍机位取景 · 拖动环顾 · 复位回到照片角度'
+            orbit:whole?'拖动旋转，点照片看细节':'拖动旋转，双指缩放',
+            plan:whole?'上方是阳台，左下为房门':'拖动平移，双指缩放',
+            inside:'拖动环顾，滑条前后移动',
+            photo:'拖动环顾，复位回到照片角度'
         })[mode];
     }
+
     function choose(index,mode) {
         const options=rooms[item.id];
         const base=options.find(r=>r.photo===index || r.views?.some(v=>v.photo===index)) || options[0];
         const angle=base.views?.find(v=>v.photo===index);
         room=angle ? {...base,...angle} : base;
+        // The bedroom has one floor and one furniture mesh. Only the camera
+        // and the visible pair of cupboard doors change between reference views.
+        if (mesh && base.walk && mesh.room.draw===base.draw) mesh.room=room;
+        else mesh=buildRoom(room);
         const original=item.images[room.photo];
-        mesh=buildRoom(room);
-        get('label').textContent=room.title;
-        get('cut').hidden=!room.upper;
-        get('note').textContent=room.note+' 尺寸按照片估算。';
         get('original').href=original;
         get('original').hidden=false;
         get('missing').hidden=true;
@@ -122,35 +166,59 @@ export function roomViewer(dialog,data) {
             }
         };
         image.src=preview(original);
-        for(const [i,button] of [...get('photos').children].entries()){
-            button.setAttribute('aria-pressed',String(i===room.photo));
-        }
         setMode(mode);
     }
+
     function open(entry,index=-1,mode) {
         item=entry;
-        list.value=entry.id;
+        const photo=Number.isInteger(index) && entry.images[index] ? index : (entry.coverPhoto || 1)-1;
+        const suite=rooms[entry.id].find(r=>r.walk);
+        const combined=suite && photo>=suite.photo;
+        list.value=suite && !combined ? 'sample' : entry.id;
         get('detail').href='#'+entry.id;
         get('ready').hidden=false;
-        const options=entry.images.map((url,i)=>{
+        const campus=get('campus');
+        const match=locations.get(entry.id);
+        campus.hidden=!match;
+        if(match){
+            campus.href=match.url;
+            campus.textContent=match.label;
+        }
+        const options=[];
+        for(const [i,url] of entry.images.entries()) {
+            if(suite && (i>=suite.photo)!==combined)continue;
             const button=document.createElement('button');
             button.type='button';
+            button.dataset.photo=i;
             button.textContent=captions[entry.id][i];
+            if(combined) {
+                const thumb=new Image();
+                thumb.src=preview(url);
+                thumb.alt='';
+                thumb.onerror=()=>thumb.remove();
+                button.prepend(thumb);
+            }
             button.onclick=()=>choose(i,'photo');
-            return button;
-        });
+            options.push(button);
+        }
         get('photos').replaceChildren(...options);
-        const photo=Number.isInteger(index) && entry.images[index] ? index : (entry.coverPhoto || 0)-1;
-        choose(photo,mode==='photo'||mode==='plan' ? mode : 'orbit');
+        choose(photo,mode==='photo'||mode==='plan'||(combined && mode==='inside') ? mode : 'orbit');
         dialog.scrollTop=0;
     }
+    get('walk').oninput=e=>move(e.target.valueAsNumber/100);
+    get('turn').onclick=()=>{view.yaw+=Math.PI;view.pitch=0;schedule();};
     get('detail').onclick=event=>{
         event.preventDefault();
         dialog.close();
+        const panel=document.getElementById(item.id);
+        panel.open=true;
         location.hash=item.id;
-        document.getElementById(item.id).scrollIntoView();
+        panel.scrollIntoView();
     };
-    list.onchange=()=>open(data.find(entry=>entry.id===list.value));
+    list.onchange=()=>{
+        if(list.value==='sample')open(data.find(entry=>entry.id==='outside-g'),0);
+        else open(data.find(entry=>entry.id===list.value));
+    };
     get('angles').onclick=e=>{
         if(e.target.dataset.angle)setMode(e.target.dataset.angle,e.target.dataset.angle!=='photo');
     };
@@ -159,6 +227,11 @@ export function roomViewer(dialog,data) {
     get('minus').onclick=()=>zoom(.8);
     get('plus').onclick=()=>zoom(1.25);
     canvas.onkeydown=e=>{
+        if(view.mode==='inside' && ['w','s','W','S'].includes(e.key)){
+            e.preventDefault();
+            move(view.progress+(e.key.toLowerCase()==='w' ? .045 : -.045));
+            return;
+        }
         const actions={ArrowLeft:()=>drag(-18,0,e.shiftKey),ArrowRight:()=>drag(18,0,e.shiftKey),
             ArrowUp:()=>drag(0,-18,e.shiftKey),ArrowDown:()=>drag(0,18,e.shiftKey),
             '+':()=>zoom(1.25),'=':()=>zoom(1.25),'-':()=>zoom(.8),Home:()=>setMode(view.mode)};

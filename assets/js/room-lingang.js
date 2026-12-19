@@ -1,4 +1,4 @@
-import {furniture} from './room-lingang-furniture.js';
+import {bedroom} from './room-lingang-furniture.js';
 
 // Keep the original sample flat photo indices stable. The photographs establish the
 // visible fittings and sight lines, but not the connections between rooms.
@@ -231,5 +231,5 @@ export const lingang = [
         w:1.54,d:1.58,h:2.4,floor:'tile',eye:[.99,-.497,1.443],aim:[.428,1.372,1.006],fov:77.74,draw:bathroom},
     {title:'空房与门廊',note:'样板间保留了凸墙和通向房门的过道。想看家具，可切换到上下铺、书桌或衣柜。',photo:3,
         w:3.24,d:5.90,h:2.7,floor:'wood',floorColor:'floor:#c8b6a6',eye:[1.072,-.115,1.398],aim:[1.401,1.846,1.178],fov:57.89,draw:emptyRoom},
-    ...furniture
+    bedroom
 ];

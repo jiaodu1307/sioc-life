@@ -20,7 +20,9 @@
         summary { cursor: pointer; color: var(--primary-color); }
         .checked { color: var(--text-light); font-size: .9rem; }
         @media(max-width:720px) {
-            .activity-layout { grid-template-columns: 1fr; gap: 14px; }
+            .activity-layout { grid-template-columns: 1fr; gap: 10px; }
+            .activity-layout a { display: flex; align-items: center; gap: 10px; font-size: .9rem; }
+            .activity-layout img { width: min(28%, 108px); margin: 0; }
             .activity-nav { font-size: .89rem; gap: 8px 12px; }
             .section-card { padding: 18px; }
             .section-title { font-size: 1.25rem; }
@@ -41,45 +43,50 @@
 
     <main class="container">
         <nav class="activity-nav" aria-label="按园区查看">
-            <a href="#fenglin">枫林运动场地</a>
-            <a href="#lingang">临港运动与周末</a>
+            <a href="#fenglin">枫林</a>
+            <a href="#lingang">临港</a>
             <a href="#events">活动与报名</a>
         </nav>
         <section class="section-card" id="fenglin">
-            <h2 class="section-title">枫林 · 下班后去运动</h2>
-            <p>球场、健身房和活动室的位置来自往届同学记录，进入前先看场地的开放安排。</p>
+            <h2 class="section-title">枫林运动场地</h2>
+            <p class="checked">据往届记录，进场前请确认开放时间和使用资格。</p>
             <ul class="section-list">
-                <li><strong>篮球</strong>　同学常去 5 号和 7 号楼之间的室外球场。<a href="campus.html?campus=fenglin">看园区示意图 →</a></li>
-                <li><strong>跑步与力量训练</strong>　所公寓六楼曾配有跑步机和力量训练器材，先确认使用资格和开放时段。</li>
-                <li><strong>乒乓球与羽毛球</strong>　往届同学在君谋楼二楼打过球，室内高度有限。多功能厅有其他安排时，可先查下方场馆。</li>
-                <li><strong>游泳与羽毛球</strong>　<a href="https://gaode.com/place/B001524450">徐汇游泳馆 ↗</a>在枫林路 329 号。预约时核对泳池开放时段、羽毛球场次和收费，别和上海游泳馆混淆。</li>
+                <li><strong>篮球</strong>　<a href="campus.html?campus=fenglin&amp;place=92&amp;focus=1">5、7 号楼之间的室外球场 →</a></li>
+                <li><strong>健身</strong>　所公寓六楼，跑步机和力量器械。</li>
+                <li><strong>乒乓球、羽毛球</strong>　君谋楼二楼多功能厅，层高有限。</li>
+                <li><strong>游泳、羽毛球</strong>　<a href="https://gaode.com/place/B001524450">徐汇游泳馆 ↗</a>，枫林路 329 号。预约前核对场次和收费。</li>
             </ul>
             <details><summary>更多往届去处</summary>
-                <p>同学也提到过复旦枫林校区游泳馆、上海游泳馆，以及斜土社区市民健身驿站。校外人员能否进场、是否需预约和优惠券使用条件，请向场馆核实。</p>
+                <p>复旦枫林校区游泳馆、上海游泳馆、斜土社区市民健身驿站。预约和优惠请咨询场馆。</p>
             </details>
         </section>
         <section class="section-card" id="lingang">
-            <h2 class="section-title">临港 · 约球、健身和周末去处</h2>
-            <p>室内运动先去<a href="campus.html?campus=lingang&amp;place=2">2 号楼综合服务中心</a>。一楼是羽毛球馆和乒乓球馆，二楼有健身房和舞蹈房。出发前先确认开放时段、预约规则和是否需要自带球拍。</p>
+            <h2 class="section-title">临港运动场地</h2>
             <div class="activity-layout">
-                <a href="../assets/images/lingang/IMG_20261010_114315.jpg" target="_blank" rel="noopener"><img loading="lazy" width="720" height="540" src="../assets/images/thumbs/lingang/IMG_20261010_114315.webp" alt="高窗前的蓝色羽毛球场地和球网">2 号楼一楼 · 羽毛球馆 ↗</a>
-                <a href="../assets/images/lingang/IMG_20261010_114304.jpg" target="_blank" rel="noopener"><img loading="lazy" width="720" height="540" src="../assets/images/thumbs/lingang/IMG_20261010_114304.webp" alt="场馆中并排摆放的三张乒乓球台">2 号楼一楼 · 乒乓球馆 ↗</a>
-                <a href="campus.html?campus=lingang&amp;place=92&amp;focus=1"><img loading="lazy" width="720" height="540" src="../assets/images/thumbs/lingang/IMG_20261010_111129.webp" alt="4 号楼旁的篮球场和足球场">4 号楼旁 · 室外球场 3D →</a>
+                <a href="../assets/images/lingang/IMG_20261010_114315.jpg" target="_blank" rel="noopener"><img loading="lazy" width="720" height="540" src="../assets/images/thumbs/lingang/IMG_20261010_114315.webp" alt="高窗前的蓝色羽毛球场地和球网">2 号楼一层 · 羽毛球馆 ↗</a>
+                <a href="../assets/images/lingang/IMG_20261010_114304.jpg" target="_blank" rel="noopener"><img loading="lazy" width="720" height="540" src="../assets/images/thumbs/lingang/IMG_20261010_114304.webp" alt="场馆中并排摆放的三张乒乓球台">2 号楼一层 · 乒乓球馆 ↗</a>
+                <a href="campus.html?campus=lingang&amp;place=92&amp;focus=1"><img loading="lazy" width="720" height="540" src="../assets/images/thumbs/lingang/IMG_20261010_111129.webp" alt="4 号楼旁的篮球场和足球场">4 号楼旁 · 篮球场、足球场 →</a>
             </div>
-            <p><strong>想健身</strong>　园区健身房有跑步机、健身车和力量训练器械。想跳舞或拉伸，可以先看<a href="lingang.html#sports">临港生活专区的场馆实拍</a>和<a href="lingang.html#studio">镜面活动室照片</a>。</p>
-            <p><strong>想出门</strong>　去<a href="https://fx.shlingang.com/fx/ccrh/lglw/">蓝湾天地和云樱路商业街 ↗</a>逛街、补日用品，顺路<a href="food.html?campus=lingang">找家店吃饭</a>。晚归前要查好<a href="transportation.html#blue-bay">返程公交</a>。</p>
-            <p class="checked">参考<a href="https://sioc.cas.cn/djcx/cxwh/zbsh/202606/t20260615_8228764.html">所方健身活动室介绍 ↗</a>、<a href="https://www.10100.com/article/65241543">建设方球馆介绍 ↗</a>和 2026 年 10 月 10 日的楼层牌及场地实拍。</p>
+            <p><strong><a href="campus.html?campus=lingang&amp;place=2">2 号楼二层</a></strong>　<a href="lingang.html#studio">舞蹈房</a>和健身房。健身房有跑步机、健身车和力量器械。</p>
+            <p><strong>周末</strong>　<a href="https://fx.shlingang.com/fx/ccrh/lglw/">蓝湾天地与云樱路商业街 ↗</a>　<a href="food.html?campus=lingang">周边餐饮</a>　<a href="transportation.html#blue-bay">往返公交</a></p>
+            <details>
+                <summary>开放提醒与场地资料</summary>
+                <p>出发前确认预约时段及是否自带球拍。</p>
+                <p class="checked"><a href="lingang.html#sports">2026 年 10 月 10 日楼层牌和实拍</a> · <a href="https://sioc.cas.cn/djcx/cxwh/zbsh/202606/t20260615_8228764.html">所方健身房介绍 ↗</a> · <a href="https://www.10100.com/article/65241543">建设方球馆介绍 ↗</a></p>
+            </details>
         </section>
         <section class="section-card" id="events">
-            <h2 class="section-title">哪里看活动和报名通知？</h2>
-            <p>报名先看<a href="../index.html#contact">研究生会公众号</a>和年级通知，核对所在园区、会场和报名截止时间。以下是往届活动，具体场次以新通知为准。</p>
+            <h2 class="section-title">活动与报名</h2>
+            <p>报名看<a href="../index.html#contact">研究生会公众号</a>和年级通知，留意园区和截止时间。</p>
             <ul class="section-list">
-                <li><strong>讲座</strong>　枫林论坛曾在<a href="https://sioc.cas.cn/yjsb/xywh/zxhd/202604/t20260424_8190947.html">君谋楼一楼报告厅 ↗</a>举办。临港有<a href="https://www.sioc.cas.cn/news/zhxw/202611/t20261130_8317707.html">临港讲坛和新生座谈 ↗</a>。学术会议可以查<a href="https://sioc.cas.cn/hzjl/">合作与交流栏目 ↗</a>。</li>
-                <li><strong>运动和文艺</strong>　<a href="https://sioc.cas.cn/yjsb/xywh/">研究生部校园生活 ↗</a>收录了拔河、篮球联赛、定向越野和青春赛歌会等活动，适合先了解有哪些项目。</li>
-                <li><strong>同学推荐</strong>　往届还有君谋楼周末影院、手工坊、植物培育、爵士舞、瑜伽、尊巴舞、新生晚会和毕业歌会。关注上海分院的活动通知，也可以找太原路 258 号 iFuture 科学咖的桌游活动。</li>
+                <li><strong>学术</strong>　<a href="https://sioc.cas.cn/yjsb/xywh/zxhd/202604/t20260424_8190947.html">往届枫林论坛（君谋楼一楼）↗</a>　<a href="https://www.sioc.cas.cn/news/zhxw/202611/t20261130_8317707.html">临港讲坛与新生座谈 ↗</a>　<a href="https://sioc.cas.cn/hzjl/">学术会议 ↗</a></li>
+                <li><strong>文体</strong>　拔河、篮球联赛、定向越野等见<a href="https://sioc.cas.cn/yjsb/xywh/">研究生部校园生活 ↗</a>。</li>
             </ul>
+            <details><summary>更多往届活动</summary>
+                <p>君谋楼周末影院、手工坊、植物培育、爵士舞、瑜伽、尊巴舞、迎新晚会和歌会。太原路 258 号 iFuture 科学咖也曾办桌游活动，可关注上海分院通知。</p>
+            </details>
         </section>
-        <p class="checked">2026 年 12 月 19 日更新临港运动场地。场地开放情况以现场通知为准。</p>
+        <p class="checked">临港场地更新于 2026 年 12 月 19 日，开放以现场通知为准。</p>
     </main>
 
     <!-- 评论与讨论区域 -->
@@ -91,8 +98,7 @@
                 <a href="https://github.com/jiaodu1307/sioc-life/discussions" target="_blank" rel="noopener noreferrer">在 GitHub 查看讨论 ↗</a>
             </div>
             <div class="comments-info">
-                <p>🎮 推荐好玩的地方、分享娱乐活动或补充休闲信息</p>
-                <p>💡 需要GitHub账号登录才能评论</p>
+                <p>登录 GitHub 分享活动和去处。</p>
             </div>
         </div>
     </section>

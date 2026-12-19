@@ -63,10 +63,19 @@ export function buildRoom(room) {
     function oval(x,y,z,rx,ry,height,color) {
         tube([x,y,z],[x,y,z+height],[rx,0,0],[0,ry,0],color,24);
     }
-    box(w/2,d/2,-.145,w+.17,d+.12,.13,'#b8aaa0');
-    box(w/2,d/2,-.019,w+.16,d+.11,.019,room.floorColor ||
-        (room.floor==='tile' ? 'tile:#b7b5b0' : 'floor:#d6ad7d'));
-    wall('ceiling',()=>box(w/2,d/2,h,w+.1,d+.1,.06,room.ceiling||'#faf9f6'));
+    if (room.floorParts) {
+        for(const [x0,y0,x1,y1,finish] of room.floorParts) {
+            const x=(x0+x1)/2,y=(y0+y1)/2;
+            box(x,y,-.145,x1-x0,y1-y0,.13,'#ad9e90');
+            box(x,y,-.019,x1-x0,y1-y0,.019,finish);
+            wall('ceiling',()=>box(x,y,h,x1-x0,y1-y0,.06,room.ceiling||'#faf9f6'));
+        }
+    } else {
+        box(w/2,d/2,-.145,w+.17,d+.12,.13,'#b8aaa0');
+        box(w/2,d/2,-.019,w+.16,d+.11,.019,room.floorColor ||
+            (room.floor==='tile' ? 'tile:#b7b5b0' : 'floor:#d6ad7d'));
+        wall('ceiling',()=>box(w/2,d/2,h,w+.1,d+.1,.06,room.ceiling||'#faf9f6'));
+    }
     room.draw({box,rod,oval,wall,tube});
     const layers=[], buffer=new Float32Array([...groups.values()].reduce((n,g)=>n+g.length,0));
     let offset=0;
@@ -81,19 +90,24 @@ export function buildRoom(room) {
 // Both WebGL and the CPU fallback use this camera. Photo mode retains the original
 // vanishing point. Orbit mode fits the bounding box through all four quadrants.
 export function frame(room,view,width,height) {
-    const photo=view.mode==='photo', plan=view.mode==='plan';
+    const walk=view.mode==='inside' && room.walk;
+    const photo=view.mode==='photo' || !!walk, plan=view.mode==='plan';
+    const camera=walk ? walk(view.progress ?? .5) : room;
     const {w,d,h}=room, aspect=width/height;
-    const aim=photo ? minus(room.aim,room.eye) : null;
+    const aim=photo ? minus(camera.aim,camera.eye) : null;
     const yaw=photo ? Math.atan2(aim[0],aim[1])+view.yaw : plan?0:view.yaw;
     const pitch=photo ? Math.atan2(-aim[2],Math.hypot(aim[0],aim[1]))+view.pitch : plan?Math.PI/2:view.pitch;
     const c=Math.cos(yaw),s=Math.sin(yaw),v=Math.sin(pitch),r=Math.cos(pitch);
     const right=[c,-s,0],up=[s*v,c*v,r],forward=[s*r,c*r,-v];
-    const size=photo ? Math.tan(room.fov*Math.PI/360) :
+    const size=photo ? Math.tan((walk ? 75 : camera.fov)*Math.PI/360) :
         Math.max((w*Math.abs(c)+d*Math.abs(s)+.25)/aspect,(w*Math.abs(s)+d*Math.abs(c))*v+h*r+.25)*.54;
     const k=view.zoom/size;
-    const eye=photo ? room.eye : [w/2,d/2,h*.48].map((n,i)=>n-12*forward[i]);
+    const eye=photo ? camera.eye : [w/2,d/2,h*.48].map((n,i)=>n-12*forward[i]);
     const visible=key=> {
         switch(key) {
+            case 'outlook': return photo;
+            case 'open': return !!view.open;
+            case 'shut': return !view.open;
             case 'upper': return !view.cut;
             case 'left': return photo || (!plan && s<.06);
             case 'right':return photo || (!plan && s>-.06);

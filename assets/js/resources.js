@@ -20,7 +20,7 @@ function storageUnavailable() {
 try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
     if (Array.isArray(saved)) boxes.forEach(box => { box.checked = saved.includes(box.id); });
-    note.textContent = '按需勾选，进度只保存在当前浏览器。在公用电脑上使用后请取消勾选。';
+    note.textContent = '进度仅存本机浏览器。公用电脑用后请取消勾选。';
 } catch {
     storageUnavailable();
 }
