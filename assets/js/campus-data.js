@@ -56,7 +56,13 @@ export const sites = {
             90:{title:'平峰路入口',short:'平峰路入口',name:'南侧大门',aliases:['南门','大门','平峰路大门'],point:[0,149,4],focus:[.22,.63,3.6],text:'南门在平峰路 90 号，江山路正博路公交站在园区北侧。访客按接待通知入园。',links:[['交通与换乘','transportation.html#lingang'],['入口实拍',entrancePhoto],['所方地址',notice]]},
             92:{title:'临港室外球场',short:'室外球场',name:'篮球场与足球场',aliases:['篮球场','足球场','运动场','室外运动场','草坪','凉棚'],point:[-59,-112,1],focus:[.09,1.3,3.45],text:'4 号楼旁草地以北，蓝色为篮球场，绿色为足球场。预约看现场通知。',links:[['球场实拍',outdoorPhoto],['临港运动指南','lingang.html#sports'],['对照 3 月导览牌',photo('120916')]]},
             1:{name:'公共技术支撑平台',short:'公共平台',text:'2 号楼南侧、平峰路边的 L 形楼。使用阅读空间前请联系接待人。',links:[['建设方介绍',construction],['园区入口实拍',photo('115311')]]},
-            2:{name:'综合服务中心',short:'食堂 · 球馆',aliases:['食堂','羽毛球馆','乒乓球馆','健身房','舞蹈房','医务室'],focus:[.54,.86,3.45],text:'一楼有食堂、羽毛球馆和乒乓球馆。健身房、舞蹈房、医务室在二楼，开放以现场为准。',links:[['开餐时间','lingang.html#food'],['运动场馆','lingang.html#sports'],['楼层牌',photo('114146','1010')],['楼外实拍',diningPhoto]]},
+            2:{name:'综合服务中心',short:'食堂 · 球馆',
+                activities:[
+                    {photo:0,label:'乒乓球馆',floor:'一层',url:photo('114304','1010')},
+                    {photo:2,label:'羽毛球馆',floor:'一层',url:photo('114315','1010')},
+                    {photo:1,label:'镜面活动室',floor:'二层 · 舞蹈房',url:photo('123003')}
+                ],
+                aliases:['食堂','羽毛球馆','乒乓球馆','健身房','舞蹈房','医务室'],focus:[.54,.86,3.45],text:'一楼有食堂、羽毛球馆和乒乓球馆。健身房、舞蹈房、医务室在二楼，开放以现场为准。',links:[['开餐时间','lingang.html#food'],['运动场馆','lingang.html#sports'],['楼层牌',photo('114146','1010')],['楼外实拍',diningPhoto]]},
             3:{name:'宿舍楼',short:'宿舍',room:'outside-g',aliases:['学生宿舍','住宿','公寓','研究生宿舍','寝室'],focus:[.35,.63,3.5],text:'食堂北侧带阳台的红楼，现为住宿楼。入住以分配通知为准。',links:[['楼层安排与实拍','accommodation.html#outside-g'],['楼外实拍',diningPhoto]]},
             4:{name:'宿舍楼 · 开放待确认',short:'4 号楼',aliases:['宿舍','宿舍楼'],focus:[.51,.96,3.5],text:'室外球场旁，红框灰窗。2026 年 12 月同学反馈，目前住在 3 号楼。',links:[['4 号楼实拍',outdoorPhoto],['3 号楼住宿指南','accommodation.html#outside-g'],['室外运动','lingang.html#sports']]},
             5:{name:'关键技术攻关平台',short:'科研楼',text:'园区东南角，靠近平峰路和正博路。来访请核对楼号。',links:[['建设方介绍',construction],['查看导览牌',photo('120916')]]},

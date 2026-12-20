@@ -8,6 +8,7 @@
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/campus.css">
+    <link rel="stylesheet" href="../assets/css/campus-interiors.css">
     <link rel="modulepreload" href="../assets/js/campus-data.js">
     <link rel="modulepreload" href="../assets/js/campus-model.js">
     <link rel="modulepreload" href="../assets/js/campus-renderer.js">
@@ -53,7 +54,7 @@
                     <button id="toggle" aria-pressed="true">标注</button>
                     <button id="reset">复位</button>
                 </div>
-                <p id="hint"><span class="desktop-tip">拖动旋转 · 点击后滚轮缩放 · Shift 拖动平移</span><span class="touch-tip">点楼查看 · 拖动旋转 · 双指缩放、平移</span></p>
+                <p id="hint"><span class="desktop-tip">点深绿楼标看室内 · 拖动旋转 · 滚轮缩放</span><span class="touch-tip">点深绿楼标看室内 · 拖动旋转 · 双指缩放</span></p>
             </div>
             <aside id="places">
                 <div class="side-top">
@@ -62,12 +63,12 @@
                 </div>
                 <div id="picks" role="group" aria-label="常用地点"></div>
                 <div id="landmarks" role="group" aria-label="入口和室外地标"></div>
-                <a id="room-entry" hidden>
+                <a id="room-entry" aria-haspopup="dialog" hidden>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 21h18M5 21V3h14v18M5 3l9 2v16M11 12v1"/>
                     </svg>
                     <span id="room-building"></span>
-                    <strong>进入宿舍 3D</strong><span aria-hidden="true">→</span>
+                    <strong>室内实拍与 3D</strong><span aria-hidden="true">→</span>
                 </a>
                 <div id="info" aria-live="polite">
                     <div class="place-heading">
@@ -88,7 +89,7 @@
             <a id="gallery" href="lingang.html">临港生活专区</a>
         </nav>
         <div class="pocket-link">
-            <div><strong>离线导览</strong><p>断网也能看模型、查换乘。</p></div>
+            <div><strong>离线导览</strong><p>含室内模型、实拍预览和路线。</p></div>
             <a href="pocket.html" download="SIOC-双园区导览.html">下载离线版 ↓</a>
         </div>
         <details class="evidence">
@@ -97,5 +98,55 @@
             <div id="sources"></div>
         </details>
     </main>
+    <dialog id="interior" aria-labelledby="space-title">
+        <div class="space-bar">
+            <button type="button" id="space-close" autofocus>← 返回园区</button>
+            <h2 id="space-title"></h2>
+            <button type="button" class="copy" data-copy="url" hidden>复制链接</button>
+        </div>
+        <div id="space-choices" role="group" aria-label="选择室内实拍"></div>
+        <div class="space-pair">
+            <div class="space-model">
+                <p id="space-status" role="status"></p>
+                <div id="space-ready" hidden>
+                    <div class="space-stage">
+                        <canvas id="space-canvas" tabindex="0" aria-label="室内示意模型，方向键调视角，加减键缩放，Home 复位"></canvas>
+                        <span class="space-stamp">3D 示意</span>
+                        <div class="space-zoom">
+                            <button id="space-minus" aria-label="缩小室内模型">−</button>
+                            <button id="space-plus" aria-label="放大室内模型">＋</button>
+                            <button id="space-reset">复位</button>
+                        </div>
+                    </div>
+                    <div id="space-path" hidden>
+                        <span>门口</span>
+                        <input id="space-walk" type="range" min="0" max="100" aria-label="沿过道从房门移动到阳台">
+                        <span>阳台</span>
+                        <button id="space-turn">转身</button>
+                    </div>
+                    <div class="space-controls">
+                        <div id="space-angles" role="group" aria-label="选择模型视角">
+                            <button data-angle="orbit">立体</button>
+                            <button data-angle="plan">俯视</button>
+                            <button data-angle="inside" hidden>走进去</button>
+                            <button data-angle="photo">实拍角度</button>
+                        </div>
+                        <button id="space-cut" hidden>隐藏上铺</button>
+                    </div>
+                </div>
+            </div>
+            <div id="space-ref" hidden>
+                <a id="space-original" target="_blank" rel="noopener noreferrer">
+                    <img id="space-photo" alt="">
+                    <span class="space-stamp">实拍原图 ↗</span>
+                </a>
+                <p id="space-missing" hidden>实拍暂不可用</p>
+            </div>
+        </div>
+        <div class="space-foot">
+            <span id="space-caption" aria-live="polite"></span>
+            <a id="space-detail"></a>
+        </div>
+    </dialog>
 </body>
 </html>

@@ -1,3 +1,4 @@
+import { interiorViewer } from './campus-interiors.js';
 import { sites } from './campus-data.js';
 import { buildModel } from './campus-model.js';
 import { camera, createRenderer } from './campus-renderer.js';
@@ -11,6 +12,56 @@ let site, key, selected, geometry, markers, pending, showPlanBlocks;
 const clamp = (n,min,max) => Math.min(max,Math.max(min,n));
 const nameOf = id => site.places[id]?.title || id + ' 号楼';
 const pointers = new Map();
+const hasInterior = place => !!(place?.room || place?.activities);
+const dialog=byId('interior');
+const portable=!!byId('pocket-interiors');
+
+function setInteriorURL(number) {
+    if (portable) return;
+    const url=new URL(location.href);
+    if (number) url.searchParams.set('interior',number);
+    else url.searchParams.delete('interior');
+    if (url.href!==location.href) history.replaceState(history.state,'',url);
+}
+const interior=interiorViewer(dialog,setInteriorURL,()=>{
+    interior.close();
+    if (history.state?.fromCampus) history.back();
+    else setInteriorURL(0);
+});
+
+function showInterior(number=1) {
+    const place=site.places[selected];
+    if (!hasInterior(place)) { setInteriorURL(0); return; }
+    const title=place.unlocated ? place.short : nameOf(selected);
+    interior.open(site.name.slice(0,2)+' · '+title,place,number);
+}
+
+// Only explicit clicks enter a building. Existing map links, including the
+// return link in the housing guide, still show its location from outside.
+function visit(id,fromList=false) {
+    if (id!==selected || !hasInterior(site.places[id])) selectPlace(id,fromList);
+    if (!hasInterior(site.places[selected])) {
+        if (fromList) showModel();
+        return;
+    }
+    if (!portable) {
+        const url=new URL(location.href);
+        url.searchParams.set('interior','1');
+        history.pushState({fromCampus:true},'',url);
+    }
+    showInterior();
+}
+window.addEventListener('popstate',()=>{
+    const query=new URLSearchParams(location.search);
+    if (!query.has('interior')) {
+        if (dialog.open) interior.close();
+        return;
+    }
+    const campus=query.get('campus')==='fenglin'?'fenglin':'lingang';
+    const id=Number(query.get('place'));
+    if (key!==campus || id!==selected) showSite(campus,id,query.get('view')==='plan');
+    showInterior(Number(query.get('interior')));
+});
 
 function linkList(target, items) {
     byId(target).replaceChildren(...items.map(([text, href]) => {
@@ -27,7 +78,7 @@ function linkList(target, items) {
 
 function updateURL() {
     // File URLs cannot change their query via replaceState in all browsers.
-    if (location.protocol === 'file:') return;
+    if (portable || location.protocol === 'file:') return;
     const url = new URL(location.href);
     if (view.target) url.searchParams.set('focus','1');
     else url.searchParams.delete('focus');
@@ -93,15 +144,21 @@ function selectPlace(id, recenter = false) {
         byId('focus').textContent='拉近看';
     }
     // An explicit selection always takes priority over the overview shortcut.
-    const dormId = selected || site.featuredDorm;
-    const dorm = site.places[dormId];
+    const entryId = selected || site.featuredDorm;
+    const building = site.places[entryId];
     const entry = byId('room-entry');
-    byId('dorm').href = 'accommodation.html#' + (dorm?.room || (key === 'lingang' ? 'outside-g' : 'inside-a'));
-    entry.hidden = !dorm?.room;
-    if (dorm?.room) {
-        entry.href = 'accommodation.html?room=' + dorm.room;
-        byId('room-building').textContent = dorm.unlocated ? dorm.short : nameOf(dormId);
+    byId('dorm').href = 'accommodation.html#' + (building?.room || (key === 'lingang' ? 'outside-g' : 'inside-a'));
+    entry.hidden = !hasInterior(building);
+    if (!entry.hidden) {
+        entry.href = 'campus.html?campus='+key+'&place='+entryId+'&interior=1';
+        byId('room-building').textContent = building.unlocated ? building.short : nameOf(entryId);
+        entry.onclick = event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            visit(entryId);
+        };
     } else {
+        entry.onclick=null;
         entry.removeAttribute('href');
     }
     byId('places').classList.toggle('has-selection', !!selected);
@@ -154,7 +211,12 @@ function showSite(nextKey, initial = 0, plan = false) {
             const button = document.createElement('button');
             button.textContent = key==='lingang' && !place.title && !title.includes('号楼') ? id+' · '+title : title;
             button.dataset.id = id;
-            button.onclick = () => { selectPlace(id,true); showModel(); };
+            if (hasInterior(place)) {
+                button.className='indoor';
+                button.setAttribute('aria-haspopup','dialog');
+                button.title='查看'+title+'的实拍与 3D';
+            }
+            button.onclick = () => visit(id,true);
             byId(place.point ? 'landmarks' : 'picks').append(button);
         }
         if (place?.unlocated) continue;
@@ -163,9 +225,17 @@ function showSite(nextKey, initial = 0, plan = false) {
         const el = document.createElement('span');
         el.title = title;
         el.className = place?.point ? 'pin landmark' : 'pin';
-        el.onclick = () => selectPlace(id);
+        el.dataset.id=id;
+        if (hasInterior(place)) {
+            el.title=title+' · 看室内实拍与 3D';
+            el.classList.add('indoor');
+            el.append(document.createElement('i'));
+        }
+        const text=document.createTextNode('');
+        el.append(text);
+        el.onclick = () => visit(id);
         byId('labels').append(el);
-        markers.push({id,el,x,y,z,place});
+        markers.push({id,el,text,x,y,z,place});
     }
     for (const [title,x,y] of site.roads) {
         const el = document.createElement('span');
@@ -182,7 +252,7 @@ function drawLabels(cam) {
     const tiny = cam.width < 540;
     const used = [];
     const diningId = key==='lingang' ? 2 : 7;
-    const priority = m=> m.id===selected ? 6 : m.id===90 ? 5 : m.id===diningId ? 4 :
+    const priority = m=> m.id===selected ? 7 : hasInterior(m.place) ? 6 : m.id===90 ? 5 : m.id===diningId ? 4 :
         m.place?.point || m.id===null ? 2 : m.place ? 3 : 1;
     const ordered = [...markers].sort((a,b)=>priority(b)-priority(a));
     for (const m of ordered) {
@@ -195,13 +265,13 @@ function drawLabels(cam) {
             const short = place?.short || String(id);
             const showNumber = place && !place.title && !short.includes('号楼') && (!tiny || active || (key==='lingang' && id<=4));
             const name = showNumber ? id+' · '+short : active && !place ? nameOf(id) : short;
-            if(el.textContent!==name) el.textContent=name;
+            if(m.text.data!==name) m.text.data=name;
             el.classList.toggle('active',active);
             el.classList.toggle('number',number);
         }
         const [px,py]=cam.screen(m.x,m.y,m.z);
         const y=py-(id && !number ? 23:0);
-        const w=(tiny?11:13)*el.textContent.replace(/[0-9 ·]{2}/g,'x').length+(number?8:tiny?13:20);
+        const w=(tiny?11:13)*el.textContent.replace(/[0-9 ·]{2}/g,'x').length+(number?8:tiny?13:20)+(hasInterior(place)?(tiny?15:18):0);
         const h=number?18:tiny?23:27;
         const box=[px-w/2,y-h/2,px+w/2,y+h/2];
         const overlap=used.some(([a,b,c,d])=> box[0]<c+3 && box[2]>a-3 && box[1]<d+3 && box[3]>b-3);
@@ -269,7 +339,7 @@ byId('toggle').onclick=()=>{
     requestDraw();
 };
 byId('reset').onclick=()=>{ reset(); selectPlace(0); };
-byId('buildings').onchange=e=>{ selectPlace(Number(e.target.value),true); showModel(); };
+byId('buildings').onchange=e=>visit(Number(e.target.value),true);
 document.querySelectorAll('[data-site]').forEach(btn=>btn.onclick=()=>showSite(btn.dataset.site));
 canvas.addEventListener('wheel',e=>{
     if(e.ctrlKey || e.metaKey) return;
@@ -291,10 +361,11 @@ canvas.addEventListener('keydown',e=>{
     if (Object.hasOwn(actions,e.key)) { e.preventDefault();actions[e.key](); }
 });
 
-let tap;
+let tap,hit;
 canvas.addEventListener('pointerdown',e=>{
     if (e.button!==0 || pointers.size>=2) return;
     if (e.pointerType === 'mouse') canvas.focus({preventScroll:true});
+    hit=null;
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId,[e.clientX,e.clientY]);
     tap=pointers.size===1 ? [e.clientX,e.clientY] : null;
@@ -314,12 +385,19 @@ canvas.addEventListener('pointermove',e=>{
 });
 canvas.addEventListener('pointerup',e=>{
     if(!pointers.delete(e.pointerId)) return;
-    if(tap) selectPlace(renderer.pick(e.clientX,e.clientY));
+    // A touch also synthesizes a click. Opening on pointerup would send
+    // that click to the new dialog (including its backdrop or a control).
+    hit=tap ? renderer.pick(e.clientX,e.clientY) : null;
     tap=null;
+});
+canvas.addEventListener('click',()=>{
+    if (hit!=null) visit(hit);
+    hit=null;
 });
 canvas.addEventListener('lostpointercapture',e=>{pointers.delete(e.pointerId);tap=null;});
 canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
 canvas.addEventListener('webglcontextrestored',()=>{renderer=createRenderer(canvas);requestDraw();});
 showSite(params.get('campus')==='fenglin'?'fenglin':'lingang',Number(params.get('place')),params.get('view')==='plan');
 if (params.get('focus')==='1' && selected && !byId('focus').hidden) focusPlace(true);
+if (params.has('interior')) showInterior(Number(params.get('interior')));
 new ResizeObserver(requestDraw).observe(canvas);

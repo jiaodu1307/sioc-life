@@ -110,6 +110,7 @@ export function frame(room,view,width,height) {
             case 'shut': return !view.open;
             case 'upper': return !view.cut;
             case 'left': return photo || (!plan && s<.06);
+            case 'mirror':return !photo && !plan && s>-.06;
             case 'right':return photo || (!plan && s>-.06);
             case 'back': return photo || (!plan && c>-.06);
             case 'front':return photo ? eye[1]>.04 : !plan && c<-.06;

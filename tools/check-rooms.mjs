@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync, statSync} from 'node:fs';
 import {sites} from '../assets/js/campus-data.js';
+import {activities} from '../assets/js/room-activities.js';
+import {interiorPhotos,preview} from '../assets/js/room-photos.js';
 import {rooms} from '../assets/js/room-layouts.js';
 import {buildRoom, frame} from '../assets/js/room-mesh.js';
 import {software} from '../assets/js/room-software.js';
@@ -41,7 +43,7 @@ for (const {id, images, coverPhoto=1} of entries) {
     assert(images.length, id + ' 缺少实拍');
     assert(Number.isInteger(coverPhoto) && images[coverPhoto-1], id + ' 封面照片不存在');
     for (const url of images) {
-        const thumb = url.replace(/\/images\/(?:宿舍|dorms)\//, '/images/thumbs/宿舍/').replace(/\.jpe?g$/i, '.webp');
+        const thumb = preview(url);
         for (const path of [url, thumb]) {
             const file = statSync(new URL(path, page));
             assert(file.isFile() && file.size, id + ' 文件无效 ' + path);
@@ -83,6 +85,31 @@ for (const site of Object.values(sites)) {
         if (place.room) assert(rooms[place.room], '地图入口缺少房间模型 ' + place.room);
     }
 }
+// Campus imagery must belong to the selected building, including in the
+// standalone guide. In particular Lingang 4 is not the Fenglin residence.
+assert.deepEqual(interiorPhotos(sites.lingang.places[3],entries).map(x=>x.photo),[4,5,6]);
+assert.equal(sites.lingang.places[4].room,undefined);
+assert.equal(sites.fenglin.places[4].unlocated,true);
+assert.equal(sites.fenglin.places[6].room,'inside-c');
+assert.equal(sites.fenglin.places[8].room,'inside-a');
+const centers=interiorPhotos(sites.lingang.places[2],entries);
+assert.deepEqual(centers.map(x=>x.label),['乒乓球馆','羽毛球馆','镜面活动室']);
+assert.equal(new Set(centers.map(x=>x.photo)).size,activities.length);
+for (const {url,photo,label} of centers) {
+    const scene=activities.find(room=>room.photo===photo);
+    assert.equal(scene?.title,label);
+    for (const ref of [url,preview(url)]) assert(statSync(new URL(ref,page)).size,ref);
+    const shape=buildRoom(scene);
+    assert(shape.buffer.length && shape.buffer.length%30===0 && shape.buffer.every(Number.isFinite),label);
+    const photoPixels=render(shape,'photo');
+    assert.notDeepEqual(render(shape,'orbit'),photoPixels,label);
+    assert.notDeepEqual(render(shape,'plan'),photoPixels,label);
+    if (label==='镜面活动室') {
+        assert(shape.layers.some(layer=>layer.key==='mirror'));
+        assert.notDeepEqual(render(shape,'photo',false,{yaw:.35}),photoPixels);
+    }
+}
+console.log('已核对园区内景和 %d 个活动场馆的实拍、立体与俯视渲染。',centers.length);
 const bedroom = rooms[dorm].find(r => r.walk);
 assert(bedroom, '临港缺少整间模型');
 assert.deepEqual([bedroom, ...bedroom.views].map(r => r.photo), [4, 5, 6]);
