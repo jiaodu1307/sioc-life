@@ -48,7 +48,7 @@ function pack(name) {
 }
 pack('campus');
 const script=parts.join('\n');
-const styles = ['common','campus','campus-interiors'].map(name=>read('assets/css/'+name+'.css')).join('\n');
+const styles = ['common','campus','campus-interiors','view-tools'].map(name=>read('assets/css/'+name+'.css')).join('\n');
 if (/url\(|@import/i.test(styles)) throw Error('Inline all CSS dependencies before building.');
 const travel = read('life/transportation.html');
 const directions = travel.match(/<div class="campuses">[\s\S]*?(?=\s*<nav class="references")/)[0]
@@ -69,7 +69,7 @@ let html = read('life/campus.html')
     .replace('← 返回首页','指南首页 ↗')
     .replace('<h1>双园区 3D 导览</h1>','<h1>双园区离线导览</h1>')
     .replace(/<a class="travel".*?<\/a>/,'<span class="travel">离线版</span>')
-    .replace(/<button type="button" class="copy".*?<\/button>/,'')
+    .replace(/<button type="button" class="copy".*?<\/button>/g,'')
     .replace(/<div class="pocket-link">[\s\S]*?<\/a>\s*<\/div>/,'')
     .replace('<div class="viewer">', () => routes+'\n        <div class="viewer">')
     .replace('</body>', () => '<script type="application/json" id="pocket-interiors">'+embedded+'</script>\n<script type="module">\n'+script+'\n</script>\n</body>')+'\n';

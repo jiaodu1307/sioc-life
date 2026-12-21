@@ -64,7 +64,10 @@ function renderAccommodation(data) {
             if (lingang && item.id === 'outside-g') {
                 const map=element('a','building-link','园区 3D · 3 号楼 →');
                 map.href='campus.html?campus=lingang&place=3&focus=1';
-                intro.append(map);
+                const zone=element('a','building-link','临港专区 →');
+                zone.href='lingang.html#dorm';
+                jump.textContent='3 号楼 · 楼层与入住';
+                intro.append(map,zone);
                 lingang.append(card);
             } else grid.append(card);
             if(item.id==='outside-g') details.children[0].after(panel);
@@ -72,11 +75,6 @@ function renderAccommodation(data) {
         }
     }
     document.querySelector('main .comments-section').before(details);
-    const sample = roomData.find(item=>item.id==='outside-g') || roomData[0];
-    const tour = roomButton(sample,()=>(sample.coverPhoto || 1)-1);
-    tour.textContent='临港 · 3D 看整间';
-    tour.setAttribute('aria-label', '进入临港 3 号楼 3D 看整间');
-    document.querySelector('.room-start')?.append(tour);
     // Re-open a collapsed room for both bookmarked and repeated in-page links.
     function openPanel() {
         const panel=document.getElementById(location.hash.slice(1));
@@ -89,12 +87,18 @@ function renderAccommodation(data) {
         if(link && link.hash===location.hash) openPanel();
     });
     openPanel();
-    const params=new URLSearchParams(location.search);
-    const requested=roomData.find(item=>item.id===params.get('room'));
-    if (requested) {
+    function syncViewer() {
+        const params=new URLSearchParams(location.search);
+        const requested=roomData.find(item=>item.id===params.get('room'));
+        if (!requested) {
+            if (roomDialog?.open) roomDialog.close();
+            return;
+        }
         if (canView) openRoom(requested,Number(params.get('photo'))-1,params.get('view'));
         else { location.hash=requested.id; openPanel(); }
     }
+    window.addEventListener('popstate',syncViewer);
+    syncViewer();
 }
 
 // Keep the selected photo when jumping from a card to its details. Each view
@@ -108,7 +112,7 @@ function roomGalleries({ id, name, images, coverPhoto = 1 }) {
         const original = images[current];
         const preview = original.replace(/\/images\/(?:宿舍|dorms)\//, '/images/thumbs/宿舍/')
             .replace(/\.jpe?g$/i, '.webp');
-        for (const { photo, img, dots, unavailable, detail } of views) {
+        for (const { photo, img, count, unavailable, detail } of views) {
             photo.href = detail ? original : '#' + id;
             photo.hidden = false;
             unavailable.hidden = true;
@@ -122,10 +126,7 @@ function roomGalleries({ id, name, images, coverPhoto = 1 }) {
                 }
             };
             img.src = preview;
-            dots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === current);
-                dot.setAttribute('aria-pressed', i === current);
-            });
+            if (count) count.textContent=(current+1)+' / '+images.length;
         }
     }
 
@@ -147,25 +148,29 @@ function roomGalleries({ id, name, images, coverPhoto = 1 }) {
         const unavailable = element('div', 'no-image-placeholder', '这张照片暂时无法显示');
         gallery.append(photo, unavailable);
 
-        const dots = [];
-        if (images.length > 1) {
+        let count;
+        if (images.length > 1 && !detail) {
+            gallery.append(element('span','photo-count',images.length+' 张实拍'));
+        }
+        if (images.length > 1 && detail) {
             const nav = element('div', 'gallery-nav');
             nav.setAttribute('role', 'group');
             nav.setAttribute('aria-label', name + '照片');
-            images.forEach((_, i) => {
-                const dot = element('button', 'gallery-dot');
-                dot.type = 'button';
-                dot.setAttribute('aria-label', '第 ' + (i + 1) + ' 张照片');
-                dot.onclick = () => show(i);
-                dots.push(dot);
-                nav.append(dot);
-            });
+            count=element('span','gallery-count');
+            count.setAttribute('aria-live','polite');
+            function step(label,sign,delta) {
+                const button=element('button','gallery-step',sign);
+                button.type='button';
+                button.setAttribute('aria-label',label);
+                button.onclick=()=>show(current+delta);
+                return button;
+            }
+            nav.append(step('上一张','‹',-1),count,step('下一张','›',1));
             gallery.append(nav);
             gallery.addEventListener('keydown', event => {
                 if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
                 event.preventDefault();
                 show(current + (event.key === 'ArrowLeft' ? -1 : 1));
-                if (nav.contains(event.target)) dots[current].focus({ preventScroll: true });
             });
 
             let start;
@@ -182,7 +187,7 @@ function roomGalleries({ id, name, images, coverPhoto = 1 }) {
                 show(current + (dx < 0 ? 1 : -1));
             });
         }
-        return { gallery, photo, img, dots, unavailable, detail };
+        return { gallery, photo, img, count, unavailable, detail };
     }
 
     if (images.length) show(coverPhoto - 1);
@@ -194,7 +199,6 @@ function roomGalleries({ id, name, images, coverPhoto = 1 }) {
 const roomDialog = document.getElementById('room-view');
 const roomProgress = document.getElementById('room-progress');
 const canView = !!roomDialog?.showModal && 'ResizeObserver' in window;
-if (!canView) document.querySelector('.dorm-lead')?.setAttribute('hidden','');
 let viewer, roomData, lastOpen, generation=0;
 function roomButton(item, getPhoto, mode) {
     const button = element('button', 'view-room', '3D 看房');
@@ -202,7 +206,15 @@ function roomButton(item, getPhoto, mode) {
     button.setAttribute('aria-label', item.shortName+' 3D 看房');
     button.setAttribute('aria-haspopup','dialog');
     button.hidden=!canView;
-    button.onclick=()=>openRoom(item,getPhoto(),mode);
+    button.onclick=()=>{
+        // One history step per visit. Changing the camera updates that step.
+        const photo=getPhoto();
+        const link=new URL(location.href);
+        link.searchParams.set('room',item.id);
+        link.searchParams.set('photo',photo+1);
+        history.pushState({fromGuide:true},'',link);
+        openRoom(item,photo,mode);
+    };
     return button;
 }
 async function openRoom(item, photo, mode) {
@@ -233,14 +245,17 @@ roomDialog?.addEventListener('click',event=>{
     if(event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) roomDialog.close();
 });
 roomDialog?.addEventListener('close',()=>{
+    if (roomDialog.open) return;
     generation++;
     viewer?.close();
     const link=new URL(location.href);
-    if (link.searchParams.has('room')) {
+    if (link.searchParams.has('room') && history.state?.fromGuide) {
+        history.back();
+    } else if (link.searchParams.has('room')) {
         link.searchParams.delete('room');
         link.searchParams.delete('photo');
         link.searchParams.delete('view');
         history.replaceState(null,'',link);
     }
-    if (lastOpen && lastOpen!==document.body) lastOpen.focus({preventScroll:true});
+    if (lastOpen && lastOpen!==document.body && document.activeElement===document.body) lastOpen.focus({preventScroll:true});
 });

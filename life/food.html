@@ -24,6 +24,7 @@
     </header>
 
     <main class="container">
+        <!-- Keep direct links available until the restaurant cards have loaded. -->
         <section class="food-intro" aria-labelledby="intro-title">
             <h2 id="intro-title">食堂与交通</h2>
             <nav aria-label="食堂位置和就餐交通">
@@ -53,14 +54,15 @@
 
         <template id="lingang-meals">
             <div class="meal-info">
-                <p><a href="../assets/images/lingang/IMG_20261010_114128.jpg" target="_blank" rel="noopener">2026 年 10 月 10 日开餐告示 ↗</a></p>
                 <dl>
                     <div><dt>早餐</dt><dd>07:00–08:30</dd></div>
                     <div><dt>午餐</dt><dd>11:00–12:30</dd></div>
                     <div><dt>晚餐</dt><dd>17:00–18:30</dd></div>
                 </dl>
                 <details>
-                    <summary>菜单样例与自助咖啡价格</summary>
+                    <summary>开餐告示、菜单与咖啡价格</summary>
+                    <p><a href="../assets/images/lingang/IMG_20261010_114128.jpg" target="_blank" rel="noopener">2026 年 10 月 10 日开餐告示 ↗</a></p>
+                    <p><a href="lingang.html#food">临港专区的就餐说明 →</a></p>
                     <p><a href="../assets/images/lingang/IMG_20261118_115539.jpg" target="_blank" rel="noopener">2026 年 11 月 16–22 日午晚餐菜单 ↗</a></p>
                     <p>2026 年 10 月 30 日自助机标价，美式 7.80 元、拿铁 9.80 元。位置待确认。</p>
                 </details>
@@ -72,7 +74,10 @@
             <div class="food-grid"></div>
         </section>
         <section class="food-group" id="external-food" hidden>
-            <h2>园区周边</h2>
+            <div class="area-heading">
+                <h2>园区周边</h2>
+                <a href="transportation.html#blue-bay">蓝湾天地公交 →</a>
+            </div>
             <div class="food-grid"></div>
         </section>
         <section class="food-group" id="past-food" hidden>

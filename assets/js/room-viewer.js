@@ -33,23 +33,13 @@ export function roomViewer(dialog,data) {
             const active=(!whole || mode==='photo') && Number(button.dataset.photo)===room.photo;
             button.setAttribute('aria-pressed',String(active));
         });
-        for(const btn of get('angles').children) {
-            btn.hidden=btn.dataset.angle===(whole?'photo':'inside');
-            if(btn.dataset.angle==='orbit')btn.textContent=whole?'整间':'立体';
-        }
         const url=new URL(location.href);
         url.searchParams.set('room',item.id);
         if(whole && mode!=='photo')url.searchParams.delete('photo');
         else url.searchParams.set('photo',room.photo+1);
         if(mode==='orbit')url.searchParams.delete('view');
         else url.searchParams.set('view',mode);
-        if(location.href!==url.href)history.replaceState(null,'',url);
-        get('guide').textContent=({
-            orbit:whole?'拖动旋转，点照片看细节':'拖动旋转，双指缩放',
-            plan:whole?'上方是阳台，左下为房门':'拖动平移，双指缩放',
-            inside:'拖动环顾，滑条前后移动',
-            photo:'拖动环顾，复位回到照片角度'
-        })[mode];
+        if(location.href!==url.href)history.replaceState(history.state,'',url);
     }
 
     function choose(index,mode) {
@@ -103,15 +93,22 @@ export function roomViewer(dialog,data) {
             options.push(button);
         }
         get('photos').replaceChildren(...options);
+        get('photos').hidden=options.length<2;
         choose(photo,mode==='photo'||mode==='plan'||(combined && mode==='inside') ? mode : 'orbit');
         dialog.scrollTop=0;
     }
     get('detail').onclick=event=>{
         event.preventDefault();
+        // Replace the viewer entry with the requested details. Back should
+        // not restore a closed viewer with a stale room query.
+        const url=new URL(location.href);
+        for (const field of ['room','photo','view']) url.searchParams.delete(field);
+        url.hash=item.id;
+        history.replaceState(null,'',url);
         dialog.close();
         const panel=document.getElementById(item.id);
         panel.open=true;
-        location.hash=item.id;
+        panel.querySelector('summary').focus({preventScroll:true});
         panel.scrollIntoView();
     };
     list.onchange=()=>{

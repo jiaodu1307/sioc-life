@@ -1,27 +1,5 @@
 import { courseKeywords } from './course-index.js';
 
-const menuButton = document.querySelector('#menu-button');
-const nav = document.querySelector('#home-nav');
-const isMobile = matchMedia('(max-width: 920px)');
-function showMenu(open) {
-    menuButton.setAttribute('aria-expanded', String(open));
-}
-menuButton.hidden = false;
-menuButton.onclick = () => showMenu(menuButton.getAttribute('aria-expanded') !== 'true');
-isMobile.addEventListener('change', () => showMenu(false));
-nav.addEventListener('click', () => showMenu(false));
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
-        showMenu(false);
-        menuButton.focus();
-    }
-});
-function dismissMenu(event) {
-    if (!nav.contains(event.target) && !menuButton.contains(event.target)) showMenu(false);
-}
-document.addEventListener('pointerdown', dismissMenu);
-document.addEventListener('focusin', dismissMenu);
-
 // Canonicalise building numbers only in building names. Don't turn 7 号线 into a building.
 function normalize(value) {
     return value.normalize('NFKC').toLowerCase().replace(/[()·\s-]/g, '')
@@ -74,7 +52,7 @@ function normalize(value) {
         ['midterm', '中期考核', '中期清单 考核登记表 中期报告'],
         ['doctoral', '转博考核', '转博清单 升学 硕博连读'],
         ['graduation', '毕业与离所', '毕业清单 离所清单 论文 答辩 学位申请 送审'],
-        ['templates', '空白模板', '实验记录 笔记 下载'],
+        ['templates', '记录模板', '空白模板 实验记录模板 学业模板 笔记 下载'],
         ['notes', '研一课程笔记', '复习 模板'],
         ['seminar', '组会与 Seminar 文献报告', '汇报 PPT 模板'],
         ['data', '分子数据整理', '实验记录 机器学习 模板'],
@@ -183,6 +161,7 @@ function normalize(value) {
         results.sort((a, b) => score(b) - score(a) ||
             Number(!!a.site) - Number(!!b.site));
         matches.replaceChildren();
+        matches.scrollTop = 0;
         const campuses = new Set(results.map(item => item.site).filter(Boolean));
         if (campuses.size > 1 && byNumber) {
             const prompt = document.createElement('p');
@@ -207,7 +186,7 @@ function normalize(value) {
         matches.hidden = false;
     }
 
-    matches.addEventListener('click', close);
+    matches.addEventListener('click', event => { if (event.target.closest('a')) close(); });
     input.addEventListener('focus', loadIndex);
     input.addEventListener('click', showResults);
     input.addEventListener('input', () => { loadIndex(); showResults(); });
@@ -217,12 +196,18 @@ function normalize(value) {
         const ready = loadIndex();
         const submitted = input.value;
         showResults();
-        if (pending && (!matches.querySelector('a') || normalize(submitted).includes('号楼'))) {
-            await ready;
-            if (matches.hidden || input.value !== submitted || document.activeElement !== input) return;
-            showResults();
+        // A slow source can turn an apparent single match into several choices.
+        await ready;
+        if (matches.hidden || input.value !== submitted || document.activeElement !== input) return;
+        const links = matches.querySelectorAll('a');
+        if (links.length === 1 && !incomplete) {
+            links[0].click();
+        } else if (links.length > 1 && !matches.querySelector('#choose-campus')) {
+            const prompt = document.createElement('p');
+            prompt.textContent = '找到 ' + links.length + ' 项，请选择';
+            matches.prepend(prompt);
+            status.textContent = prompt.textContent;
         }
-        if (!matches.hidden && !matches.querySelector('#choose-campus')) matches.querySelector('a')?.click();
     });
     form.addEventListener('keydown', event => {
         if (event.isComposing) return;

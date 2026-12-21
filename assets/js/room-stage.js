@@ -1,3 +1,4 @@
+import {bindTools} from './view-tools.js';
 import {buildRoom} from './room-mesh.js';
 import {renderer} from './room-renderer.js';
 
@@ -6,6 +7,7 @@ const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
 // Shared by the housing guide and the in-map viewer. One canvas and a single
 // set of pointer handlers per dialog, including the software fallback.
 export function roomStage(dialog,get,onMode) {
+    const closeTools=bindTools(get('tools'));
     let canvas=get('canvas');
     const stage=canvas.parentElement;
     const view={};
@@ -84,10 +86,15 @@ export function roomStage(dialog,get,onMode) {
         ready.classList.toggle('whole',whole);
         get('path').hidden=mode!=='inside';
         get('cut').hidden=!room.upper || mode==='inside';
-        for (const button of get('angles').children) {
-            button.setAttribute('aria-pressed',String(button.dataset.angle===mode));
-            if (button.dataset.angle==='inside') button.hidden=!whole;
-        }
+        // Only offer the next useful action. The same button takes the
+        // visitor back to the overview from every alternate viewpoint.
+        const primary=get('primary');
+        primary.dataset.angle=orbit ? (whole?'inside':'photo') : 'orbit';
+        primary.textContent=orbit ? (whole?'走进去':'实拍角度') : (whole?'看整间':'看全景');
+        get('photo-angle').hidden=!whole || mode==='photo';
+        get('angles').querySelector('button[data-angle="plan"]').hidden=mode==='plan';
+        get('guide').textContent=orbit?'拖动旋转':mode==='plan'?'拖动平移':'拖动环顾';
+        closeTools();
         onMode(room,mode);
     }
 

@@ -48,7 +48,7 @@ python -m http.server
 - 在 `assets/data/courses.json` 中编辑 `compulsory` 或 `elective`。同一门课程的多个文件放进同一个 `resources` 数组。条目使用 `text` 和 `link`，网盘链接另加 `"isExternal": true`。没有公开资料时留空数组，勿填 `#`。简称可填在课程的 `aliases` 数组中。
 - Git LFS 保存的大文件在 Pages 上可能只返回百余字节的指针。当前物理有机化学（A）使用 GitHub 的原始媒体链接。更换文件后请核对实际下载大小和文件类型。
 - 空白 Markdown 模板放在 `study/templates/`，在 `study/resources.html` 中增加带 `download` 的链接。保留仓库根目录 `.nojekyll`，让 GitHub Pages 按原文件提供下载。
-- 首页搜索时读取课程、餐饮、宿舍 JSON 和园区模型数据。首页与课程页共用 `assets/js/course-index.js` 中的课程关键词与格式。新增学业主题时，在 `assets/js/index.js` 中补上关键词和锚点。清单勾选状态按复选框的 ID 保存，改文字时尽量保留原 ID。
+- 首页搜索时读取课程、餐饮、宿舍 JSON 和园区模型数据。索引完整且仅有一条匹配时回车直达，匹配多项时可用方向键选择。首页与课程页共用 `assets/js/course-index.js` 中的课程关键词与格式。新增学业主题时，在 `assets/js/index.js` 中补上关键词和锚点。清单勾选状态按复选框的 ID 保存，改文字时尽量保留原 ID。
 - 只提交可公开分享的内容。优先链接研究生部的表格和当期通知。请勿提交未获授权的课件、试题、软件、填好的表格、实验数据、私人路径或联系方式。
 
 ### 宿舍模型与实拍
@@ -117,7 +117,8 @@ python -m http.server
 - `assets/js/campus-data.js` 保存两套园区数据。每栋楼的 `blocks` 参数依次为编号、平面横纵坐标、宽、深、示意层数和外观样式。同一编号可以有多个楼体。编号只在本园区内有效，未确认楼号的建筑可通过 `title` 指定显示名。
 - `places` 保存地点说明和参考链接，`sources` 保存园区资料来源。临港参考现场导览牌，枫林参考所方照片、中科院会议手册、卫星图及 [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright) 的街区数据。枫林模型的局部横轴沿零陵路指向枫林路，俯视时按约 22° 的夹角校正北向。补全楼位和用途时请一并更新依据，避免将规划状态写成已开放。
 - `campus-model.js` 生成几何模型，`campus-fenglin.js` 和 `campus-lingang.js` 分别绘制两园区可辨认的外墙和门牌，`campus-renderer.js` 实现 WebGL 和无 WebGL 时的绘制，`campus.js` 处理交互和分享链接。无需安装 3D 库或构建工具。首页按楼号和地点名称自动生成索引。遇到两个园区共用的楼号会提示选择园区。使用 `title` 的地点只按名称索引，避免把内部编号当作楼号。
-- 在园区页点击楼体、标注或地点按钮，会打开该楼的室内对照窗。临港 2 号楼的 `activities` 保存乒乓球馆、羽毛球馆和二层镜面活动室，模型见 `room-activities.js` 与 `room-badminton.js`。临港 3 号楼、枫林 6 号楼和所公寓沿用住宿数据。枫林 4 号楼仅在列表中提供待核实的入口。
+- 园区默认标注主要地点。点带方块的绿色楼标或对应楼体，可对照实拍和模型。也可通过“找楼栋或地点”选择。旋转、缩放、俯视、标注和分享在“地图工具”中。进入楼内后，辅助操作收在“更多工具”里。
+- 临港 2 号楼的 `activities` 保存乒乓球馆、羽毛球馆和二层镜面活动室，模型见 `room-activities.js` 与 `room-badminton.js`。临港 3 号楼、枫林 6 号楼和所公寓沿用住宿数据。枫林 4 号楼仅在列表中提供待核实的入口。
 - 例如 [临港 2 号楼舞蹈房](life/campus.html?campus=lingang&place=2&interior=3) 中，`interior` 从 1 开始，指该楼选项在页面中的顺序。省略此参数时只定位楼栋。在线版按需加载模型，`room-stage.js` 负责两处看房页面共用的拖动、缩放、视角和漫游操作。
 - 启动本地 HTTP 服务后可打开 `life/campus.html?campus=lingang&place=2` 和 `life/campus.html?campus=fenglin&place=7` 检查楼栋高亮、标注、俯视和关联链接。
 - 枫林的 `context` 是不参与点选的灰色楼体。已知用途但无法定位的地点只加入 `places` 并设置 `unlocated: true`，核实后再补楼体。用 `life/campus.html?campus=fenglin&view=plan` 可分享正北朝上的俯视图。两园区均可用“复制链接”分享园区、选中楼栋、俯视或近景模式。

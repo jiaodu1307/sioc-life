@@ -15,7 +15,7 @@ const diningPhoto = photo('121416','1130');
 export const sites = {
     lingang: {
         name:'临港园区', address:'奉贤区平峰路 90 号', gate:0, size:[302,330],
-        yaw:.32, pitch:.92, featuredDorm:3,
+        yaw:.32, pitch:.92,
         // Only draw the four plan footprints when looking up one of them.
         planOnly:[22,23,24,25],
         summary:'浅灰楼体仅示意楼位。选 22–25 号楼查看 3 月图示。',
@@ -66,7 +66,7 @@ export const sites = {
             3:{name:'宿舍楼',short:'宿舍',room:'outside-g',aliases:['学生宿舍','住宿','公寓','研究生宿舍','寝室'],focus:[.35,.63,3.5],text:'食堂北侧带阳台的红楼，现为住宿楼。入住以分配通知为准。',links:[['楼层安排与实拍','accommodation.html#outside-g'],['楼外实拍',diningPhoto]]},
             4:{name:'宿舍楼 · 开放待确认',short:'4 号楼',aliases:['宿舍','宿舍楼'],focus:[.51,.96,3.5],text:'室外球场旁，红框灰窗。2026 年 12 月同学反馈，目前住在 3 号楼。',links:[['4 号楼实拍',outdoorPhoto],['3 号楼住宿指南','accommodation.html#outside-g'],['室外运动','lingang.html#sports']]},
             5:{name:'关键技术攻关平台',short:'科研楼',text:'园区东南角，靠近平峰路和正博路。来访请核对楼号。',links:[['建设方介绍',construction],['查看导览牌',photo('120916')]]},
-            11:{name:'平峰路一侧的中轴位置',short:'中轴',text:'在 12、13 号楼南侧。仅标示导览牌上的位置，建设情况待核实。',links:[['查看导览牌',photo('120916')]]}
+            11:{name:'平峰路一侧的中轴位置',short:'中轴',secondary:true,text:'在 12、13 号楼南侧。仅标示导览牌上的位置，建设情况待核实。',links:[['查看导览牌',photo('120916')]]}
         }
     },
     fenglin: {

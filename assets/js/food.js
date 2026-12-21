@@ -14,6 +14,11 @@ function foodGallery(name, images) {
     function show(i) {
         index = (i + images.length) % images.length;
         const original = images[index];
+        if (images.length > 1) {
+            const next = media.querySelector('.nav-next');
+            next.textContent = `${index + 1} / ${images.length} ›`;
+            next.setAttribute('aria-label', `下一张，当前第 ${index + 1} 张，共 ${images.length} 张`);
+        }
         main.alt = `${name}，第 ${index + 1} 张`;
         photo.href = original;
         photo.setAttribute('aria-label', `查看${name}原图，第 ${index + 1} 张（新标签页）`);
@@ -32,11 +37,18 @@ function foodGallery(name, images) {
     }
 
     if (images.length > 1) {
-        media.insertAdjacentHTML('beforeend', `
-            <button class="media-nav nav-prev" type="button" aria-label="上一张">‹</button>
-            <button class="media-nav nav-next" type="button" aria-label="下一张">›</button>`);
-        media.querySelector('.nav-prev').onclick = () => show(index - 1);
-        media.querySelector('.nav-next').onclick = () => show(index + 1);
+        // With only two pictures, previous and next lead to the same image.
+        function control(direction, label, step) {
+            const button = document.createElement('button');
+            button.className = 'media-nav nav-' + direction;
+            button.type = 'button';
+            button.setAttribute('aria-label', label);
+            button.textContent = '‹';
+            button.onclick = () => show(index + step);
+            media.append(button);
+        }
+        if (images.length > 2) control('prev', '上一张', -1);
+        control('next', '下一张', 1);
         media.onkeydown = event => {
             if (event.key === 'ArrowLeft') show(index - 1);
             if (event.key === 'ArrowRight') show(index + 1);
@@ -85,7 +97,7 @@ function addFood(item) {
         </div>`;
     const content = card.querySelector('.food-card__content');
     const campusName = campusNames[item.campus];
-    for (const tag of [campusName, ...item.tags]) {
+    for (const tag of [campusName, item.tags.join(' · ')]) {
         const label = document.createElement('span');
         label.textContent = tag;
         content.querySelector('.food-card__tags').append(label);
@@ -108,7 +120,7 @@ function addFood(item) {
     if (item.place) {
         const guide = document.createElement('a');
         guide.href = 'campus.html?campus=' + item.campus + '&place=' + item.place;
-        guide.textContent = '3D 示意 →';
+        guide.textContent = '查看 ' + item.place + ' 号楼位置 →';
         links.append(guide);
     } else {
         const map = new URL('https://uri.amap.com/search');
@@ -124,7 +136,11 @@ function addFood(item) {
     const group = item.historical ? 'past-food' : item.category === '所内' ? 'internal-food' : 'external-food';
     document.getElementById(group).querySelector('.food-grid').append(card);
     const text = [campusName, item.category, item.name, item.address, item.mapQuery, item.shortReview, ...item.tags];
-    if (detail) text.push(detail.textContent);
+    if (group === 'external-food' && item.campus === 'lingang' && text.join('').includes('蓝湾天地')) {
+        card.classList.add('lingang-nearby');
+        text.push('蓝湾天地公交');
+    }
+    if (detail) text.push(detail.textContent, campusName + '开餐时间', campusName + '食堂时间');
     if (item.category === '所内' && item.name.includes('食堂')) text.push(campusName + '食堂');
     cards.push({ card, campus: item.campus, name: normalize(item.name), text: normalize(text.join('|')) });
 }
@@ -143,7 +159,7 @@ function updateFood() {
     }
     groups.forEach(group => { group.hidden = !group.querySelector('.food-card:not([hidden])'); });
     filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.campus === campus));
-    reset.hidden = !query && campus === 'all';
+    reset.hidden = !query;
     summary.textContent = count ? (campusNames[campus] || '两个园区') + ' · ' + count + ' 条推荐' :
         '没有匹配的地点，试试其他园区或更短的关键词。';
     const url = new URL(location.href);
@@ -177,6 +193,7 @@ async function loadFood() {
         updateFood();
         search.focus();
     });
+    document.querySelector('.food-intro').hidden = true;
     tools.hidden = false;
     updateFood();
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

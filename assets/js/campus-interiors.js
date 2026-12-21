@@ -1,15 +1,19 @@
 import {interiorPhotos,preview} from './room-photos.js';
 
-// On the website fetch the housing catalog only on the first dorm visit.
-// The standalone guide embeds just the mapped rooms and their WebP previews.
+// The guide and its tiles share one catalog. A failed request can be retried.
 const pocket=document.getElementById('pocket-interiors');
-let assets;
-async function accommodation() {
-    if (assets?.entries) return assets.entries;
-    const response=await fetch('../assets/data/accommodation.json');
-    if (!response.ok) throw Error('Housing catalog unavailable');
-    assets={entries:Object.values(await response.json()).flat()};
-    return assets.entries;
+const assets=pocket ? JSON.parse(pocket.textContent) : null;
+let catalog;
+function accommodation() {
+    if (assets) return assets.entries;
+    catalog??=fetch('../assets/data/accommodation.json')
+        .then(response=>{
+            if (!response.ok) throw Error('Housing catalog unavailable');
+            return response.json();
+        })
+        .then(data=>Object.values(data).flat())
+        .catch(error=>{catalog=null;throw error;});
+    return catalog;
 }
 
 export function interiorViewer(dialog,onChange,onExit) {
@@ -18,9 +22,7 @@ export function interiorViewer(dialog,onChange,onExit) {
     let generation=0,stage,models,photos,current;
     function updateMode(room,mode) {
         const item=photos[current];
-        const label=item.floor || room.title;
-        const hint=mode==='inside'?'拖动环顾':mode==='plan'?'拖动平移':mode==='photo'?'拖动环顾':'拖动旋转';
-        get('caption').textContent=label+'　'+hint;
+        get('caption').textContent=item.floor || room.title;
     }
     function draw(mode) {
         if (!models) return;
@@ -60,6 +62,10 @@ export function interiorViewer(dialog,onChange,onExit) {
         models=null;
         get('title').textContent=title;
         get('choices').replaceChildren();
+        // Switch halls above the model. Dorm detail choices sit beside the
+        // photos they describe, not alongside the camera controls.
+        if (place.room) get('ref').after(get('choices'));
+        else dialog.querySelector('.space-bar').after(get('choices'));
         get('ready').hidden=get('ref').hidden=true;
         get('status').hidden=false;
         get('status').textContent='正在加载室内模型…';
@@ -69,7 +75,6 @@ export function interiorViewer(dialog,onChange,onExit) {
         if (!dialog.open) dialog.showModal();
         dialog.scrollTop=0;
         try {
-            if (pocket) assets??=JSON.parse(pocket.textContent);
             let angle='orbit';
             const entries=place.room ? await accommodation() : [];
             if (ticket!==generation || !dialog.open) return;
@@ -117,5 +122,11 @@ export function interiorViewer(dialog,onChange,onExit) {
         const r=dialog.getBoundingClientRect();
         if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) onExit();
     };
-    return {open,close};
+    // Read the same public thumbnails used for the interior photos.
+    async function cover(place) {
+        const entries=place.room ? await accommodation() : [];
+        const [{url}]=interiorPhotos(place,entries);
+        return pocket ? assets.previews[url] : preview(url);
+    }
+    return {open,close,cover};
 }

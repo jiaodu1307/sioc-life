@@ -1,0 +1,47 @@
+/* Expand tools below the model so its response to each adjustment stays visible. */
+.tool-strip {
+    display:flex; flex-wrap:wrap; align-items:center; gap:9px;
+    color:#48635e; font-size:.89rem; min-width:0;
+}
+.tool-strip .gesture-hint, #hint { margin:0 auto 0 0; font-size:inherit; color:inherit; }
+:is(#room-view,#interior,.scene) .tool-strip .view-tools {
+    display:flex; align-items:center; justify-content:center; gap:.5em;
+    min-height:40px; padding:6px 13px; font-size:.88rem; font-weight:600;
+    border:1px solid #cbded7; background:white; color:#135d56; border-radius:11px;
+    cursor:pointer; white-space:nowrap;
+}
+.view-tools::after {
+    content:''; width:6px; height:6px; transform:translateY(-2px) rotate(225deg);
+    border-top:2px solid; border-left:2px solid;
+}
+.view-tools[aria-expanded=true]::after { transform:translateY(2px) rotate(45deg); }
+:is(#room-view,#interior,.scene) .tool-strip .view-tools:is([aria-expanded=true],:hover) { background:#e2f1ed; border-color:#8ab8ae; }
+.tool-panel:not([hidden]) {
+    flex:1 0 100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px;
+    padding-top:7px; border-top:1px solid #d5e5df;
+}
+:is(#room-view,#interior,.scene) .tool-panel button {
+    font:600 .88rem/1.4 var(--font-main); border:0; border-radius:9px;
+    padding:6px 8px; min-height:40px; color:#105b55; background:#eff6f3; cursor:pointer;
+}
+:is(#room-view,#interior,.scene) .tool-panel button:hover { background:#dbeee7; }
+.tool-panel button:disabled { opacity:.45; cursor:default; }
+:is(#room-view,#interior) .tool-strip .primary-view {
+    min-height:40px; padding:6px 17px; border:0; border-radius:11px;
+    font-size:.9rem; color:white; background:var(--primary-color); white-space:nowrap;
+}
+:is(#room-view,#interior) .tool-strip .primary-view:hover:not(:disabled) { background:#07554f; }
+@media(max-width:570px) {
+    :is(#room-view,#interior,.scene) .tool-panel button { font-size:.79rem; padding:5px 2px; }
+    .map-labels { font-size:.8rem; padding-left:4px; gap:5px; }
+    .map-labels select { padding-inline:3px; min-width:0; }
+
+    .tool-strip { font-size:.8rem; gap:6px; }
+    :is(#room-view,#interior,.scene) .tool-strip :is(.view-tools,.primary-view) { padding:6px 10px; font-size:.84rem; }
+}
+#map-tools-panel button { background:white; }
+#map-tools-panel button:hover { background:#d6ede5; }
+@media(max-width:355px) {
+    .tool-strip { font-size:.76rem; gap:4px; }
+    :is(#room-view,#interior,.scene) .tool-strip :is(.view-tools,.primary-view) { padding:6px 8px; font-size:.8rem; }
+}

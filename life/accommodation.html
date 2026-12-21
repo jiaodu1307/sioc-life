@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/accommodation.css">
     <link rel="stylesheet" href="../assets/css/comments.css">
+    <link rel="stylesheet" href="../assets/css/view-tools.css">
     <link rel="preload" as="fetch" href="../assets/data/accommodation.json" crossorigin>
 </head>
 <body>
@@ -24,20 +25,8 @@
     </header>
 
     <main class="container">
-        <div class="dorm-lead">
-            <div>
-                <h2>宿舍 3D</h2>
-                <p>拖动旋转，点照片看细节。</p>
-            </div>
-            <div class="room-start"></div>
-        </div>
-        <nav aria-label="按园区看住宿" class="dorm-nav">
-            <a href="#outside-g">临港楼层 ↓</a>
-            <a href="lingang.html#dorm">临港生活专区 →</a>
-            <a href="campus.html?campus=fenglin">枫林 3D 导览 →</a>
-        </nav>
         <section class="accommodation-section">
-            <h2 class="section-title">宿舍概览</h2>
+            <h2 class="section-title">临港园区住宿</h2>
             <div id="lingang-grid"></div>
             
             <div style="margin-bottom: 2rem;">
@@ -82,7 +71,6 @@
                 <select id="room-list" aria-label="切换宿舍"></select>
             </div>
             <div class="room-actions">
-                <button class="copy" type="button" data-copy="url" hidden>复制链接</button>
                 <button id="room-close" type="button" aria-label="关闭看房" autofocus>×</button>
             </div>
         </div>
@@ -90,12 +78,6 @@
         <div id="room-ready" hidden>
             <div class="room-title">
                 <div class="room-location"><h3 id="room-label"></h3><a id="room-campus" hidden></a></div>
-                <div role="group" id="room-angles" aria-label="选择视角">
-                    <button type="button" data-angle="orbit">立体</button>
-                    <button type="button" data-angle="plan">俯视</button>
-                    <button type="button" data-angle="inside" hidden>走进去</button>
-                    <button type="button" data-angle="photo">实拍视角</button>
-                </div>
             </div>
             <div class="room-pair">
                 <div class="room-model">
@@ -109,11 +91,19 @@
                         <span>阳台</span>
                         <button type="button" id="room-turn">转身</button>
                     </div>
-                    <div class="room-controls">
-                        <button id="room-cut" type="button" aria-pressed="false">隐藏上铺</button>
-                        <button id="room-minus" type="button" aria-label="缩小">−</button>
-                        <button id="room-plus" type="button" aria-label="放大">＋</button>
-                        <button id="room-reset" type="button">复位</button>
+                    <div id="room-angles" class="tool-strip" role="group" aria-label="室内视角">
+                        <span id="room-guide" class="gesture-hint">拖动旋转</span>
+                        <button type="button" class="primary-view" id="room-primary">走进去</button>
+                        <button type="button" class="view-tools" id="room-tools" aria-controls="room-tools-panel" aria-expanded="false">更多工具</button>
+                        <div class="tool-panel" id="room-tools-panel" hidden>
+                            <button type="button" id="room-minus">缩小</button>
+                            <button type="button" id="room-plus">放大</button>
+                            <button type="button" data-angle="plan" data-done>俯视</button>
+                            <button type="button" id="room-reset" data-done>视角复位</button>
+                            <button type="button" id="room-cut" data-done hidden>隐藏上铺</button>
+                            <button type="button" id="room-photo-angle" data-angle="photo" data-done hidden>实拍角度</button>
+                            <button type="button" class="copy" data-copy="url" hidden>复制链接</button>
+                        </div>
                     </div>
                 </div>
                 <div class="room-ref">
@@ -123,7 +113,6 @@
                     <div id="room-photos" role="group" aria-label="选择实拍视角"></div>
                 </div>
             </div>
-            <p class="room-instructions" id="room-guide"></p>
             <p class="room-note"><span id="room-note" aria-live="polite"></span> <a id="room-detail">住宿详情 →</a></p>
         </div>
     </dialog>

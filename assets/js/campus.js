@@ -1,3 +1,4 @@
+import { bindTools } from './view-tools.js';
 import { interiorViewer } from './campus-interiors.js';
 import { sites } from './campus-data.js';
 import { buildModel } from './campus-model.js';
@@ -23,6 +24,7 @@ function setInteriorURL(number) {
     else url.searchParams.delete('interior');
     if (url.href!==location.href) history.replaceState(history.state,'',url);
 }
+const closeTools=bindTools(byId('map-tools'));
 const interior=interiorViewer(dialog,setInteriorURL,()=>{
     interior.close();
     if (history.state?.fromCampus) history.back();
@@ -39,6 +41,7 @@ function showInterior(number=1) {
 // Only explicit clicks enter a building. Existing map links, including the
 // return link in the housing guide, still show its location from outside.
 function visit(id,fromList=false) {
+    closeTools();
     if (id!==selected || !hasInterior(site.places[id])) selectPlace(id,fromList);
     if (!hasInterior(site.places[selected])) {
         if (fromList) showModel();
@@ -143,34 +146,23 @@ function selectPlace(id, recenter = false) {
         byId('focus').setAttribute('aria-pressed','false');
         byId('focus').textContent='拉近看';
     }
-    // An explicit selection always takes priority over the overview shortcut.
-    const entryId = selected || site.featuredDorm;
-    const building = site.places[entryId];
     const entry = byId('room-entry');
-    byId('dorm').href = 'accommodation.html#' + (building?.room || (key === 'lingang' ? 'outside-g' : 'inside-a'));
-    entry.hidden = !hasInterior(building);
-    if (!entry.hidden) {
-        entry.href = 'campus.html?campus='+key+'&place='+entryId+'&interior=1';
-        byId('room-building').textContent = building.unlocated ? building.short : nameOf(entryId);
-        entry.onclick = event => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            visit(entryId);
-        };
-    } else {
-        entry.onclick=null;
-        entry.removeAttribute('href');
+    byId('dorm').href = 'accommodation.html#' + (place?.room || (key === 'lingang' ? 'outside-g' : 'inside-a'));
+    entry.hidden = !hasInterior(place);
+    if (entry.hidden) entry.removeAttribute('href');
+    else {
+        entry.href = 'campus.html?campus='+key+'&place='+selected+'&interior=1';
+        byId('room-building').textContent = place.unlocated ? place.short : label;
     }
-    byId('places').classList.toggle('has-selection', !!selected);
-    byId('scope').hidden = !!selected;
+    byId('inside-preview').hidden=!!selected;
     byId('focus').hidden=!selected || !!place?.unlocated;
+    byId('buildings').options[0].text=selected?'返回全园':'找楼栋或地点';
     byId('buildings').value = selected;
     byId('place-title').textContent = label + (place && !place.title ? ' · ' + place.name : '');
     byId('description').textContent = showPlanBlocks ?
         '楼位据 3 月导览牌，建设情况待核实。选「室外球场」切回 10 月实景。' : selected ? place?.text ||
         '仅标示楼位，用途和开放情况待核实。' : site.intro;
-    linkList('links', place?.links || (selected ? [site.sources[0]] : [['到达与换乘','transportation.html#'+key],site.sources[0]]));
-    document.querySelectorAll('#picks button, #landmarks button').forEach(btn => btn.setAttribute('aria-pressed', Number(btn.dataset.id) === selected));
+    linkList('links', place?.links || (selected ? [site.sources[0]] : []));
     if (wasFocused || recenter) focusPlace(false);
     else { updateURL(); requestDraw(); }
 }
@@ -182,8 +174,10 @@ function showSite(nextKey, initial = 0, plan = false) {
     reset();
     if (plan) { view.yaw=-(site.north ?? 0); view.pitch=Math.PI/2; }
     document.querySelectorAll('[data-site]').forEach(btn => btn.setAttribute('aria-pressed',btn.dataset.site===key));
-    byId('address').textContent = site.address + ' · 交通 →';
-    byId('address').href = 'transportation.html#' + key;
+    byId('address').textContent = site.address;
+    const travel=byId('travel');
+    if (travel) travel.href = 'transportation.html#' + key;
+    closeTools();
     byId('amap').href='https://uri.amap.com/search?keyword='+encodeURIComponent('上海市'+site.address.replaceAll(' ',''))+'&city=310000&view=map&src=sioc-life';
     byId('plan').title = '切换俯视，起始方向为上北下南';
     byId('dining').href = 'food.html?campus=' + key;
@@ -194,9 +188,14 @@ function showSite(nextKey, initial = 0, plan = false) {
     byId('basis').textContent = site.note;
     linkList('sources', site.sources);
     byId('labels').replaceChildren();
-    byId('picks').replaceChildren();
-    byId('landmarks').replaceChildren();
-    byId('buildings').replaceChildren(new Option('查看全园', '0'));
+    byId('inside-list').replaceChildren();
+    const list=byId('buildings');
+    list.replaceChildren(new Option('找楼栋或地点','0'));
+    const groups=['室内实拍与 3D','楼栋与地标','其他楼号'].map(label=>{
+        const group=document.createElement('optgroup');
+        group.label=label;
+        return group;
+    });
     markers = [];
     const ids = new Set(site.blocks.map(b=>b[0]));
     for (const [id,place] of Object.entries(site.places)) {
@@ -204,20 +203,27 @@ function showSite(nextKey, initial = 0, plan = false) {
     }
     for (const id of [...ids].sort((a,b)=>a-b)) {
         const place = site.places[id];
-        const suffix = place?.unlocated ? ' · 待核' : site.planOnly?.includes(id) ? ' · 3 月图示' : '';
-        byId('buildings').add(new Option(nameOf(id) + suffix, id));
         const title = place?.short || nameOf(id);
-        if (place) {
-            const button = document.createElement('button');
-            button.textContent = key==='lingang' && !place.title && !title.includes('号楼') ? id+' · '+title : title;
-            button.dataset.id = id;
-            if (hasInterior(place)) {
-                button.className='indoor';
-                button.setAttribute('aria-haspopup','dialog');
-                button.title='查看'+title+'的实拍与 3D';
-            }
-            button.onclick = () => visit(id,true);
-            byId(place.point ? 'landmarks' : 'picks').append(button);
+        const suffix = site.planOnly?.includes(id) ? ' · 3 月图示' : '';
+        const option = !place || place.title || place.unlocated ? title :
+            nameOf(id)+' · '+(title.includes('号楼') ? place.name : title);
+        groups[hasInterior(place)?0:place?1:2].append(new Option(option+suffix,id));
+        if (hasInterior(place) && !place.unlocated) {
+            const link=document.createElement('a');
+            link.href='campus.html?campus='+key+'&place='+id+'&interior=1';
+            link.setAttribute('aria-haspopup','dialog');
+            link.dataset.id=id;
+            const picture=document.createElement('img');
+            picture.alt='';
+            picture.loading='lazy';
+            picture.decoding='async';
+            picture.onerror=()=>picture.remove();
+            interior.cover(place).then(src=>picture.src=src).catch(()=>picture.remove());
+            const label=document.createElement('span');
+            label.textContent=place.title || id+' 号楼 · '+(place.room?'宿舍':'场馆');
+            link.append(picture,label);
+            link.onclick=event=>enter(event,id);
+            byId('inside-list').append(link);
         }
         if (place?.unlocated) continue;
         const block = site.blocks.find(b=>b[0]===id);
@@ -237,6 +243,7 @@ function showSite(nextKey, initial = 0, plan = false) {
         byId('labels').append(el);
         markers.push({id,el,text,x,y,z,place});
     }
+    list.append(...groups.filter(group=>group.children.length));
     for (const [title,x,y] of site.roads) {
         const el = document.createElement('span');
         el.textContent = title;
@@ -249,6 +256,7 @@ function showSite(nextKey, initial = 0, plan = false) {
 
 function drawLabels(cam) {
     if (byId('labels').hidden) return;
+    const mainOnly=byId('toggle').value==='main';
     const tiny = cam.width < 540;
     const used = [];
     const diningId = key==='lingang' ? 2 : 7;
@@ -258,6 +266,7 @@ function drawLabels(cam) {
     for (const m of ordered) {
         const {el,id,place}=m;
         const active = id===selected;
+        if (mainOnly && !active && (!place || place.secondary)) {el.hidden=true;continue;}
         if (site.planOnly && (showPlanBlocks ? id===92 : site.planOnly.includes(id))) {el.hidden=true;continue;}
         if (view.target && !active && id) {el.hidden=true;continue;}
         const number = !!id && !place && !active;
@@ -295,7 +304,17 @@ function draw() {
     const north = view.yaw + (site.north ?? 0);
     const bearing = Math.atan2(Math.sin(north), Math.cos(north)*cam.v);
     byId('north').style.transform='rotate('+bearing+'rad)';
-    byId('plan').setAttribute('aria-pressed',view.pitch===Math.PI/2);
+    const plan=view.pitch===Math.PI/2;
+    const modeLabel=plan?'立体':'俯视';
+    if (byId('plan').textContent!==modeLabel) byId('plan').textContent=modeLabel;
+    const moved=view.zoom!==1 || view.x || view.y || view.yaw!==(site.yaw ?? -(site.north ?? 0)) || view.pitch!==(site.pitch ?? .74);
+    byId('reset').hidden=!moved && !selected && byId('toggle').value==='main';
+    byId('hint').classList.toggle('compact',!byId('reset').hidden);
+    const hint=byId('hint');
+    const marked=!byId('labels').hidden && byId('labels').querySelector('.indoor:not([hidden])');
+    hint.classList.toggle('unlabelled',!marked);
+    const cue=marked?'点绿标看室内':'点楼查看';
+    if (hint.querySelector('span').textContent!==cue) hint.querySelector('span').textContent=cue;
     byId('out').disabled=view.zoom<=.72;
     byId('in').disabled=view.zoom>=3.6;
 }
@@ -332,14 +351,25 @@ byId('plan').onclick=()=>{
     if (detail) focusPlace(true);
     else updateURL();
 };
-byId('toggle').onclick=()=>{
-    const layer=byId('labels');
-    layer.hidden=!layer.hidden;
-    byId('toggle').setAttribute('aria-pressed',!layer.hidden);
+byId('toggle').onchange=()=>{
+    byId('labels').hidden=byId('toggle').value==='off';
     requestDraw();
 };
-byId('reset').onclick=()=>{ reset(); selectPlace(0); };
-byId('buildings').onchange=e=>visit(Number(e.target.value),true);
+function restoreMap() {
+    closeTools();
+    reset();
+    byId('toggle').value='main';
+    byId('labels').hidden=false;
+    selectPlace(0);
+}
+function enter(event,id) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    visit(id);
+}
+byId('room-entry').onclick=event=>enter(event,selected);
+byId('reset').onclick=restoreMap;
+byId('buildings').onchange=e=>e.target.value==='0'?restoreMap():visit(Number(e.target.value),true);
 document.querySelectorAll('[data-site]').forEach(btn=>btn.onclick=()=>showSite(btn.dataset.site));
 canvas.addEventListener('wheel',e=>{
     if(e.ctrlKey || e.metaKey) return;
@@ -357,7 +387,7 @@ canvas.addEventListener('keydown',e=>{
         return;
     }
     const actions = {ArrowLeft:()=>orbit(-.16,0),ArrowRight:()=>orbit(.16,0),ArrowUp:()=>orbit(0,.12),
-        ArrowDown:()=>orbit(0,-.12),'+':()=>zoom(1.2),'=':()=>zoom(1.2),'-':()=>zoom(1/1.2),Home:()=>{reset();selectPlace(0);},Escape:()=>{selectPlace(0);canvas.blur();}};
+        ArrowDown:()=>orbit(0,-.12),'+':()=>zoom(1.2),'=':()=>zoom(1.2),'-':()=>zoom(1/1.2),Home:restoreMap,Escape:()=>{selectPlace(0);canvas.blur();}};
     if (Object.hasOwn(actions,e.key)) { e.preventDefault();actions[e.key](); }
 });
 
