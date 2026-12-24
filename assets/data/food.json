@@ -3,7 +3,7 @@
     "campus": "lingang",
     "category": "所内",
     "name": "2 号楼食堂",
-    "tags": ["食堂", "校内", "自选", "三餐时间"],
+    "tags": ["自选", "云吞", "面食", "咖啡"],
     "address": "奉贤区平峰路90号 · 2号楼综合服务中心一楼",
     "shortReview": "据 2026 年 12 月同学反馈，一楼自选菜称重计价，肉菜同价，另有云吞和面档。食堂二、三楼暂未开放。",
     "images": [
@@ -22,9 +22,9 @@
     "pastPrice": "¥18–28",
     "tags": ["自选", "面食"],
     "address": "徐汇区零陵路345号 · 7号楼2层",
-    "shortReview": "首选自选窗口，结账前备好饭卡。往届同学也推荐西北面食。",
+    "shortReview": "往届同学推荐自选菜和西北面食。饭卡使用和开餐时间请看当天告示。",
     "place": 7,
-    "source": "所方食堂介绍（2022）",
+    "source": "所方场地公告（2022）",
     "sourceUrl": "https://sioc.cas.cn/qt/tzgg/202201/t20220105_6334205.html"
   },
   {
@@ -34,7 +34,7 @@
     "pastPrice": "¥20–35",
     "tags": ["面食", "烧腊", "砂锅"],
     "address": "徐汇区零陵路345号 · 7号楼3层",
-    "shortReview": "想吃热面或一人份的砂锅，可以上三楼看看。往届同学吃过次坞打面、烧腊和麻辣烫，窗口会有调整。",
+    "shortReview": "往届有次坞打面、烧腊、砂锅和麻辣烫，窗口会调整。",
     "images": [
       "../assets/images/food/所食堂三楼面.jpg"
     ],
@@ -47,19 +47,19 @@
     "pastPrice": "¥10–30",
     "tags": ["咖啡", "面包"],
     "address": "徐汇区零陵路345号 · 7号楼1层",
-    "shortReview": "课间想带走咖啡、饮料或面包，可以先在一楼找找。往届同学用过饭卡，付款前问一下店员。",
+    "shortReview": "课间可到一楼买饮料和面包。能否刷饭卡请先问店员。",
     "place": 7
   },
   {
     "campus": "lingang",
     "category": "所外",
     "name": "蓝湾天地与云樱路商业街",
-    "tags": ["商圈", "聚餐", "购物"],
+    "tags": ["商圈", "聚餐", "购物", "电影"],
     "address": "奉贤区云樱路268弄一带",
-    "shortReview": "同行的人口味不同，可以先约在蓝湾天地，再逛沿街店。商场也能补日用品，出发前记得查返程班次。",
+    "shortReview": "商场开放时间参考 09:00–21:30，餐厅各有营业时段。晚上聚餐先查返程公交。",
     "mapQuery": "奉贤区云樱路蓝湾天地",
-    "source": "临港奉贤园区",
-    "sourceUrl": "https://fx.shlingang.com/fx/ccrh/lglw/"
+    "source": "上观新闻（2026 年 8 月）",
+    "sourceUrl": "https://www.jfdaily.com/sgh/detail?id=4037247"
   },
   {
     "campus": "fenglin",
@@ -110,8 +110,8 @@
     "category": "所外",
     "name": "宛南社区长者食堂",
     "tags": ["家常菜", "半份菜", "社区食堂"],
-    "address": "徐汇区双峰路400号",
-    "shortReview": "住双峰路附近可以试试。市民政局报道提到这里欢迎市民就餐，有半份菜，也做过意面和罗宋汤。长者优惠有适用条件。",
+    "address": "徐汇区双峰路400号 · 一楼",
+    "shortReview": "面向市民，有半份菜。据市民政局报道，午餐 10:30 开售，供应过意面和罗宋汤。长者优惠另有条件。",
     "mapQuery": "枫林路街道社区长者食堂 双峰路400号",
     "source": "上海市民政局（2026 年 1 月）",
     "sourceUrl": "https://mzj.sh.gov.cn/2026bsmz/20260116/03798a22b533417d973a6ba6bbf04101.html"
@@ -155,7 +155,7 @@
     "name": "星巴克（蓝湾天地店）",
     "tags": ["咖啡", "等人"],
     "address": "奉贤区云樱路268弄 · 临港蓝湾天地",
-    "shortReview": "约人喝杯咖啡或等同伴，可以把这家店发给对方，一起确认商场入口。",
+    "shortReview": "商场内可约人喝咖啡。地图上查「奉贤蓝湾天地」，避免选错分店。",
     "mapQuery": "奉贤区 星巴克 蓝湾天地店",
     "source": "上观新闻（2026 年 8 月）",
     "sourceUrl": "https://www.jfdaily.com/sgh/detail?id=4037247"
@@ -163,10 +163,32 @@
   {
     "campus": "fenglin",
     "category": "所外",
+    "name": "振兴社区食堂",
+    "tags": ["家常菜", "轻食", "社区食堂"],
+    "address": "徐汇区斜土路2312号",
+    "shortReview": "想吃清淡些，可看看当天的时令菜。夏季曾有菠菜千张卷和芥味虾球。",
+    "mapQuery": "斜土路2312号 振兴社区食堂",
+    "source": "上观新闻（2026 年 7 月）",
+    "sourceUrl": "https://www.jfdaily.com/sgh/detail?id=4021872"
+  },
+  {
+    "campus": "fenglin",
+    "category": "所外",
+    "name": "天龙社区食堂",
+    "tags": ["家常菜", "汤", "社区食堂"],
+    "address": "徐汇区中山南二路930号 · 一楼",
+    "shortReview": "中山南二路上的社区食堂，菜品随季节换，夏季曾有冬瓜排骨汤和凉拌秋葵。",
+    "mapQuery": "中山南二路930号 天龙社区食堂",
+    "source": "上观新闻（2026 年 7 月）",
+    "sourceUrl": "https://www.jfdaily.com/sgh/detail?id=4021872"
+  },
+  {
+    "campus": "fenglin",
+    "category": "所外",
     "name": "西木党群服务中心",
     "tags": ["咖啡", "烘焙", "轻食"],
     "address": "徐汇区枫林路581号 · 南楼1层",
-    "shortReview": "约人喝咖啡、吃点面包，可以约南楼一层。北楼在枫林路591号，设有社区食堂。",
+    "shortReview": "咖啡和烘焙在南楼一层。找西木社区食堂时，按服务中心现场指引走。",
     "mapQuery": "枫林街道西木党群服务中心南楼",
     "source": "文明上海",
     "sourceUrl": "https://www.shwm.gov.cn/TrueCMS/shwmw/wmlb/content/5bdeaadb-70d3-46b6-b0d2-136fc935658e.html"
@@ -204,7 +226,7 @@
     "shortReview": "往届同学在这里吃过自选菜和面条。属于邻所，跨所入园和饭卡能否通用请提前向两边确认。",
     "mapQuery": "枫林路300号 植生所",
     "source": "植生所园区信息",
-    "sourceUrl": "https://www.cemps.cas.cn/bsgk/znbm/zhglc/",
+    "sourceUrl": "https://cemps.cas.cn/bsgk/znbm/zhglc/",
     "historical": true
   },
   {

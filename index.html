@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="上海有机所同学整理的研究生生活指南。查课程和宿舍、找开题毕业表格、下载笔记模板，逛逛枫林和临港园区。">
+    <meta name="description" content="上海有机所同学整理的研究生生活指南。查课表、办证明、找宿舍和食堂，了解枫林、临港园区的交通与生活。">
     <title>SIOC 生活指南 · 上海有机所研究生手册</title>
     <link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/common.css">
@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="assets/css/index.css">
     <link rel="preload" href="assets/images/campus.svg" as="image">
     <link rel="modulepreload" href="assets/js/course-index.js">
+    <link rel="modulepreload" href="assets/js/search.js">
     <link rel="modulepreload" href="assets/js/index.js">
 </head>
 <body>
@@ -32,7 +33,7 @@
                 <form role="search" action="study/courses.html">
                     <div class="search-bar">
                         <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-                        <input type="search" name="q" id="query" aria-label="搜索课程、老师、楼号和生活指南" aria-controls="matches" placeholder="搜课程、老师、楼号或攻略" autocomplete="off" maxlength="80" required>
+                        <input type="search" name="q" id="query" aria-label="搜索课程、办事、楼号和生活指南" aria-controls="matches" placeholder="搜课程、楼号、办事或攻略" autocomplete="off" maxlength="80" required>
                         <button>搜索</button>
                     </div>
                     <div id="matches" hidden></div>
@@ -40,23 +41,21 @@
                 </form>
                 <nav class="shortcuts" aria-label="快捷入口">
                     <a href="#visit">第一次来所</a>
-                    <a href="life/lingang.html">临港专区</a>
+                    <a href="life/fenglin.html">枫林指南</a>
+                    <a href="life/lingang.html">临港指南</a>
                 </nav>
             </div>
         </section>
         <section id="guide">
             <div class="guide-heading">
                 <h2>学习与生活</h2>
-                <nav aria-label="园区 3D 导览">
-                    <a href="life/campus.html?campus=lingang">临港 3D</a>
-                    <a href="life/campus.html?campus=fenglin">枫林 3D</a>
-                </nav>
+                <a id="term-notice" href="https://sioc.cas.cn/yjsb/tg/jxjw/202612/t20261214_8324716.html" data-until="2027-02-16T00:00:00+08:00" hidden>2027 寒假与返所注册</a>
             </div>
             <div class="nav-grid">
             <a href="study/courses.html" class="nav-card" data-terms="学习 研一 课件 期末 考试 选课 课表 书籍 必修课 选修课">
                 <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></span>
                 <h3>课程资料</h3>
-                <p>课件与复习资料</p>
+                <p>课表、课件与复习</p>
             </a>
             <a href="study/resources.html" class="nav-card" data-terms="实验 模板 中期 研究生 学习 答辩 论文 培养">
                 <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="white"/><path d="m8 13 3 3 5-6"/></svg></span>
@@ -88,10 +87,10 @@
                 <h3>猫猫图鉴</h3>
                 <p>园区里的猫</p>
             </a>
-            <a href="life/lingang.html" class="nav-card" data-terms="新校区 临港专区 临港园区 临港图集 临港照片 新园区 生活指南 临港新生 食堂时间 宿舍楼层 园区实拍">
-                <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></span>
-                <h3>临港生活专区</h3>
-                <p>自习、食宿与园区服务</p>
+            <a href="study/resources.html#forms" class="nav-card" data-terms="在读证明 成绩单 居住证明 奖学金 研究生部表单 毕业表格 办证明 办事 申请表">
+                <span class="nav-icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 12h8M8 16h5"/></svg></span>
+                <h3>办事表格</h3>
+                <p>证明、成绩单与奖学金</p>
             </a>
             </div>
         </section>
@@ -109,7 +108,7 @@
                     </div>
                     <nav aria-label="枫林到所指南">
                         <a href="life/transportation.html#fenglin">来所路线</a>
-                        <a href="life/campus.html?campus=fenglin&amp;view=plan">园区俯视图</a>
+                        <a href="life/campus.html?campus=fenglin">枫林 3D</a>
                         <a href="life/food.html?campus=fenglin">7 号楼食堂</a>
                         <a href="life/accommodation.html#inside-grid">宿舍实拍</a>
                     </nav>
@@ -122,7 +121,7 @@
                     </div>
                     <nav aria-label="临港到所指南">
                         <a href="life/transportation.html#lingang">来所路线</a>
-                        <a href="life/campus.html?campus=lingang&amp;view=plan">园区俯视图</a>
+                        <a href="life/campus.html?campus=lingang">临港 3D</a>
                         <a href="life/food.html?campus=lingang">2 号楼食堂</a>
                         <a href="life/accommodation.html?room=outside-g">宿舍 3D</a>
                     </nav>
@@ -130,7 +129,7 @@
             </div>
             <div class="offline-row">
                 <strong>网络慢？</strong>
-                <a href="life/pocket.html">打开轻量导览</a>
+                <a href="life/pocket.html">打开单文件导览</a>
                 <a href="life/pocket.html" download="SIOC-双园区导览.html">保存离线版 ↓</a>
             </div>
         </section>
@@ -150,7 +149,7 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                     中科院邮件系统
                 </a>
-                <a href="http://eip.sioc.ac.cn/wps/portal/!ut/p/z0/04_Sj9CPykssy0xPLMnMz0vMAfIj8nKt8jNTrMoLivV88tMz8_QLsh0VAZSk7Xs!/" target="_blank" rel="noopener noreferrer" class="link-item">
+                <a href="http://eip.sioc.ac.cn/" target="_blank" rel="noopener noreferrer" class="link-item">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
                     信息门户（所内网）
                 </a>
@@ -195,7 +194,7 @@
         <p style="margin-top: 2rem; font-size: 0.8rem; color: #999;">© 2025–2026 SIOC生活指南</p>
     </footer>
 
-    <button id="backToTopBtn" title="回到顶部">↑</button>
+    <button id="backToTopBtn" aria-label="回到顶部" title="回到顶部">↑</button>
     <script src="assets/js/common.js"></script>
     <script type="module" src="assets/js/index.js"></script>
 </body>

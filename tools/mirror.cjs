@@ -6,7 +6,7 @@ const root = fs.realpathSync(path.resolve(__dirname, '..'));
 const courseHost = 'https://jiaodu1307.github.io/sioc-life/public/courses/';
 const files = new Set([
     'index.html', 'study/courses.html', 'study/resources.html',
-    ...['accommodation', 'campus', 'cats', 'entertainment', 'food', 'lingang', 'pocket', 'transportation']
+    ...['accommodation', 'campus', 'cats', 'entertainment', 'fenglin', 'food', 'lingang', 'pocket', 'transportation']
         .map(name => 'life/' + name + '.html'),
     ...['courses', 'accommodation', 'cats', 'food'].map(name => 'assets/data/' + name + '.json')
 ]);
@@ -23,6 +23,7 @@ function addAsset(from, ref) {
     if (image) {
         const group = image[1] === 'dorms' ? '宿舍' : image[1];
         files.add('assets/images/thumbs/' + group + '/' + image[2] + '.webp');
+        if (group === 'cats') files.add('assets/images/thumbs/cats/cards/' + path.posix.basename(image[2]) + '.webp');
     }
 }
 

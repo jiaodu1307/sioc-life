@@ -1,0 +1,52 @@
+.header-content .back-link { padding-left:0; }
+.header-content a,main a,dt { font-weight:650; }
+main.container { padding-top:24px; padding-bottom:36px; }
+.arrival,.columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.arrival { border-radius:20px; background:#0d4946; color:white; overflow:hidden; align-items:center; }
+.arrival>div { padding:clamp(18px,3.4vw,40px); padding-right:0; }
+.arrival h2 { color:white; font-size:clamp(1.35rem,2.5vw,2.05rem); line-height:1.3; }
+.arrival a { color:#ffe3c2; }
+.address { display:flex; gap:10px; flex-wrap:wrap; align-items:center; color:#dcf0e6; }
+.address .copy { background:none; border-color:#639d93; color:white; }
+.arrival figure { margin:0; padding:22px 26px; background:#195953; }
+figcaption { margin-top:7px; font-size:.8rem; color:#d2ebe1; text-align:center; }
+.plan {
+    display:grid; gap:7px; padding:12px 12px 5px; border-radius:12px;
+    grid-template-columns:1fr 1.42fr .38fr 1fr 1fr;
+    grid-template-areas:" . one path . ." "five five path three three" "court court path lawn six" "dorm seven path lawn two" "road road road road road";
+    background:#e5f1eb; font-size:clamp(.81rem,1.3vw,1rem); color:#194f4a; text-align:center;
+}
+.plan span { display:grid; align-content:center; padding:5px 0; border-radius:6px; background:white; }
+.plan b { grid-area:path; align-content:end; background:#fff; font-size:1.35rem; }
+.one { grid-area:one; }
+.two { grid-area:two; }
+.three { grid-area:three; }
+.five { grid-area:five; }
+.six { grid-area:six; }
+.seven { grid-area:seven; }
+.dorm { grid-area:dorm; }
+.plan .court { grid-area:court; background:#c4e0f0; }
+.plan .lawn { grid-area:lawn; background:#c2e2bc; }
+.plan .road { grid-area:road; background:none; border-top:2px solid white; }
+.plan :is(.five,.two,.seven) { background:#ffdfb2; color:#694321; font-weight:650; }
+.columns { margin:20px 0; }
+.columns section { padding:clamp(18px,2.5vw,30px); border-radius:16px; background:white; border:1px solid #dbe6e2; }
+.columns h2 { font-size:1.28rem; }
+.columns a,.note a { text-decoration:underline; text-decoration-color:#9ac5ba; text-underline-offset:4px; }
+p,dl,dt { margin:12px 0 0; }
+.arrival p { margin-bottom:14px; }
+dd { margin:3px 0 0; }
+.note { font-size:.88rem; color:#526a66; }
+@media (max-width:760px) {
+    .header-content a { padding-inline:0; font-size:.87rem; }
+    .header-content h1 { font-size:1.12rem; }
+    main.container { padding:15px; font-size:.95rem; }
+    .columns,.arrival { grid-template-columns:minmax(0,1fr); gap:12px; }
+    .arrival { gap:0; }
+    .arrival>div { padding:18px; }
+    .arrival h2 { font-size:clamp(1.2rem,5.4vw,1.46rem); }
+    .arrival figure { padding:13px; }
+    .plan { padding:8px; gap:5px; }
+    .columns { margin:12px 0; }
+    .address { font-size:.86rem; }
+}

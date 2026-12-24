@@ -55,12 +55,20 @@ fullImage.onload = () => {
 fullImage.onerror = () => {
     if (!viewer.open) return;
     const preview = sequence[current].querySelector('img');
-    if (preview && fullImage.src !== preview.src) {
-        fullImage.src = preview.src;
+    if (preview && fullImage.src !== preview.dataset.src) {
+        fullImage.src = preview.dataset.src;
         document.getElementById('caption').textContent += '（预览）';
     } else statusText.textContent = '照片加载失败，请联网后重试。';
 };
 
+// The browser's own lazy threshold can fetch the whole album on a wide screen.
+const nearGallery = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        nearGallery.unobserve(entry.target);
+        entry.target.src = entry.target.dataset.src;
+    }
+}, {rootMargin:'240px'}) : null;
 for (const photo of photos) {
     const thumbnail = new Image();
     thumbnail.alt = '';
@@ -72,8 +80,10 @@ for (const photo of photos) {
         notice.textContent = '预览不可用，查看大图';
         photo.append(notice);
     };
-    thumbnail.src = photo.href.replace('/images/lingang/', '/images/thumbs/lingang/').replace(/\.jpg$/, '.webp');
+    thumbnail.dataset.src = photo.href.replace('/images/lingang/', '/images/thumbs/lingang/').replace(/\.jpg$/, '.webp');
     photo.append(thumbnail);
+    if (nearGallery) nearGallery.observe(thumbnail);
+    else thumbnail.src = thumbnail.dataset.src;
 }
 for (const link of document.querySelectorAll('.gallery-item, [data-photo]')) {
     link.addEventListener('click', event => {

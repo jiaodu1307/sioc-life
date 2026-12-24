@@ -73,6 +73,10 @@
 }
 #food-reset { padding: 10px 0; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
 .food-group { margin-bottom: 28px; }
+#past-food { border-top: 1px solid #dce6e2; }
+#past-food summary { padding: 12px 0; cursor: pointer; color: var(--primary-color); font-weight: 600; }
+#past-count { font-size: .9rem; font-weight: 400; color: var(--text-light); }
+.food-search input::-webkit-search-cancel-button { display: none; }
 .food-group h2 { font-size: 1.35rem; margin-bottom: 12px; }
 .area-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .area-heading h2 { margin: 0; }
@@ -182,13 +186,15 @@
     .food-summary { font-size: .88rem; }
     .campus-options button { padding: 8px 10px; }
     .food-card__content { padding: 16px 16px 10px; }
+    .food-card--detailed { flex-direction: column; }
+    .food-card--detailed .food-card__media { flex: none; height: clamp(110px, 34vw, 180px); }
     .food-card__review { font-size: .95rem; }
     .meal-info dd { font-size: .86rem; }
     .to-comments { font-size: .81rem; }
 }
 @media (max-width: 520px) {
     .food-card { flex-direction: column; }
-    .food-card__media { flex: none; aspect-ratio: 16 / 9; }
+    .food-card:not(.food-card--detailed) .food-card__media { flex: none; aspect-ratio: 16 / 9; }
     .food-grid { gap: 12px; }
 }
 @media (max-width: 370px) {

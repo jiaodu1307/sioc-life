@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>猫猫图鉴 - SIOC生活指南</title>
+    <title>猫猫图鉴 · SIOC 生活指南</title>
+    <meta name="description" content="按照片、昵称和花纹认一认上海有机所园区的猫，点开查看大图、性格和记录时的近况。">
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/cats.css">
@@ -18,59 +19,66 @@
                 返回首页
             </a>
             <h1>猫猫图鉴</h1>
-            <div style="width: 80px;"></div>
+            <a class="cat-link" href="lingang.html#cat">临港花猫 →</a>
         </div>
     </header>
 
     <main class="container">
-        <section class="cat-section">
-            <h2 class="section-title">园区里的猫</h2>
-            <p class="section-content">年龄与状态以记录时为准。 <a href="lingang.html#cat">看看临港的花猫 →</a></p>
+        <section aria-label="园区里的猫">
+            <p class="cat-intro">点照片看档案。年龄与状态以记录时为准。</p>
             <div class="cat-grid">
-                <!-- Data will be loaded by cats.js -->
-                <div style="grid-column: 1/-1; text-align: center; padding: 2rem;">
+                <div class="cat-loading" role="status">
                     正在加载图鉴…
                     <noscript>请启用 JavaScript 查看猫猫图鉴。</noscript>
                 </div>
             </div>
         </section>
 
-        <section class="cat-section">
-            <h2 class="section-title">注意事项</h2>
+        <section class="cat-notes">
+            <h2>注意事项</h2>
             <ul>
                 <li>请勿投喂人类食物。</li>
                 <li>请勿追逐或强行抚摸。</li>
                 <li>发现受伤或异常的猫，请联系园区猫猫群。</li>
             </ul>
         </section>
+        <section class="comments-section">
+            <div class="comments-container">
+                <h2 class="comments-title">补充近况</h2>
+                <div id="giscus-container">
+                    <button type="button" id="load-comments" class="copy" hidden>加载评论</button> <span role="status"></span>
+                    <a href="https://github.com/jiaodu1307/sioc-life/discussions" target="_blank" rel="noopener noreferrer">在 GitHub 查看讨论 ↗</a>
+                </div>
+                <p class="comments-info">登录 GitHub 后可留言。</p>
+            </div>
+        </section>
     </main>
 
-    <!-- 评论与讨论区域 -->
-    <section class="comments-section container">
-        <div class="comments-container">
-            <h3 class="comments-title">💬 评论与讨论</h3>
-            <div id="giscus-container">
-                <button type="button" id="load-comments" class="copy" hidden>加载评论</button> <span role="status"></span>
-                <a href="https://github.com/jiaodu1307/sioc-life/discussions" target="_blank" rel="noopener noreferrer">在 GitHub 查看讨论 ↗</a>
-            </div>
-            <div class="comments-info">
-                <p>欢迎补充近况。</p>
-                <p>评论需登录 GitHub。</p>
-            </div>
-        </div>
-    </section>
-
     <footer>
-        <p>© 2024 SIOC生活指南 - 猫猫图鉴</p>
+        <p>© 2024–2026 SIOC 生活指南</p>
     </footer>
 
     <button id="backToTopBtn" title="回到顶部" aria-label="回到顶部">↑</button>
 
-    <!-- 模态框 HTML -->
-    <dialog id="imageModal" class="modal" aria-label="猫猫原图">
-        <button type="button" class="close-modal" autofocus aria-label="关闭">×</button>
-        <span id="photo-status" role="status"></span>
-        <img class="modal-content" id="modalImage" alt="" hidden>
+    <dialog id="imageModal" class="modal" aria-labelledby="cat-title">
+        <div class="cat-bar">
+            <h2 id="cat-title" aria-live="polite"></h2>
+            <span id="cat-index"></span>
+            <button type="button" class="close-modal" autofocus aria-label="关闭">×</button>
+        </div>
+        <div class="cat-profile">
+            <div class="cat-stage">
+                <img id="cat-preview" alt="" hidden>
+                <img id="modalImage" alt="" hidden>
+                <span id="photo-status" role="status"></span>
+                <button type="button" id="cat-prev" aria-label="上一只">‹</button>
+                <button type="button" id="cat-next" aria-label="下一只">›</button>
+            </div>
+            <div class="cat-record">
+                <dl id="cat-details"></dl>
+                <p>年龄与状态以记录时为准。 <a id="cat-original" target="_blank" rel="noopener noreferrer">查看原图 ↗</a></p>
+            </div>
+        </div>
     </dialog>
 
     <script src="../assets/js/common.js"></script>

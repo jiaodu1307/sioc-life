@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>交通出行 - SIOC生活指南</title>
-    <meta name="description" content="上海有机所枫林、临港园区地址和 3D 导览。查看两园区之间的地铁与公交换乘、临港蓝湾天地出行和从东安路站出发的机场高铁路线。">
+    <title>交通出行 · SIOC 生活指南</title>
+    <meta name="description" content="上海有机所枫林、临港园区地址，东安路站出口和电梯，机场、火车站来所路线，江平专线换乘与蓝湾天地公交。">
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/comments.css">
@@ -29,18 +29,15 @@
         .campuses article + article { background: #edf4fa; }
         .campuses p { margin: 0 0 .75rem; }
         .campus-links, .references { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
-        .campus-links { margin-top: auto; }
-        .campus-links a {
-            background: white;
-            border: 1px solid #c8ddd7;
+        .campus-links { margin-top: auto; align-items: center; font-size: .94rem; font-weight: 600; }
+        .campus-links a:first-child {
+            color: white;
+            background: var(--primary-color);
             border-radius: 8px;
             padding: .55rem .8rem;
             text-decoration: none;
-            font-size: .94rem;
-            font-weight: 600;
         }
-        .campus-links a:first-child { color: white; background: var(--primary-color); border-color: transparent; }
-        .campus-links a:hover { color: white; background: #154e49; }
+        .campus-links a:first-child:hover { background: #154e49; }
         .itineraries ol { margin: 0; padding: 0; list-style: none; }
         .itineraries li {
             position: relative;
@@ -71,15 +68,20 @@
             padding: 0.9rem 0;
         }
         .routes strong { color: var(--primary-color); }
-        .travel-note { color: var(--text-light); }
+        .routes dl { display: grid; grid-template-columns: 2.5em 1fr; row-gap: .25rem; margin: 0; }
+        .routes dd { margin: 0; }
+        .routes dt, .travel-note { color: var(--text-light); }
+        .travel-note { font-size: .91rem; }
+        .routes li:target, .itineraries li:target { background: #edf6f2; }
+        .itineraries { row-gap: 1.5rem; }
         main a { text-decoration: underline; text-underline-offset: 0.2em; }
         main a:hover { color: #16443f; }
         @media (max-width: 640px) {
             .routes li { grid-template-columns: 1fr; gap: 0.25rem; }
             .section-card { padding: 1.1rem; margin-bottom: 1rem; }
             .campuses article { padding: 1rem; }
-            .campus-links { column-gap: .5rem; }
-            .campus-links a { padding-inline: .55rem; }
+            .campus-links { column-gap: .75rem; }
+            .campus-links a:first-child { padding-inline: .65rem; }
             .section-title { font-size: 1.3rem; margin-bottom: 1rem; }
         }
     </style>
@@ -103,40 +105,40 @@
                 <article id="fenglin">
                     <h3>枫林园区（徐汇）</h3>
                     <p>上海市徐汇区零陵路345号</p>
-                    <p>地铁 4、7 号线<strong>东安路站 1 号口</strong>步行到所。<a href="https://sioc.cas.cn/yjsb/zsgz/sszs/202603/t20260313_8159138.html">所方指引 ↗</a></p>
+                    <p>坐 4、7 号线到<strong>东安路站</strong>，从<a href="https://sioc.cas.cn/yjsb/zsgz/sszs/202603/t20260313_8159138.html">1 号口</a>出站。带大件行李可在站厅找<a href="https://www.metromap.me/zh-TW/station/07-22">5 号口旁的直梯</a>到地面。</p>
                     <div class="campus-links">
+                        <a href="https://uri.amap.com/search?keyword=上海市徐汇区零陵路345号&amp;city=310000&amp;view=map&amp;src=sioc-life" aria-label="在高德地图查看枫林园区地址">高德地图 ↗</a>
                         <a href="campus.html?campus=fenglin">枫林 3D 导览</a>
-                        <a href="https://uri.amap.com/search?keyword=上海市徐汇区零陵路345号&amp;city=310000&amp;view=map&amp;src=sioc-life">高德地图 ↗</a>
                     </div>
                 </article>
                 <article id="lingang">
-                    <h3>临港园区</h3>
+                    <h3>临港园区（奉贤）</h3>
                     <p>上海市奉贤区平峰路90号</p>
-                    <p>按<a href="https://sioc.cas.cn/news/tzgg/202607/t20260702_8237169.html">门牌</a>定位南门，访客按接待通知入园。<a href="lingang.html#services">门禁与取件 →</a></p>
+                    <p>打车到南门请用上方<a href="https://sioc.cas.cn/news/tzgg/202607/t20260702_8237169.html">门牌地址</a>。北侧公交站是<strong>江山路正博路</strong>。<a href="lingang.html#services">门禁与取件 →</a></p>
                     <div class="campus-links">
+                        <a href="https://uri.amap.com/search?keyword=上海市奉贤区平峰路90号&amp;city=310000&amp;view=map&amp;src=sioc-life" aria-label="在高德地图查看临港园区地址">高德地图 ↗</a>
                         <a href="campus.html?campus=lingang">临港 3D 导览</a>
-                        <a href="https://uri.amap.com/search?keyword=上海市奉贤区平峰路90号&amp;city=310000&amp;view=map&amp;src=sioc-life">高德地图 ↗</a>
                     </div>
                 </article>
             </div>
             <nav class="references" aria-label="按目的地查路线">
                 <a href="#transfer">两园区往返</a>
-                <a href="#blue-bay">去蓝湾天地</a>
-                <a href="#city">机场、车站和市区</a>
+                <a href="#city">机场与车站</a>
+                <a href="#blue-bay">蓝湾天地</a>
             </nav>
         </section>
 
         <section class="section-card" id="transfer">
             <h2 class="section-title">两园区往返</h2>
-            <p>出发前在<a href="https://jtw.sh.gov.cn/zsk/20231124/0d2cfeb1c4324e1094df0b152f8b47cc.html">随申行「实时公交」</a>搜“江平专线”，核对方向和班次。</p>
+            <p>出发前在微信或支付宝打开<a href="https://jtw.sh.gov.cn/zsk/20231124/0d2cfeb1c4324e1094df0b152f8b47cc.html">随申行</a>小程序，在「实时公交」查江平专线班次。</p>
             <div class="itineraries">
                 <article>
                     <h3>枫林 → 临港</h3>
                     <ol>
                         <li><strong>东安路</strong>乘 7 号线（往花木路）到<strong>耀华路</strong>。</li>
                         <li>换 8 号线到终点<strong>沈杜公路</strong>。</li>
-                        <li>出站换<strong>江平专线</strong>，到<strong>江山路正博路</strong>下车。</li>
-                        <li>公交站在园区北侧。访客按接待通知前往南门<strong>平峰路90号</strong>。有通行权限的同学可走北门（据 2026 年 12 月反馈，16:30–20:00 开放）。</li>
+                        <li id="shendu">在沈杜公路地铁站换<strong>江平专线</strong>（往新杨公路芦五公路），坐到<strong>江山路正博路</strong>。</li>
+                        <li>访客按接待通知前往南门<strong>平峰路90号</strong>。有权限的同学可走北门（据 2026 年 12 月同学反馈，16:30–20:00 开放）。</li>
                     </ol>
                 </article>
                 <article>
@@ -154,7 +156,7 @@
                 <p class="references">
                     <a href="https://www.fengxian.gov.cn/jgw/xwzx/tzgg/20231208/59026.html">江平专线公告</a>
                     <a href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/cf1ce7ac-bb4b-40ff-a066-1abd93169b4a">公交线路查询</a>
-                    <a href="https://sioc.cas.cn/news/tzgg/202208/t20220815_6771802.html">临港园区周边道路</a>
+                    <a href="https://sioc.cas.cn/news/tzgg/202208/t20220822_6771808.html">临港园区周边道路</a>
                     <a href="https://ditu.amap.com/ssr/subway/shanghai-3100">地铁换乘图</a>
                 </p>
             </details>
@@ -166,37 +168,53 @@
         </section>
 
         <section class="section-card" id="city">
-            <h2 class="section-title">枫林 → 机场、车站和市区</h2>
-            <p>均从东安路站出发。乘 4 号线时，下一站应为<strong>上海体育场</strong>。</p>
+            <h2 class="section-title">机场、火车站与枫林往返</h2>
+            <p>枫林园区在<strong>东安路站</strong>下车。离所乘 4 号线时，下一站应为<strong>上海体育场</strong>。</p>
             <ul class="section-list routes">
-                <li>
+                <li id="hongqiao">
                     <strong>虹桥火车站、虹桥机场</strong>
-                    <span>4 号线至虹桥路，换 10 号线（往虹桥火车站）。按票面在虹桥 1 号、2 号航站楼或虹桥火车站下车。</span>
+                    <dl>
+                        <dt>来所</dt><dd>10 号线往基隆路，在虹桥路换 4 号线，下一站宜山路。</dd>
+                        <dt>离所</dt><dd>4 号线到虹桥路，换 10 号线往虹桥火车站。按票面选航站楼或火车站。</dd>
+                    </dl>
                 </li>
-                <li>
+                <li id="pudong">
                     <strong>浦东机场</strong>
-                    <span>7 号线（往花木路）至龙阳路，换 2 号线或<a href="https://www.shairport.com/pudong/cxf/index.html">磁浮列车</a>至浦东1号2号航站楼站。</span>
+                    <dl>
+                        <dt>来所</dt><dd>2 号线或<a href="https://www.shairport.com/pudong/cxf/index.html">磁浮列车</a>到龙阳路，换 7 号线往美兰湖。</dd>
+                        <dt>离所</dt><dd>7 号线往花木路，在龙阳路换 2 号线或磁浮到浦东1号2号航站楼。</dd>
+                    </dl>
                 </li>
                 <li>
                     <strong>上海火车站</strong>
-                    <span>4 号线直达。</span>
+                    <dl>
+                        <dt>来所</dt><dd>4 号线直达，下一站中潭路。若在 1 号线站厅，可往莘庄方向坐到常熟路，换 7 号线往花木路。</dd>
+                        <dt>离所</dt><dd>4 号线直达。</dd>
+                    </dl>
                 </li>
                 <li>
                     <strong>上海南站</strong>
-                    <span>4 号线坐两站到上海体育馆，换 1 号线（往莘庄）。</span>
-                </li>
-                <li>
-                    <strong>人民广场</strong>
-                    <span>7 号线（往美兰湖）至常熟路，换 1 号线（往富锦路）。</span>
-                </li>
-                <li>
-                    <strong>徐家汇</strong>
-                    <span>7 号线（往美兰湖）至肇嘉浜路，换 9 号线坐一站。</span>
+                    <dl>
+                        <dt>来所</dt><dd>1 号线往富锦路，在上海体育馆换 4 号线，下一站上海体育场。</dd>
+                        <dt>离所</dt><dd>4 号线坐两站到上海体育馆，换 1 号线往莘庄。</dd>
+                    </dl>
                 </li>
             </ul>
-            <p class="travel-note"><time datetime="2026-12-15">2026 年 12 月 15 日</time>核对。出发前请查实时班次和票价。</p>
-            <a href="https://jtw.sh.gov.cn/csgdjt/index.html">市交通委 · 首末班车</a>
-            · <a href="https://ditu.amap.com/ssr/subway/shanghai-3100">高德地铁图</a>
+            <p id="hongqiao-lingang"><strong>从虹桥直接去临港</strong>　10 号线往基隆路，到老西门换 8 号线，坐到沈杜公路后换<a href="#shendu">江平专线</a>。</p>
+            <details>
+                <summary>从枫林去人民广场、徐家汇</summary>
+                <ul class="section-list routes">
+                    <li>
+                        <strong>人民广场</strong>
+                        <span>7 号线（往美兰湖）至常熟路，换 1 号线（往富锦路）。</span>
+                    </li>
+                    <li>
+                        <strong>徐家汇</strong>
+                        <span>7 号线（往美兰湖）至肇嘉浜路，换 9 号线坐一站。</span>
+                    </li>
+                </ul>
+            </details>
+            <p class="travel-note"><time datetime="2026-12-24">2026 年 12 月 24 日</time>核对。线路参考<a href="https://sioc.cas.cn/news/tzgg/202507/t20250704_7879743.html">所方交通指南</a>和<a href="https://ditu.amap.com/ssr/subway/shanghai-3100">高德地铁图</a>，出行前请查<a href="https://jtw.sh.gov.cn/csgdjt/index.html">首末班车</a>和列车终点。</p>
         </section>
     </main>
 

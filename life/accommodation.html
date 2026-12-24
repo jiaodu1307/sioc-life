@@ -17,7 +17,7 @@
         <div class="header-content">
             <a href="../index.html" class="back-link">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                返回首页
+                首页
             </a>
             <h1>住宿指南</h1>
             <a class="campus-hop" href="campus.html">园区导览</a>
@@ -25,29 +25,16 @@
     </header>
 
     <main class="container">
-        <section class="accommodation-section">
+        <section class="accommodation-section" id="details-container">
             <h2 class="section-title">临港园区住宿</h2>
-            <div id="lingang-grid"></div>
-            
-            <div style="margin-bottom: 2rem;">
-                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-light);">枫林园区住宿</h3>
-                <div id="inside-grid" class="dorm-grid">
-                    <!-- Loaded by JS -->
-                    <div style="grid-column: 1/-1; text-align: center;">加载中...</div>
-                </div>
-            </div>
-            
-            <div>
-                <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-light);">其他住宿</h3>
-                <div id="outside-grid" class="dorm-grid">
-                    <!-- Loaded by JS -->
-                    <div style="grid-column: 1/-1; text-align: center;">加载中...</div>
-                </div>
-            </div>
+            <p class="dorm-tip">点照片看实拍和入住说明，点「3D 看房」看布局。</p>
+            <div id="lingang-grid"><span role="status">正在加载住宿资料…</span></div>
+            <h2 class="section-title">枫林园区住宿</h2>
+            <p class="dorm-tip">以下为往届记录。房费、入住对象和收件地址请按本届通知核对。</p>
+            <div id="inside-grid" class="dorm-grid"></div>
+            <h2 class="section-title">其他住宿</h2>
+            <div id="outside-grid" class="dorm-grid"></div>
         </section>
-
-        <!-- Detailed sections will be inserted here by JS -->
-
         <!-- 评论与讨论区域 -->
         <section class="comments-section">
             <div class="comments-container">
@@ -116,7 +103,7 @@
             <p class="room-note"><span id="room-note" aria-live="polite"></span> <a id="room-detail">住宿详情 →</a></p>
         </div>
     </dialog>
-    <button id="backToTopBtn" title="回到顶部">↑</button>
+    <button id="backToTopBtn" title="回到顶部" aria-label="回到顶部">↑</button>
     <script src="../assets/js/common.js"></script>
     <script src="../assets/js/accommodation.js"></script>
 </body>

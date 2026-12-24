@@ -12,6 +12,7 @@ import { categories, courseKeywords, resourceFormat } from './course-index.js';
     const initialType = url.searchParams.get('type');
     let type = Object.keys(categories).includes(initialType) ? initialType : 'all';
     const entries = [];
+    let suggestedType;
 
     function normalize(text) {
         return text.normalize('NFKC').toLowerCase().replace(/[()\s-]/g, '');
@@ -62,13 +63,21 @@ import { categories, courseKeywords, resourceFormat } from './course-index.js';
         const query = search.value.trim();
         const words = query.split(/\s+/).map(normalize);
         let total = 0;
+        suggestedType = null;
         for (const { card, category, text } of entries) {
-            card.hidden = (type !== 'all' && type !== category) || !words.every(word => text.includes(word));
+            const matches = words.every(word => text.includes(word));
+            const filtered = type !== 'all' && type !== category;
+            card.hidden = filtered || !matches;
+            if (matches && filtered) suggestedType = category;
             if (!card.hidden) total++;
         }
+        if (total || !query) suggestedType = null;
         filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.type === type));
         clear.hidden = !query && type === 'all';
-        count.textContent = total ? '共 ' + total + ' 门课程' : '没有匹配的课程，试试简称或老师姓名。';
+        clear.textContent = suggestedType ? '查看' + categories[suggestedType] + '课' : '清空筛选';
+        count.textContent = total ? '共 ' + total + ' 门课程' : suggestedType ?
+            categories[type] + '课无匹配，' + categories[suggestedType] + '课有结果。' :
+            '没有匹配的课程，试试简称或老师姓名。';
 
         // 让分享链接和浏览器返回操作保留当前筛选条件。
         if (query) url.searchParams.set('q', query);
@@ -100,10 +109,11 @@ import { categories, courseKeywords, resourceFormat } from './course-index.js';
             update();
         }));
         clear.addEventListener('click', () => {
-            search.value = '';
-            type = 'all';
+            const keepQuery = !!suggestedType;
+            if (!keepQuery) search.value = '';
+            type = suggestedType || 'all';
             update();
-            search.focus();
+            if (!keepQuery) search.focus();
         });
         tools.hidden = false;
         update();

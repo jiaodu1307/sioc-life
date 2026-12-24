@@ -2,8 +2,8 @@
 // course downloads, full-size photos, third-party resources or partial responses.
 const scope = self.registration.scope;
 const prefix = 'sioc-life:' + scope + ':';
-const version = prefix + '7';
-const allowed = /^(?:index\.html|life\/(?:accommodation|campus|cats|food|entertainment|lingang|transportation|pocket)\.html|study\/(?:courses|resources)\.html|assets\/(?:js\/[\w-]+\.js|css\/[\w-]+\.css|data\/(?:accommodation|cats|food|courses)\.json|images\/(?:mark|campus)\.svg|images\/thumbs\/(?:lingang|宿舍|food|cats)\/[^?#]+\.webp))$/;
+const version = prefix + '8';
+const allowed = /^(?:index\.html|life\/(?:accommodation|campus|cats|food|entertainment|fenglin|lingang|transportation|pocket)\.html|study\/(?:courses|resources)\.html|assets\/(?:js\/[\w-]+\.js|css\/[\w-]+\.css|data\/(?:accommodation|cats|food|courses)\.json|images\/(?:mark|campus)\.svg|images\/thumbs\/(?:lingang|宿舍|food|cats)\/[^?#]+\.webp))$/;
 function canonical(input) {
     const url = new URL(input, scope);
     if (!url.href.startsWith(scope)) return null;

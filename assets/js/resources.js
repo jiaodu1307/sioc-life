@@ -5,8 +5,30 @@ const printButton = document.querySelector('#print');
 printButton.hidden = false;
 printButton.addEventListener('click', () => window.print());
 
+const stages = [...document.querySelectorAll('.stages details')];
+
+// Links from the home search go straight to the relevant checklist.
+function revealStage() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (stages.includes(target)) target.open = true;
+}
+window.addEventListener('hashchange', revealStage);
+revealStage();
+
+// Printing always includes all four stages. Restore the reader's view afterwards.
+let foldedBeforePrint;
+window.addEventListener('beforeprint', () => {
+    if (foldedBeforePrint) return;
+    foldedBeforePrint = stages.filter(stage => !stage.open);
+    foldedBeforePrint.forEach(stage => stage.open = true);
+});
+window.addEventListener('afterprint', () => {
+    foldedBeforePrint?.forEach(stage => stage.open = false);
+    foldedBeforePrint = null;
+});
+
 function showProgress() {
-    document.querySelectorAll('.stages section').forEach(stage => {
+    stages.forEach(stage => {
         const total = stage.querySelectorAll('input').length;
         const done = stage.querySelectorAll(':checked').length;
         stage.querySelector('output').textContent = `已完成 ${done} / ${total}`;
@@ -20,7 +42,7 @@ function storageUnavailable() {
 try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
     if (Array.isArray(saved)) boxes.forEach(box => { box.checked = saved.includes(box.id); });
-    note.textContent = '进度仅存本机浏览器。公用电脑用后请取消勾选。';
+    note.textContent = '点开阶段勾选，进度仅存本机浏览器。';
 } catch {
     storageUnavailable();
 }

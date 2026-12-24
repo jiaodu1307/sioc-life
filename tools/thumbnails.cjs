@@ -12,8 +12,21 @@ async function thumbnail(src, dest) {
         .webp({ quality: 78 }).toFile(dest);
 }
 
+async function catCards() {
+    const folder = path.join(base, 'thumbs', 'cats', 'cards');
+    fs.mkdirSync(folder, { recursive:true });
+    for (const {image} of require('../assets/data/cats.json')) {
+        const name = path.parse(image).name + '.webp';
+        await sharp(path.join('life', image)).autoOrient()
+            .resize({width:360,height:480,fit:'inside',withoutEnlargement:true})
+            .webp({quality:72}).toFile(path.join(folder, name));
+    }
+}
+
 async function build() {
+    if (process.argv.includes('--cat-cards')) return catCards();
     if (!process.argv.includes('--dorms')) {
+        await catCards();
         for (const group of ['lingang', 'cats/主页', 'food']) {
             const folder = path.join(base, group);
             for (const name of fs.readdirSync(folder).filter(name => /\.jpg$/i.test(name))) {

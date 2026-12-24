@@ -63,6 +63,8 @@ const tools = document.querySelector('#food-tools');
 const search = document.querySelector('#food-search');
 const summary = document.querySelector('#food-count');
 const reset = document.querySelector('#food-reset');
+const past = document.querySelector('#past-food');
+const pastCount = document.querySelector('#past-count');
 const filters = tools.querySelectorAll('[data-campus]');
 const groups = document.querySelectorAll('.food-group');
 const initial = new URLSearchParams(location.search).get('campus');
@@ -71,8 +73,10 @@ const cards = [];
 
 function normalize(value) {
     return value.normalize('NFKC').toLowerCase()
-        .replace(/二号楼/g, '2号楼').replace(/七号楼/g, '7号楼')
-        .replace(/[()\s·-]/g, '');
+        .replace(/[()\s·-]/g, '')
+        .replace(/[一二三七](?=号楼|楼|层)/g, n => '零一二三四五六七'.indexOf(n))
+        .replace(/(\d)层/g, '$1楼')
+        .replace(/kfc/g, '肯德基').replace(/starbucks/g, '星巴克');
 }
 
 function externalLink(label, url) {
@@ -140,28 +144,43 @@ function addFood(item) {
         card.classList.add('lingang-nearby');
         text.push('蓝湾天地公交');
     }
-    if (detail) text.push(detail.textContent, campusName + '开餐时间', campusName + '食堂时间');
-    if (item.category === '所内' && item.name.includes('食堂')) text.push(campusName + '食堂');
-    cards.push({ card, campus: item.campus, name: normalize(item.name), text: normalize(text.join('|')) });
+    if (detail) text.push(detail.textContent, '开餐时间', '食堂时间', '三餐时间', '营业时间', '取餐', '校内');
+    if (item.place && item.name.includes('食堂')) text.push(item.place + '号楼食堂');
+    if (item.historical) text.push('往届记录');
+    cards.push({ card, campus: item.campus, historical: item.historical,
+        name: normalize(item.name), text: normalize(text.join('|')) });
 }
 
 function updateFood() {
     const query = search.value.trim();
-    const terms = query.split(/\s+/).map(normalize);
+    // “枫林咖啡” and “枫林 咖啡” should agree, but keep road names intact.
+    const terms = query.replace(/^(临港|枫林)(?!路)(?:园区)?/, '$1 ')
+        .replace(/([一二三七\d])\s+(?=号楼|楼|层)/g, '$1').trim().split(/\s+/).map(normalize);
     const exactName = normalize(query);
     const inCampus = entry => campus === 'all' || entry.campus === campus;
     const exact = cards.some(entry => inCampus(entry) && entry.name === exactName);
-    let count = 0;
+    let count = 0, pastMatches = 0, otherCampus;
     for (const entry of cards) {
-        entry.card.hidden = !inCampus(entry) ||
-            (exact ? entry.name !== exactName : !terms.every(term => entry.text.includes(term)));
-        if (!entry.card.hidden) count++;
+        const matches = exact ? entry.name === exactName : terms.every(term => entry.text.includes(term));
+        entry.card.hidden = !inCampus(entry) || !matches;
+        if (!entry.card.hidden) {
+            if (entry.historical) pastMatches++;
+            else count++;
+        } else if (matches) otherCampus = entry.campus;
     }
+    pastCount.textContent = pastMatches + ' 条';
+    past.open = pastMatches > 0 && (!!query || location.hash === '#past-food');
     groups.forEach(group => { group.hidden = !group.querySelector('.food-card:not([hidden])'); });
     filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.campus === campus));
     reset.hidden = !query;
-    summary.textContent = count ? (campusNames[campus] || '两个园区') + ' · ' + count + ' 条推荐' :
-        '没有匹配的地点，试试其他园区或更短的关键词。';
+    const scope = campusNames[campus] || '两个园区';
+    if (count || pastMatches) {
+        const counts = [count && count + ' 处', pastMatches && '往届 ' + pastMatches + ' 条'].filter(Boolean);
+        summary.textContent = [scope, ...counts].join(' · ');
+    } else {
+        summary.textContent = otherCampus ? scope + '没有匹配，试试' + campusNames[otherCampus] + '园区。' :
+            '没有匹配的地点，试试更短的关键词。';
+    }
     const url = new URL(location.href);
     if (campus === 'all') url.searchParams.delete('campus');
     else url.searchParams.set('campus', campus);
@@ -183,12 +202,20 @@ async function loadFood() {
     }
     search.value = new URLSearchParams(location.search).get('q') || '';
     search.addEventListener('input', updateFood);
+    search.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.isComposing) search.blur();
+    });
     filters.forEach(button => button.addEventListener('click', () => {
-        campus = button.dataset.campus;
+        const next = button.dataset.campus;
+        if (next === campus) return;
+        // A link from home selects one restaurant by name. Leave that selection
+        // when changing campuses, but keep general searches such as “咖啡”.
+        const name = normalize(search.value);
+        if (cards.some(entry => entry.name === name && !entry.card.hidden)) search.value = '';
+        campus = next;
         updateFood();
     }));
     reset.addEventListener('click', () => {
-        campus = 'all';
         search.value = '';
         updateFood();
         search.focus();

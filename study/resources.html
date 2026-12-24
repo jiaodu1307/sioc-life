@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>学业清单与模板 - SIOC生活指南</title>
-    <meta name="description" content="上海有机所研究生的开题、中期、转博和毕业材料整理清单，附研究生部表格入口和课程、组会、计算实验记录模板。">
+    <meta name="description" content="上海有机所研究生开题、中期、转博和毕业清单。在读证明、成绩单、奖学金等官方表格下载，附文献查询和科研记录模板。">
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
     <link rel="stylesheet" href="../assets/css/resources.css">
@@ -14,59 +14,71 @@
 <body>
     <header>
         <div class="header-content">
-            <a class="back-link" href="../index.html">← 返回首页</a>
+            <a class="back-link" href="../index.html">← 首页</a>
             <h1>学业清单与模板</h1>
             <a href="courses.html">课程资料</a>
         </div>
     </header>
     <main class="container">
-        <section class="intro">
-            <h2>按阶段查材料</h2>
-            <p>往届经验供参考，表格与提交要求见<a href="https://sioc.cas.cn/yjsb/tg/jxjw/">研究生部当期通知 ↗</a>。</p>
-            <nav aria-label="跳到指定内容">
-                <a href="#proposal">开题</a><a href="#midterm">中期</a><a href="#doctoral">转博</a>
-                <a href="#graduation">毕业</a><a href="#templates">下载模板 ↓</a><a href="#library">查文献</a>
-            </nav>
-        </section>
-        <div class="head-row">
-            <h2>材料自查</h2>
-            <button type="button" id="print" hidden>打印或存为 PDF</button>
+        <nav class="study-nav" aria-label="学业目录">
+            <a href="#checklist">材料清单</a><a href="#forms">常用表单</a><a href="#templates">记录模板</a><a href="#library">查文献</a>
+        </nav>
+        <div class="study-grid">
+            <section id="checklist">
+                <div class="head-row">
+                    <h2>材料清单</h2>
+                    <button type="button" id="print" hidden>打印或存为 PDF</button>
+                </div>
+                <p id="storage-note">点开相应阶段，逐项勾选。</p>
+                <div class="stages">
+                    <details id="proposal">
+                        <summary>开题报告<output aria-live="polite"></output></summary>
+                        <label><input type="checkbox" id="proposal-forms">下载开题模板、登记表，核对本届材料要求。</label>
+                        <label><input type="checkbox" id="proposal-plan">与导师确认研究问题、依据和进度。</label>
+                        <label><input type="checkbox" id="proposal-copy">核对报告、汇报稿和登记表题目，留存签字件。</label>
+                        <a href="https://sioc.cas.cn/yjsb/pygz/ktbg/">开题模板与登记表 ↗</a>
+                    </details>
+                    <details id="midterm">
+                        <summary>中期考核<output aria-live="polite"></output></summary>
+                        <label><input type="checkbox" id="midterm-forms">备齐中期报告和登记表，对照开题计划标出变更。</label>
+                        <label><input type="checkbox" id="midterm-progress">列出成果、图表、待解决问题与后续安排。</label>
+                        <label><input type="checkbox" id="midterm-review">记录评审意见与修改，确认签字归档。</label>
+                        <a href="https://sioc.cas.cn/yjsb/pygz/zqkh/">中期模板与登记表 ↗</a>
+                    </details>
+                    <details id="doctoral">
+                        <summary>转博考核<output aria-live="polite"></output></summary>
+                        <label><input type="checkbox" id="doctoral-notice">查当批条件，和导师确认网报及交材料的时间。</label>
+                        <label><input type="checkbox" id="doctoral-forms">核对申请表、政治思想鉴定表和当批补充材料。</label>
+                        <label><input type="checkbox" id="doctoral-review">提前约好推荐与签字，保留提交回执。</label>
+                        <a href="https://sioc.cas.cn/yjsb/zsyjsb/zsxx/">转博报名公告 ↗</a>
+                        <a href="https://sioc.cas.cn/yjsb/pygz/zbkh/">转博表格 ↗</a>
+                    </details>
+                    <details id="graduation">
+                        <summary>毕业与离所<output aria-live="polite"></output></summary>
+                        <label><input type="checkbox" id="degree-review">保存培养证明、送审稿、评阅意见和回复。</label>
+                        <label><input type="checkbox" id="degree-final">核对论文封面、定稿审核书及报送单，留存答辩记录。</label>
+                        <label><input type="checkbox" id="degree-leave">核对档案去向和离所手续，交接数据与实验记录。</label>
+                        <a href="https://sioc.cas.cn/yjsb/xwgz/xwsq/">学位申请与论文格式 ↗</a>
+                    </details>
+                </div>
+            </section>
+            <section id="forms">
+                <div class="head-row">
+                    <h2>常用表单</h2>
+                    <a href="https://sioc.cas.cn/yjsb/xzzq/sqbd/">全部表单 ↗</a>
+                </div>
+                <p>点名称下载官方 Word 表格，要求见<a href="https://sioc.cas.cn/yjsb/tg/jxjw/">当期通知 ↗</a>。</p>
+                <dl>
+                    <div><dt>在读证明</dt><dd><a href="https://sioc.cas.cn/yjsb/xzzq/sqbd/202106/P020210608593301529521.docx" aria-label="中文在读证明">中文版</a><a href="https://sioc.cas.cn/yjsb/xzzq/sqbd/202106/P020210608596047557396.docx" aria-label="中英文在读证明">中英文版</a></dd></div>
+                    <div><dt>日常办理</dt><dd><a href="https://sioc.cas.cn/yjsb/xzzq/sqbd/202109/P020210929559549480199.docx">成绩单申请书</a><a href="https://sioc.cas.cn/yjsb/xzzq/sqbd/202106/P020210608587980666400.docx">居住证明</a></dd></div>
+                    <div><dt>奖学金</dt><dd><a href="https://sioc.cas.cn/yjsb/xzzq/sqbd/202109/P020210930569676052604.doc" aria-label="研究生奖学金申请表">研究生申请表</a><a href="https://sioc.cas.cn/yjsb/xzzq/sqbd/202304/P020230414362782159520.doc" aria-label="高校联培研究生奖学金申请表">联培申请表</a></dd></div>
+                    <div><dt>毕业生</dt><dd><a href="https://sioc.cas.cn/yjsb/xzzq/sqbd/202605/P020260509400088367489.doc">就业推荐表</a><a href="https://sioc.cas.cn/yjsb/xzzq/sqbd/202106/P020210608589278055327.doc">毕业生登记表</a></dd></div>
+                </dl>
+            </section>
         </div>
-        <p id="storage-note">按需勾选。</p>
-        <div class="stages">
-            <section id="proposal">
-                <div class="head-row"><h3>开题报告</h3><output aria-live="polite"></output></div>
-                <label><input type="checkbox" id="proposal-forms">下载开题模板、登记表，确认是否另需考核信息表。</label>
-                <label><input type="checkbox" id="proposal-plan">用一页写清问题、依据与进度，和导师确认范围。</label>
-                <label><input type="checkbox" id="proposal-copy">核对报告、汇报稿和登记表题目，留存签字件与回执。</label>
-                <a href="https://sioc.cas.cn/yjsb/pygz/ktbg/">研究生部 · 开题表格 ↗</a>
-            </section>
-            <section id="midterm">
-                <div class="head-row"><h3>中期考核</h3><output aria-live="polite"></output></div>
-                <label><input type="checkbox" id="midterm-forms">备齐中期报告、登记表和开题计划，标出变更。</label>
-                <label><input type="checkbox" id="midterm-progress">列出成果、图表、待解决问题与后续安排。</label>
-                <label><input type="checkbox" id="midterm-review">记录评审意见与修改，确认签字归档。</label>
-                <a href="https://sioc.cas.cn/yjsb/pygz/zqkh/">研究生部 · 中期表格 ↗</a>
-            </section>
-            <section id="doctoral">
-                <div class="head-row"><h3>转博考核</h3><output aria-live="polite"></output></div>
-                <label><input type="checkbox" id="doctoral-notice">核对批次、申请条件及报名和交材料的时间。</label>
-                <label><input type="checkbox" id="doctoral-forms">核对申请表、思想政治鉴定表和转博报告。</label>
-                <label><input type="checkbox" id="doctoral-review">如需推荐或签字，提前约好并留存回执。</label>
-                <a href="https://sioc.cas.cn/yjsb/pygz/zbkh/">研究生部 · 转博表格 ↗</a>
-            </section>
-            <section id="graduation">
-                <div class="head-row"><h3>毕业与离所</h3><output aria-live="polite"></output></div>
-                <label><input type="checkbox" id="degree-review">按版本保存培养证明、送审稿、评阅意见和回复。</label>
-                <label><input type="checkbox" id="degree-final">存好答辩稿、记录和修改清单，核对定稿、签章与回执。</label>
-                <label><input type="checkbox" id="degree-leave">核对学籍、档案去向和离所手续，交接数据与实验记录。</label>
-                <a href="https://sioc.cas.cn/yjsb/xwgz/xwsq/">研究生部 · 学位申请 ↗</a>
-            </section>
-        </div>
-        <p class="forms">成绩单、在读证明和奖学金申请表见<a href="https://sioc.cas.cn/yjsb/xzzq/sqbd/">研究生部下载专区 ↗</a>。</p>
 
         <section id="templates">
-            <h2>空白模板</h2>
+            <h2>记录模板</h2>
             <p>用文本编辑器或 Markdown 软件填写，归档按课题组要求。</p>
             <ul>
                 <li id="notes"><div><h3>研一课程笔记</h3><p>定义、适用条件、错因与六个方向的自测题。</p></div>
@@ -82,16 +94,17 @@
             </ul>
         </section>
         <section id="library">
-            <h2>查文献与全文</h2>
-            <ol>
-                <li><strong>馆藏</strong>　到<a href="https://sioc.cas.cn/lib/">上海有机所图书馆 ↗</a>查电子期刊或馆藏目录。反应和化合物可查 SciFinder、Reaxys。</li>
-                <li><strong>园区外</strong>　查看图书馆的远程访问说明，或按 DOI 查作者公开稿。</li>
-                <li><strong>无馆藏和免费全文</strong>　所内师生可按<a href="https://sioc.cas.cn/lib/service/consult/">文献传递说明 ↗</a>申请，附题名、作者、出处、年份和 DOI。</li>
-            </ol>
-            <p>文献传递服务点在<a href="../life/campus.html?campus=fenglin&amp;place=5">枫林 5 号楼二层 204</a>。服务时间和联系方式见图书馆公告。</p>
+            <h2>查文献与科研软件</h2>
+            <ul>
+                <li><strong>查馆藏</strong>　<a href="https://sioc.cas.cn/lib/">所图书馆 ↗</a>有期刊、馆藏目录和数据库入口。</li>
+                <li><strong>在所外</strong>　按<a href="https://sioc.cas.cn/lib/service/remote/202312/t20231206_6940777.html">远程访问说明 ↗</a>使用 Reaxys 等数据库。SciFinder 的所外权限另看通知。</li>
+                <li><strong>缺全文</strong>　确认无馆藏和免费全文后，所内师生可按<a href="https://sioc.cas.cn/lib/service/consult/">文献传递说明 ↗</a>联系馆员，备好题名和 DOI。服务点在<a href="../life/campus.html?campus=fenglin&amp;place=5">枫林 5 号楼 204 室</a>。</li>
+                <li><strong>开证明</strong>　需要论文收录或引用证明，可申请<a href="https://sioc.cas.cn/lib/service/query/">查收查引服务 ↗</a>。</li>
+                <li><strong>装软件</strong>　<a href="https://sioc.cas.cn/lib/service/software/">ChemDraw、Office 等正版软件获取说明 ↗</a></li>
+            </ul>
         </section>
-        <p class="end-note">填写后的表格、签名和未公开数据请保存在私人目录中。<a href="courses.html">查看课程资料 →</a></p>
+        <p class="end-note">清单仅供参考，提交前请核对研究生部通知。填写后的表格与未公开数据请妥善保管。</p>
     </main>
-    <button id="backToTopBtn" title="回到顶部">↑</button>
+    <button id="backToTopBtn" title="回到顶部" aria-label="回到顶部">↑</button>
 </body>
 </html>

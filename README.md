@@ -4,7 +4,7 @@
 
 ## 网站内容
 
-- [第一次来所](index.html#visit) 按园区提供地址复制、到所路线、俯视图、食堂和宿舍实拍入口。
+- [第一次来所](index.html#visit) 按园区提供地址复制、到所路线、3D 导览、食堂和宿舍实拍入口。
 - [双园区 3D 导览](life/campus.html) 点击楼体或深绿标注即可对照室内实拍与 3D 模型，关闭后回到原来的园区视角。
 - [住宿指南](life/accommodation.html) 提供房型、费用和 3D 看房。7 处住宿共 14 个场景，可旋转、俯视、隐藏上铺，或对照 21 张照片查看同一角度。
 - [餐饮攻略](life/food.html) 可按园区、楼号、路名或菜品搜索，另列缺少近期确认的往届推荐。
@@ -13,8 +13,9 @@
 - [文献检索与传递](study/resources.html#library) 提供馆藏查询、数据库和文献传递入口。
 - [课程资料](study/courses.html) 支持按教师、课程简称与资源名搜索，筛选条件可以用网址分享。
 - [学业清单与模板](study/resources.html) 收录开题、中期、转博与毕业清单，以及课程、组会和计算实验记录模板。勾选项仅保存在访问者浏览器中。
+- [枫林生活指南](life/fenglin.html) 按进门方向标出常用楼栋，区分图书馆开放时间和文献服务时间。
 - [临港生活专区](life/lingang.html) 提供自习、食宿、运动、门禁取件、上网和 45 张园区实拍。楼层按同学反馈标注月份，开放和入住以最新通知为准。
-- [猫猫图鉴](life/cats.html) 点击缩略图查看大图。
+- [猫猫图鉴](life/cats.html) 点卡片看档案，左右滑动切换。仅点原图链接才下载大图。
 
 ## 如何访问
 
@@ -36,6 +37,8 @@ python -m http.server
 3. 在浏览器中访问 `http://localhost:8000`。
 
 提交前在仓库根目录运行 `node tools/check-site.cjs`。它检查站内链接、锚点、模块、图片和课程附件，无需安装依赖。稀疏检出时，未下载的附件只能核对 Git 记录。校验不覆盖外部站点或文件内容。
+
+首页搜索支持同名楼号、常用问句和园区名称。改动后运行 `node tools/check-search.mjs`。每学期核对 [研究生部通知](https://sioc.cas.cn/yjsb/tg/jxjw/) 和课表原件。首页 `#term-notice` 只在 `data-until` 指定的北京时间之前显示，过期后同时从搜索移除。换通知时一并更新标题、网址、时间和搜索词。
 
 ## 贡献
 
@@ -61,7 +64,7 @@ python -m http.server
 
 ### 图片
 
-缩略图随仓库发布，无需线上构建。更新临港、猫猫、餐饮或宿舍的 JPG 后，在装有 Node.js 和 sharp 的环境中运行 `node tools/thumbnails.cjs`，将对应的 WebP 与原图一起提交。只更新宿舍照片可运行 `node tools/thumbnails.cjs --dorms`，它仅处理 `assets/data/accommodation.json` 中列出的照片。请先检查原图是否含定位、证件、人脸或其他不适合公开的信息。
+缩略图随仓库发布，无需线上构建。更新临港、猫猫、餐饮或宿舍的 JPG 后，在装有 Node.js 和 sharp 的环境中运行 `node tools/thumbnails.cjs`，将对应的 WebP 与原图一起提交。只更新图鉴卡片可运行 `node tools/thumbnails.cjs --cat-cards`。只更新宿舍照片可运行 `node tools/thumbnails.cjs --dorms`，它仅处理 `assets/data/accommodation.json` 中列出的照片。请先检查原图是否含定位、证件、人脸或其他不适合公开的信息。
 
 ### 猫猫图鉴 (cats.html)
 编辑 `assets/data/cats.json` 添加新猫猫条目。格式如下：

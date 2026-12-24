@@ -43,25 +43,24 @@
             </div>
             <label class="food-search">
                 <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-                <input id="food-search" type="search" maxlength="80" placeholder="搜店名、菜品、路名或楼号" aria-label="搜索店名、菜品、路名或楼号">
+                <input id="food-search" type="search" maxlength="80" placeholder="搜店名、菜品、路名或楼号" enterkeyhint="search" aria-label="搜索店名、菜品、路名或楼号">
             </label>
         </div>
         <div class="food-summary">
             <span id="food-count" role="status">正在加载餐饮信息…</span>
-            <button type="button" id="food-reset" hidden>清空筛选</button>
+            <button type="button" id="food-reset" hidden>清空搜索</button>
         </div>
         <noscript>请启用 JavaScript 查看全部地点，或通过上方链接查找食堂。</noscript>
 
         <template id="lingang-meals">
             <div class="meal-info">
-                <p>一楼食堂旁的饮料区有两台自助售货机和一台咖啡机。</p>
-                <p>智能外卖柜在<a href="lingang.html#services">西南侧门外</a>，需出园取餐。</p>
                 <dl>
                     <div><dt>早餐</dt><dd>07:00–08:30</dd></div>
                     <div><dt>午餐</dt><dd>11:00–12:30</dd></div>
                     <div><dt>晚餐</dt><dd>17:00–18:30</dd></div>
                 </dl>
-                <p>三餐时间据 2026 年 10 月告示，周末和节假日另查通知。</p>
+                <p>时间据 2026 年 10 月告示，周末和节假日另查通知。</p>
+                <p>食堂旁有两台自助售货机和一台咖啡机。智能外卖柜在<a href="lingang.html#services">西南侧门外</a>，需出园取餐。</p>
                 <details>
                     <summary>开餐告示、菜单与咖啡价格</summary>
                     <p><a href="../assets/images/lingang/IMG_20261010_114128.jpg" target="_blank" rel="noopener">2026 年 10 月 10 日开餐告示 ↗</a></p>
@@ -83,12 +82,12 @@
             </div>
             <div class="food-grid"></div>
         </section>
-        <section class="food-group" id="past-food" hidden>
-            <h2>往届推荐</h2>
-            <p>出发前请核实地址和营业情况。</p>
+        <details class="food-group" id="past-food" hidden>
+            <summary>往届记录 <span id="past-count"></span></summary>
+            <p>近期营业情况未确认，出发前请核实地址。</p>
             <div class="food-grid"></div>
-        </section>
-        <p class="food-note">临港就餐信息更新于 <time datetime="2026-12-24">2026 年 12 月 24 日</time>。菜单、价格和时间以现场为准，请核对地图分店地址。</p>
+        </details>
+        <p class="food-note"><time datetime="2026-12-24">2026 年 12 月 24 日</time>整理。菜单、价格和营业时间以现场为准。</p>
 
         <!-- 评论与讨论区域 -->
         <section class="comments-section" id="discuss">
@@ -105,7 +104,7 @@
         </section>
     </main>
 
-    <button id="backToTopBtn" title="回到顶部">↑</button>
+    <button id="backToTopBtn" title="回到顶部" aria-label="回到顶部">↑</button>
     <script src="../assets/js/food.js"></script>
     <script src="../assets/js/common.js"></script>
 </body>

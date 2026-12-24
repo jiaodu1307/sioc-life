@@ -182,8 +182,8 @@ function showSite(nextKey, initial = 0, plan = false) {
     byId('plan').title = '切换俯视，起始方向为上北下南';
     byId('dining').href = 'food.html?campus=' + key;
     byId('sports').href = 'entertainment.html#' + key;
-    byId('gallery').href = key==='lingang' ? 'lingang.html' : 'https://sioc.cas.cn/about/yq/';
-    byId('gallery').textContent = key==='lingang' ? '临港生活专区' : '官网园区风貌';
+    byId('gallery').href = key==='lingang' ? 'lingang.html' : 'fenglin.html';
+    byId('gallery').textContent = key==='lingang' ? '临港生活专区' : '枫林生活指南';
     byId('scope').textContent = site.summary;
     byId('basis').textContent = site.note;
     linkList('sources', site.sources);

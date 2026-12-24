@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="按课程、老师或资料名称搜索上海有机所往届专业必修课和选修课的复习资料。">
+    <meta name="description" content="按课程、老师或资料名称搜索上海有机所往届专业必修课和选修课的复习资料，查看研究生部课表及 Seminar 安排。">
     <title>专业课程资料 - SIOC生活指南</title>
     <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../assets/css/common.css">
@@ -16,23 +16,23 @@
         <div class="header-content">
             <a href="../index.html" class="back-link">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                返回首页
+                首页
             </a>
             <h1>专业课程资料</h1>
-            <div aria-hidden="true"></div>
+            <a href="resources.html">学业清单</a>
         </div>
     </header>
 
     <main class="container catalog">
-        <nav class="catalog-nav" aria-label="学业相关">
-            <p>往届资料，课表请看<a href="https://sioc.cas.cn/yjsb/tg/jxjw/" target="_blank" rel="noopener noreferrer">研究生部通知 ↗</a></p>
-            <a href="resources.html">学业清单与实验模板 →</a>
+        <nav class="catalog-nav" id="schedule" aria-label="研究生部教学安排">
+            <p><span>2026 年秋季</span><a href="https://sioc.cas.cn/yjsb/tg/jxjw/202608/P020260825410080504179.pdf">研一硕士课表 PDF ↗</a><a href="https://sioc.cas.cn/yjsb/tg/jxjw/202608/t20260825_8265125.html">Seminar 安排 ↗</a></p>
+            <a href="https://sioc.cas.cn/yjsb/tg/jxjw/">研究生部最新通知 ↗</a>
         </nav>
 
         <div id="course-tools" role="search" hidden>
             <label class="course-search">
                 <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-                <input id="course-search" type="search" placeholder="搜索课程、老师或资料名称" aria-label="搜索课程、老师或资料名称">
+                <input id="course-search" type="search" aria-controls="course-list" enterkeyhint="search" autocomplete="off" placeholder="搜索课程、老师或资料名称" aria-label="搜索课程、老师或资料名称">
             </label>
             <div class="course-filters" role="group" aria-label="课程类型">
                 <button type="button" data-type="all" aria-pressed="true">全部</button>
@@ -42,7 +42,7 @@
         </div>
 
         <details class="course-note">
-            <summary>部分课件和试题不外传，如何获取？</summary>
+            <summary>往届资料不全？查看课件获取方式</summary>
             <p>应授课老师要求，请勿外传未公开的课件和试题。研一同学请查看年级群，药物所同学可申请加入有机所年级群或<a href="mailto:hantaolin23@mails.ucas.ac.cn">给站长发邮件</a>。</p>
         </details>
 

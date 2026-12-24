@@ -58,6 +58,7 @@ for (const name of ['accommodation', 'cats', 'food', 'courses']) {
     catch (error) { errors.push(file + ' (' + error.message + ')'); continue; }
     for (const item of Object.values(data).flat()) {
         if (name === 'accommodation') anchor(page, item.id);
+        if (name === 'cats') links.push([page, '../assets/images/thumbs/cats/cards/' + path.parse(item.image).name + '.webp', file]);
         for (const image of item.images ?? (item.image ? [item.image] : [])) links.push([page, image, file]);
         for (const resource of item.resources ?? []) {
             // GitHub's raw media URL points to a Git LFS attachment in this repository.
