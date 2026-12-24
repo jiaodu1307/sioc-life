@@ -1,4 +1,5 @@
 import {badminton} from './room-badminton.js';
+import {billiards} from './room-billiards.js';
 
 // The two rooms below are independent reconstructions from one photograph each.
 // Use a regulation table as a scale reference. All room dimensions are estimates.
@@ -185,5 +186,6 @@ export const activities=[
         floorColor:studioFloor, eye:[1.35,2.82,1.58], aim:[5.68,5.38,1.44], fov:66,
         yaw:.69, pitch:.69, note:'整面镜墙，木地板。房间尺寸按实拍估算。', draw:studio
     },
-    badminton
+    badminton,
+    billiards
 ];

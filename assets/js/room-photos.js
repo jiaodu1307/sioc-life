@@ -19,7 +19,7 @@ export const preview=url=>url.replace('/images/dorms/','/images/宿舍/')
 // The first four Lingang images document a sample unit, not a verified part
 // of the occupied bedroom. Keep them in the housing guide only.
 export function interiorPhotos(place,entries) {
-    if (place.activities) return place.activities;
+    if (place.indoor) return place.indoor.photos;
     const entry=entries.find(item=>item.id===place.room);
     const first=entry.id==='outside-g' ? entry.coverPhoto-1 : 0;
     return entry.images.map((url,photo)=>({

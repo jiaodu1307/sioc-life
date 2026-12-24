@@ -12,7 +12,7 @@ const entries=Object.values(JSON.parse(read('assets/data/accommodation.json'))).
     .map(({id,coverPhoto,images})=>({id,coverPhoto,images}));
 const previews={};
 for (const place of places) {
-    if (!place.room && !place.activities) continue;
+    if (!place.room && !place.indoor) continue;
     for (const {url} of interiorPhotos(place,entries)) {
         const thumb=preview(url);
         if (!/^\.\.\/assets\/images\/thumbs\/(宿舍|lingang)\/[^.]+\.webp$/.test(thumb)) throw Error(thumb);

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, statSync} from 'node:fs';
 import {sites} from '../assets/js/campus-data.js';
 import {activities} from '../assets/js/room-activities.js';
+import {study} from '../assets/js/room-study.js';
 import {interiorPhotos,preview} from '../assets/js/room-photos.js';
 import {rooms} from '../assets/js/room-layouts.js';
 import {buildRoom, frame} from '../assets/js/room-mesh.js';
@@ -92,24 +93,32 @@ assert.equal(sites.lingang.places[4].room,undefined);
 assert.equal(sites.fenglin.places[4].unlocated,true);
 assert.equal(sites.fenglin.places[6].room,'inside-c');
 assert.equal(sites.fenglin.places[8].room,'inside-a');
-const centers=interiorPhotos(sites.lingang.places[2],entries);
-assert.deepEqual(centers.map(x=>x.label),['乒乓球馆','羽毛球馆','镜面活动室']);
-assert.equal(new Set(centers.map(x=>x.photo)).size,activities.length);
-for (const {url,photo,label} of centers) {
-    const scene=activities.find(room=>room.photo===photo);
-    assert.equal(scene?.title,label);
-    for (const ref of [url,preview(url)]) assert(statSync(new URL(ref,page)).size,ref);
-    const shape=buildRoom(scene);
-    assert(shape.buffer.length && shape.buffer.length%30===0 && shape.buffer.every(Number.isFinite),label);
-    const photoPixels=render(shape,'photo');
-    assert.notDeepEqual(render(shape,'orbit'),photoPixels,label);
-    assert.notDeepEqual(render(shape,'plan'),photoPixels,label);
-    if (label==='镜面活动室') {
-        assert(shape.layers.some(layer=>layer.key==='mirror'));
-        assert.notDeepEqual(render(shape,'photo',false,{yaw:.35}),photoPixels);
+const venues=[
+    [1,'study',study,['阶梯教室 02','北侧休息区']],
+    [2,'activities',activities,['乒乓球馆','羽毛球馆','镜面活动室','台球馆']]
+];
+for (const [id,group,models,labels] of venues) {
+    const place=sites.lingang.places[id];
+    assert.equal(place.indoor.group,group);
+    const photos=interiorPhotos(place,entries);
+    assert.deepEqual(photos.map(x=>x.label),labels);
+    assert.equal(new Set(photos.map(x=>x.photo)).size,models.length);
+    for (const {url,photo,label} of photos) {
+        const scene=models.find(room=>room.photo===photo);
+        assert.equal(scene?.title,label);
+        for (const ref of [url,preview(url)]) assert(statSync(new URL(ref,page)).size,ref);
+        const shape=buildRoom(scene);
+        assert(shape.buffer.length && shape.buffer.length%30===0 && shape.buffer.every(Number.isFinite),label);
+        const photoPixels=render(shape,'photo');
+        assert.notDeepEqual(render(shape,'orbit'),photoPixels,label);
+        assert.notDeepEqual(render(shape,'plan'),photoPixels,label);
+        if (label==='镜面活动室') {
+            assert(shape.layers.some(layer=>layer.key==='mirror'));
+            assert.notDeepEqual(render(shape,'photo',false,{yaw:.35}),photoPixels);
+        }
     }
+    console.log('已核对临港 %d 号楼 %d 处实拍、立体与俯视渲染。',id,photos.length);
 }
-console.log('已核对园区内景和 %d 个活动场馆的实拍、立体与俯视渲染。',centers.length);
 const bedroom = rooms[dorm].find(r => r.walk);
 assert(bedroom, '临港缺少整间模型');
 assert.deepEqual([bedroom, ...bedroom.views].map(r => r.photo), [4, 5, 6]);

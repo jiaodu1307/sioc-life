@@ -19,10 +19,10 @@ function accommodation() {
 export function interiorViewer(dialog,onChange,onExit) {
     const get=id=>dialog.querySelector('#space-'+id);
     const image=get('photo');
-    let generation=0,stage,models,photos,current;
-    function updateMode(room,mode) {
+    let generation=0,stage,models,photos,current,guide;
+    function updateMode(room) {
         const item=photos[current];
-        get('caption').textContent=item.floor || room.title;
+        get('caption').textContent=item.floor ? item.floor+' · 布局按实拍估算' : room.title;
     }
     function draw(mode) {
         if (!models) return;
@@ -35,6 +35,7 @@ export function interiorViewer(dialog,onChange,onExit) {
     function choose(index,mode='orbit') {
         current=index;
         const {url,label}=photos[index];
+        get('detail').href=photos[index].guide || guide;
         for (const [i,button] of [...get('choices').children].entries()) {
             button.setAttribute('aria-pressed',i===index);
         }
@@ -70,8 +71,9 @@ export function interiorViewer(dialog,onChange,onExit) {
         get('status').hidden=false;
         get('status').textContent='正在加载室内模型…';
         get('caption').textContent='';
-        get('detail').textContent=place.room?'住宿详情 →':'场馆指南 →';
-        get('detail').href=place.room?'accommodation.html#'+place.room:'lingang.html#sports';
+        get('detail').textContent=place.room?'住宿详情 →':place.indoor.title+'指南 →';
+        guide=place.room?'accommodation.html#'+place.room:place.indoor.guide;
+        get('detail').href=guide;
         if (!dialog.open) dialog.showModal();
         dialog.scrollTop=0;
         try {
@@ -97,11 +99,12 @@ export function interiorViewer(dialog,onChange,onExit) {
             // Keep the photos accessible if the 3D modules fail to load.
             const [{roomStage},layout]=await Promise.all([
                 import('./room-stage.js'),
-                place.room ? import('./room-layouts.js') : import('./room-activities.js')
+                place.room ? import('./room-layouts.js') :
+                    place.indoor.group==='study' ? import('./room-study.js') : import('./room-activities.js')
             ]);
             if (ticket!==generation || !dialog.open) return;
             stage??=roomStage(dialog,get,updateMode);
-            models=place.room ? layout.rooms[place.room] : layout.activities;
+            models=place.room ? layout.rooms[place.room] : layout[place.indoor.group];
             draw(angle);
         } catch (error) {
             if (ticket!==generation || !dialog.open) return;

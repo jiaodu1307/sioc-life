@@ -41,8 +41,20 @@ function normalize(value) {
             '临港宿舍模型', '临港房间', '临港寝室', '临港模型', '临港看房', '临港3D看房', '临港3D宿舍', '3D临港']);
     add('临港 3 号楼宿舍楼层', '临港生活', 'life/lingang.html#dorm',
         ['临港宿舍楼层 临港住宿分配 临港宿舍分配 临港男生宿舍 临港女生宿舍 临港3号楼分配']);
-    add('临港运动与医务室', '临港生活', 'life/lingang.html#sports',
-        ['临港打球 临港健身房 临港乒乓球 临港羽毛球 临港篮球 临港足球 临港舞蹈房 临港医务室']);
+    add('临港自习室与教室', '1 号楼', 'life/lingang.html#study',
+        ['临港教室 临港上课 临港教学楼 临港报告厅 临港研讨室 临港休息区 临港阶梯教室 临港饮水机 临港自习时间 临港插座 临港实验课']);
+    add('临港门禁、快递与外卖', '临港生活', 'life/lingang.html#services',
+        ['临港快递站 临港取件 临港外卖柜 临港取餐 临港南门 临港西南侧门 临港北门 临港进出 临港出入口']);
+    add('临港宿管、报修与医务室', '办事地点', 'life/lingang.html#help',
+        ['临港保洁 临港物业 临港医务室 临港报修 临港值班室 临港研究生部 临港宿管']);
+    add('临港宿舍上网与宽带', '临港生活', 'life/lingang.html#network',
+        ['临港网络 临港校园网 临港园区网 临港上网 临港宽带 临港宿舍网络 临港VPN 临港WiFi 临港电信 临港移动 临港联通']);
+    add('临港台球馆与 KTV', '2 号楼地下一层', 'life/lingang.html#billiards',
+        ['临港KTV 临港唱歌 临港台球 临港桌球 临港活动室']);
+    add('临港宿舍房费与洗衣', '3 号楼', 'life/accommodation.html#outside-g',
+        ['临港洗衣机 临港烘干 临港住宿费 临港房费 临港单人间 临港双人间 临港宿舍费 临港房租']);
+    add('临港运动场馆', '临港生活', 'life/lingang.html#sports',
+        ['临港打球 临港健身房 临港乒乓球 临港羽毛球 临港篮球 临港足球 临港舞蹈房 临港舞蹈室']);
     add('临港宿舍上下铺', '3D 看房', 'life/accommodation.html?room=outside-g&photo=5&view=photo', ['临港床位 临港上下铺']);
     add('临港双人书桌', '3D 看房', 'life/accommodation.html?room=outside-g&photo=6&view=photo', ['临港书桌 临港宿舍书桌']);
     add('临港衣柜内部', '3D 看房', 'life/accommodation.html?room=outside-g&photo=7&view=photo', ['临港衣柜 临港宿舍衣柜']);
@@ -82,6 +94,10 @@ function normalize(value) {
                 // 所公寓 has an internal ID but no public building number.
                 const building = place?.title || id + ' 号楼';
                 const label = place?.title || (place ? building + ' · ' + place.name : building);
+                place?.indoor?.photos.forEach(({label}, i) => {
+                    add(campus + label + ' · 3D', building, 'life/campus.html?campus=' + key + '&place=' + id + '&interior=' + (i+1),
+                        [label + '模型', campus + building + label, campus + label.replace(/\s*0\d$/, '') + '3D']);
+                });
                 const words = [building, place?.short, place?.name, ...(place?.aliases || [])].filter(Boolean);
                 add(label, site.name + ' · 3D', 'life/campus.html?campus=' + key + '&place=' + id,
                     words.flatMap(word => [word, campus + word, site.name + word]), key);

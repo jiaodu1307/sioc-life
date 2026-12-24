@@ -19,15 +19,15 @@ export const sites = {
         // Only draw the four plan footprints when looking up one of them.
         planOnly:[22,23,24,25],
         summary:'浅灰楼体仅示意楼位。选 22–25 号楼查看 3 月图示。',
-        intro:'平峰路进门左侧依次是 1 号楼、2 号楼食堂、3 号楼宿舍。',
-        note:'楼号取自 2026 年 3 月导览牌。西北侧球场、草地和凉棚参照 10 月实拍，2–4 号楼外观参照秋冬照片。道路、层数和距离均有简化，住宿信息更新至 12 月。',
+        intro:'南门进园左侧依次是 1 号楼教学楼、2 号楼食堂和 3 号楼宿舍。',
+        note:'楼号取自 2026 年 3 月导览牌。西北侧球场、草地和凉棚参照 10 月实拍，2–4 号楼外观参照秋冬照片。楼层用途和开放时间据 12 月同学反馈，以现场通知为准。道路、层数及室内布局均为示意。',
         sources:[['3 月导览牌',photo('120916')],['入口与旗台',entrancePhoto],['2 号楼与宿舍',diningPhoto],['4 号楼与球场',outdoorPhoto],['上海有机所 · 园区介绍',visit],['上海有机所 · 食堂楼层',notice],['建设方 · 一期实景',construction]],
         roads:[['江山路',0,-157],['正旭路',-143,0],['正博路',143,0],['平峰路',0,157]],
         blocks:[
             [1,-96,108,40,60,6,'brick'],[1,-56,122,40,32,5,'brick'],
             [2,-83,45,64,34,3,'hall'],[2,-94,25,42,7,3,'brick'],
             [3,-83,-3,59,15,12,'red'],[4,-100,-56,35,16,13,'red'],
-            [5,87,119,80,26,7,'brick'],
+            [5,87,119,80,26,9,'brick'],
             [6,60,-114,15,11,1,'muted'],[7,60,-134,15,10,1,'muted'],
             [8,86,-124,13,27,2,'muted'],[9,121,-122,20,30,2,'muted'],
             [10,-27,-121,17,30,2,'muted'],
@@ -53,19 +53,25 @@ export const sites = {
             [69,29,10,0,4],[-111,-133,9,0,6],[-10,-112,10,0,6]],
         paths:[[-31,30,29,-56],[18,30,26,-56]],
         places:{
-            90:{title:'平峰路入口',short:'平峰路入口',name:'南侧大门',aliases:['南门','大门','平峰路大门'],point:[0,149,4],focus:[.22,.63,3.6],text:'南门在平峰路 90 号，江山路正博路公交站在园区北侧。访客按接待通知入园。',links:[['交通与换乘','transportation.html#lingang'],['入口实拍',entrancePhoto],['所方地址',notice]]},
+            90:{title:'平峰路入口',short:'平峰路入口',name:'南侧大门',aliases:['南门','大门','平峰路大门'],point:[0,149,4],focus:[.22,.63,3.6],text:'南门在平峰路 90 号，江山路正博路公交站在园区北侧。访客按接待通知入园。',links:[['交通与换乘','transportation.html#lingang'],['门禁与取件','lingang.html#services'],['入口实拍',entrancePhoto],['所方地址',notice]]},
             92:{title:'临港室外球场',short:'室外球场',name:'篮球场与足球场',aliases:['篮球场','足球场','运动场','室外运动场','草坪','凉棚'],point:[-59,-112,1],focus:[.09,1.3,3.45],text:'4 号楼旁草地以北，蓝色为篮球场，绿色为足球场。预约看现场通知。',links:[['球场实拍',outdoorPhoto],['临港运动指南','lingang.html#sports'],['对照 3 月导览牌',photo('120916')]]},
-            1:{name:'公共技术支撑平台',short:'公共平台',text:'2 号楼南侧、平峰路边的 L 形楼。使用阅读空间前请联系接待人。',links:[['建设方介绍',construction],['园区入口实拍',photo('115311')]]},
+            1:{name:'教学楼',short:'教学楼',roof:[-83,125,28],aliases:['公共技术支撑平台','公共平台','教室','阶梯教室','自习室','报告厅','研讨室','休息区'],
+                indoor:{group:'study',title:'教室',guide:'lingang.html#study',photos:[
+                    {photo:0,label:'阶梯教室 02',floor:'一层 · 西侧',url:'../assets/images/lingang/dec-lecture-02.jpg'},
+                    {photo:1,label:'北侧休息区',floor:'一层 · 北侧',url:'../assets/images/lingang/dec-study-lounge.jpg'}
+                ]},
+                text:'西侧是教室，东侧是实验区。一层北侧可自习，五层自习室和研讨室开放到 23:30。',links:[['上课与自习','lingang.html#study'],['报告厅实拍',photo('121110')],['建设方介绍',construction]]},
             2:{name:'综合服务中心',short:'食堂 · 球馆',
-                activities:[
+                indoor:{group:'activities',title:'场馆',guide:'lingang.html#sports',photos:[
                     {photo:0,label:'乒乓球馆',floor:'一层',url:photo('114304','1010')},
                     {photo:2,label:'羽毛球馆',floor:'一层',url:photo('114315','1010')},
-                    {photo:1,label:'镜面活动室',floor:'二层 · 舞蹈房',url:photo('123003')}
-                ],
-                aliases:['食堂','羽毛球馆','乒乓球馆','健身房','舞蹈房','医务室'],focus:[.54,.86,3.45],text:'一楼有食堂、羽毛球馆和乒乓球馆。健身房、舞蹈房、医务室在二楼，开放以现场为准。',links:[['开餐时间','lingang.html#food'],['运动场馆','lingang.html#sports'],['楼层牌',photo('114146','1010')],['楼外实拍',diningPhoto]]},
-            3:{name:'宿舍楼',short:'宿舍',room:'outside-g',aliases:['学生宿舍','住宿','公寓','研究生宿舍','寝室'],focus:[.35,.63,3.5],text:'食堂北侧带阳台的红楼，现为住宿楼。入住以分配通知为准。',links:[['楼层安排与实拍','accommodation.html#outside-g'],['楼外实拍',diningPhoto]]},
-            4:{name:'宿舍楼 · 开放待确认',short:'4 号楼',aliases:['宿舍','宿舍楼'],focus:[.51,.96,3.5],text:'室外球场旁，红框灰窗。2026 年 12 月同学反馈，目前住在 3 号楼。',links:[['4 号楼实拍',outdoorPhoto],['3 号楼住宿指南','accommodation.html#outside-g'],['室外运动','lingang.html#sports']]},
-            5:{name:'关键技术攻关平台',short:'科研楼',text:'园区东南角，靠近平峰路和正博路。来访请核对楼号。',links:[['建设方介绍',construction],['查看导览牌',photo('120916')]]},
+                    {photo:1,label:'镜面活动室',floor:'二层 · 舞蹈室',url:photo('123003')},
+                    {photo:3,label:'台球馆',floor:'地下一层 · 从 2、3 号楼间下楼',url:'../assets/images/lingang/dec-billiards.jpg',guide:'lingang.html#billiards'}
+                ]},
+                aliases:['食堂','羽毛球馆','乒乓球馆','健身房','舞蹈房','舞蹈室','医务室','台球馆','KTV'],focus:[.54,.86,3.45],text:'一层有食堂、羽毛球馆和乒乓球馆，二层有健身房、舞蹈室和医务室。台球馆和 KTV 在地下一层。',links:[['开餐时间','lingang.html#food'],['运动场馆','lingang.html#sports'],['楼层牌',photo('114146','1010')],['楼外实拍',diningPhoto]]},
+            3:{name:'宿舍楼',short:'宿舍',room:'outside-g',aliases:['学生宿舍','住宿','公寓','研究生宿舍','寝室','宿管'],focus:[.35,.63,3.5],text:'食堂北侧带阳台的红楼，一层有宿管和休息区。硕博住双人间，入住以分配通知为准。',links:[['楼层安排与实拍','accommodation.html#outside-g'],['宿舍上网','lingang.html#network'],['楼外实拍',diningPhoto]]},
+            4:{name:'宿舍楼 · 暂未使用',short:'4 号楼',aliases:['宿舍','宿舍楼'],focus:[.51,.96,3.5],text:'室外球场旁，红框灰窗。据 2026 年 12 月同学反馈，目前住在 3 号楼。',links:[['4 号楼实拍',outdoorPhoto],['3 号楼住宿指南','accommodation.html#outside-g'],['室外运动','lingang.html#sports']]},
+            5:{name:'实验楼',short:'实验楼',roof:[110,119,40],aliases:['关键技术攻关平台','科研楼','基础实验室','实验课'],text:'园区东南角。据 2026 年 12 月同学反馈，目前使用一、二层和九层。基础实验室在九层，工位和柜子在实验室外。',links:[['建设方介绍',construction],['查看导览牌',photo('120916')]]},
             11:{name:'平峰路一侧的中轴位置',short:'中轴',secondary:true,text:'在 12、13 号楼南侧。仅标示导览牌上的位置，建设情况待核实。',links:[['查看导览牌',photo('120916')]]}
         }
     },

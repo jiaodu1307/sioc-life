@@ -132,7 +132,7 @@ p { margin:0; }
 .welcome .actions .primary:hover { background:#fff1df; }
 #dorm .actions { margin:0 0 16px; }
 .cover,.pair a,.rooms a { display:block; position:relative; overflow:hidden; background:#32665d; isolation:isolate; color:white; }
-.cover,.pair a { cursor:zoom-in; }
+.cover,.pair a[data-photo] { cursor:zoom-in; }
 .cover { height:100%; min-height:260px; }
 .cover img,.pair img,.rooms img { width:100%; height:100%; position:absolute; inset:0; object-fit:cover; z-index:-1; }
 .cover img { object-position:50% 73%; }
@@ -151,7 +151,15 @@ dd { margin:0; }
 .pair,.rooms { display:grid; grid-template-columns:1.48fr 1fr; gap:10px; }
 .pair a,.rooms a { border-radius:12px; }
 .pair a { min-height:230px; }
-.courts { grid-template-columns:1fr 1fr; }
+.study,.courts { grid-template-columns:1fr 1fr; }
+.source { margin-top:12px; }
+.services { align-items:start; }
+.block summary { color:var(--primary-color); cursor:pointer; font-weight:650; padding:8px 0; }
+.block details { padding:2px 14px; background:#eaf3ee; border-radius:10px; }
+.block details[open] { padding-bottom:12px; }
+.block details p,.rates { margin-top:8px; font-size:.93rem; }
+.block .rates div { grid-template-columns:3.5rem 1fr; }
+#dorm .text p+p { margin-top:8px; }
 .courts img { object-position:43% center; }
 .floors { margin:0 0 10px; }
 .floors div { display:grid; grid-template-columns:7rem 1fr; padding:6px 0; border-top:1px solid #dce4e1; }
@@ -192,6 +200,8 @@ dd { margin:0; }
     .cover img { object-position:50% 79%; }
     .cover span { inset:0 auto auto 0; padding:8px 10px 20px; background:linear-gradient(#06272fa1,transparent); width:100%; }
     .jump { margin-top:12px; font-size:.89rem; }
+    .source { font-size:.8rem; }
+    .block .text p:not(.note),#network p:not(.note) { font-size:.95rem; }
     .block { padding:23px 0; gap:13px; }
     .times { margin:13px 0; padding:10px 0; }
     .times dd { font-size:clamp(.78rem,3.8vw,1.04rem); }
@@ -200,13 +210,16 @@ dd { margin:0; }
     .rooms a { aspect-ratio:.95; }
     .rooms span,.pair span { font-size:.84rem; padding:25px 7px 7px; }
     .floors div { grid-template-columns:5.7rem 1fr; font-size:.95rem; }
+    #study .floors div { grid-template-columns:3.5rem 1fr; }
+    #sports .floors div,#dorm .floors div { grid-template-columns:5rem 1fr; }
     .filters button { font-size:.83rem; padding:8px; }
     .filters { gap:5px; }
     #photo-count { font-size:.8rem; }
 }
 @media(max-width:370px) {
     .welcome>div { padding:14px; }
-    .jump a { font-size:.77rem; }
+    .jump a { font-size:.85rem; }
+    .pair span { font-size:.78rem; }
     .times dd { font-size:.75rem; }
     .filters button { padding:6px; font-size:.8rem; }
     .actions { gap:8px; }

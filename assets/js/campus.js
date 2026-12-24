@@ -13,7 +13,7 @@ let site, key, selected, geometry, markers, pending, showPlanBlocks;
 const clamp = (n,min,max) => Math.min(max,Math.max(min,n));
 const nameOf = id => site.places[id]?.title || id + ' 号楼';
 const pointers = new Map();
-const hasInterior = place => !!(place?.room || place?.activities);
+const hasInterior = place => !!(place?.room || place?.indoor);
 const dialog=byId('interior');
 const portable=!!byId('pocket-interiors');
 
@@ -220,14 +220,15 @@ function showSite(nextKey, initial = 0, plan = false) {
             picture.onerror=()=>picture.remove();
             interior.cover(place).then(src=>picture.src=src).catch(()=>picture.remove());
             const label=document.createElement('span');
-            label.textContent=place.title || id+' 号楼 · '+(place.room?'宿舍':'场馆');
+            label.textContent=place.title || id+' 号楼 · '+(place.indoor?.title || '宿舍');
             link.append(picture,label);
             link.onclick=event=>enter(event,id);
             byId('inside-list').append(link);
         }
         if (place?.unlocated) continue;
         const block = site.blocks.find(b=>b[0]===id);
-        const [x,y,z] = place?.point || [block[1],block[2],block[5]*4.15+3];
+        // Anchor an irregular building on a clear patch of its roof.
+        const [x,y,z] = place?.point || place?.roof || [block[1],block[2],block[5]*4.15+3];
         const el = document.createElement('span');
         el.title = title;
         el.className = place?.point ? 'pin landmark' : 'pin';
@@ -272,7 +273,7 @@ function drawLabels(cam) {
         const number = !!id && !place && !active;
         if (id) {
             const short = place?.short || String(id);
-            const showNumber = place && !place.title && !short.includes('号楼') && (!tiny || active || (key==='lingang' && id<=4));
+            const showNumber = place && !place.title && !short.includes('号楼') && (!tiny || active || (key==='lingang' && id<=5));
             const name = showNumber ? id+' · '+short : active && !place ? nameOf(id) : short;
             if(m.text.data!==name) m.text.data=name;
             el.classList.toggle('active',active);

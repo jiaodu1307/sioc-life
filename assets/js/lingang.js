@@ -81,7 +81,7 @@ for (const link of document.querySelectorAll('.gallery-item, [data-photo]')) {
         const photo = photos.find(item => item.href === link.href);
         if (!photo) return;
         event.preventDefault();
-        sequence = link.hasAttribute('data-photo') ? photos.filter(item => !isMarch(item)) : visible;
+        sequence = link.hasAttribute('data-photo') ? photos.filter(item => isMarch(item) === isMarch(photo)) : visible;
         viewer.showModal();
         showPhoto(sequence.indexOf(photo));
     });
