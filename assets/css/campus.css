@@ -41,8 +41,8 @@ select { padding:8px 12px; border:1px solid #cbded7; min-height:42px; border-rad
     cursor: pointer;
     touch-action: manipulation;
 }
-.pin::before { content: ''; position: absolute; width: 2px; height: 10px; top: 100%; background: white; left: calc(50% - 1px); }
-.pin::after { content: ''; position: absolute; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; top: calc(100% + 5px); left: calc(50% - 4px); background: #127e65; }
+.pin::before { content: ''; position: absolute; width: 2px; height: calc(10px + var(--lift,0px)); top: 100%; background: white; left: calc(50% - 1px + var(--stem,0px)); }
+.pin::after { content: ''; position: absolute; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; top: calc(100% + 5px + var(--lift,0px)); left: calc(50% - 4px + var(--stem,0px)); background: #127e65; }
 .pin.active, .pin:hover { z-index: 2; background: #064f4a; color: white; }
 .pin.active::after { background: #ffa82d; }
 .pin.number { color: #274b47; padding: 3px 5px; font-size: 12px; min-width: 19px; text-align: center; border-radius: 50%; }
@@ -54,6 +54,9 @@ select { padding:8px 12px; border:1px solid #cbded7; min-height:42px; border-rad
 #north span { display: block; font-size: 12px; }
 .pin.landmark:not(.active):not(:hover) { background:#fff5dc; color:#7e481c; }
 .pin.landmark::after { background:#ca7024; }
+.pin.tentative { border:1px dashed #805827; background:#fff6e4; color:#754114; }
+.pin.tentative::after { background:#b76d21; }
+.pin.tentative.active { color:white; border-color:white; }
 #model:focus-visible { outline-offset:-4px; }
 .scene .tool-strip { margin:8px 16px 14px; }
 #hint { display:flex; align-items:center; }

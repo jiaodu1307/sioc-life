@@ -34,16 +34,19 @@ const interior=interiorViewer(dialog,setInteriorURL,()=>{
 function showInterior(number=1) {
     const place=site.places[selected];
     if (!hasInterior(place)) { setInteriorURL(0); return; }
-    const title=place.unlocated ? place.short : nameOf(selected);
+    const title=place.candidate ? nameOf(selected)+' · 楼位待核实' : place.unlocated ? place.short : nameOf(selected);
     interior.open(site.name.slice(0,2)+' · '+title,place,number);
 }
 
 // Only explicit clicks enter a building. Existing map links, including the
 // return link in the housing guide, still show its location from outside.
-function visit(id,fromList=false) {
+function visit(id,source='map') {
+    const fromList=source==='list';
     closeTools();
     if (id!==selected || !hasInterior(site.places[id])) selectPlace(id,fromList);
-    if (!hasInterior(site.places[selected])) {
+    // A tentative match must show its evidence before suggesting a room.
+    // Explicit room cards go directly to the documented interior.
+    if (!hasInterior(site.places[selected]) || (site.places[selected].candidate && source!=='room')) {
         if (fromList) showModel();
         return;
     }
@@ -111,7 +114,9 @@ function focusPlace(on) {
     view.x=view.y=0;
     view.zoom=1;
     if (on && marker) {
-        view.target=[marker.x,marker.y,marker.z*.47];
+        // A label may sit on a far corner. Aim at the whole building in close-up.
+        const block=site.cornerLot && site.blocks.find(b=>b[0]===selected);
+        view.target=block ? [block[1],block[2],block[5]*2.075] : [marker.x,marker.y,marker.z*.47];
         const [yaw,pitch,zoom]=marker.place?.focus ?? (marker.place?.point ? [-.12,1.1,3.2] : [-.62,.62,2.45]);
         view.zoom=zoom;
         if (view.pitch!==Math.PI/2) {
@@ -205,7 +210,7 @@ function showSite(nextKey, initial = 0, plan = false) {
         const place = site.places[id];
         const title = place?.short || nameOf(id);
         const suffix = site.planOnly?.includes(id) ? ' · 3 月图示' : '';
-        const option = !place || place.title || place.unlocated ? title :
+        const option = !place || place.title || place.unlocated || place.candidate ? title :
             nameOf(id)+' · '+(title.includes('号楼') ? place.name : title);
         groups[hasInterior(place)?0:place?1:2].append(new Option(option+suffix,id));
         if (hasInterior(place) && !place.unlocated) {
@@ -233,7 +238,10 @@ function showSite(nextKey, initial = 0, plan = false) {
         el.title = title;
         el.className = place?.point ? 'pin landmark' : 'pin';
         el.dataset.id=id;
-        if (hasInterior(place)) {
+        if (place?.candidate) {
+            el.classList.add('tentative');
+            el.title=place.candidate+' · 楼号待核实';
+        } else if (hasInterior(place)) {
             el.title=title+' · 看室内实拍与 3D';
             el.classList.add('indoor');
             el.append(document.createElement('i'));
@@ -261,7 +269,7 @@ function drawLabels(cam) {
     const tiny = cam.width < 540;
     const used = [];
     const diningId = key==='lingang' ? 2 : 7;
-    const priority = m=> m.id===selected ? 7 : hasInterior(m.place) ? 6 : m.id===90 ? 5 : m.id===diningId ? 4 :
+    const priority = m=> m.id===selected ? 7 : m.place?.candidate ? 1 : hasInterior(m.place) ? 6 : m.id===90 ? 5 : m.id===diningId ? 4 :
         m.place?.point || m.id===null ? 2 : m.place ? 3 : 1;
     const ordered = [...markers].sort((a,b)=>priority(b)-priority(a));
     for (const m of ordered) {
@@ -269,27 +277,39 @@ function drawLabels(cam) {
         const active = id===selected;
         if (mainOnly && !active && (!place || place.secondary)) {el.hidden=true;continue;}
         if (site.planOnly && (showPlanBlocks ? id===92 : site.planOnly.includes(id))) {el.hidden=true;continue;}
-        if (view.target && !active && id) {el.hidden=true;continue;}
+        if (view.target && (site.cornerLot || (!active && id))) {el.hidden=true;continue;}
         const number = !!id && !place && !active;
         if (id) {
-            const short = place?.short || String(id);
-            const showNumber = place && !place.title && !short.includes('号楼') && (!tiny || active || (key==='lingang' && id<=5));
+            const short = place?.candidate && !active ? place.candidate : place?.short || String(id);
+            const showNumber = place && !place.candidate && !place.title && !short.includes('号楼') && (!tiny || active || (key==='lingang' && id<=5));
             const name = showNumber ? id+' · '+short : active && !place ? nameOf(id) : short;
             if(m.text.data!==name) m.text.data=name;
             el.classList.toggle('active',active);
             el.classList.toggle('number',number);
         }
         const [px,py]=cam.screen(m.x,m.y,m.z);
-        const y=py-(id && !number ? 23:0);
-        const w=(tiny?11:13)*el.textContent.replace(/[0-9 ·]{2}/g,'x').length+(number?8:tiny?13:20)+(hasInterior(place)?(tiny?15:18):0);
-        const h=number?18:tiny?23:27;
-        const box=[px-w/2,y-h/2,px+w/2,y+h/2];
-        const overlap=used.some(([a,b,c,d])=> box[0]<c+3 && box[2]>a-3 && box[1]<d+3 && box[3]>b-3);
-        el.hidden = !active && (overlap || box[0]<0 || box[2]>cam.width || box[1]<0 || box[3]>cam.height);
-        if (!el.hidden) {
+        const w=(tiny?11:13)*el.textContent.replace(/[0-9 ·]{2}/g,'x').length+(number?8:tiny?13:20)+(el.classList.contains('indoor')?(tiny?15:18):0);
+        const h=number?18:tiny?(hasInterior(place)?30:26):28;
+        // Keep the dot anchored to its roof when an adjacent tower crowds a label.
+        const lead=!!id && !number && site.cornerLot;
+        const x=lead ? clamp(px,w/2+4,cam.width-w/2-4) : px;
+        const lifted=lead && !place.point;
+        let placed=false;
+        for (const lift of lifted ? [0,33] : [0]) {
+            const y=py-(id && !number ? 23+lift:0);
+            const box=[x-w/2,y-h/2,x+w/2,y+h/2];
+            const overlap=used.some(([a,b,c,d])=> box[0]<c+3 && box[2]>a-3 && box[1]<d+3 && box[3]>b-3);
+            if (!active && (overlap || box[0]<0 || box[2]>cam.width || box[1]<0 || box[3]>cam.height || Math.abs(x-px)>w/2-5)) continue;
+            if (lead) {
+                el.style.setProperty('--lift',lift+'px');
+                el.style.setProperty('--stem',(px-x)+'px');
+            }
             used.push(box);
-            el.style.transform = `translate(${px}px,${y}px) translate(-50%,-50%)`;
+            el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
+            placed=true;
+            break;
         }
+        el.hidden=!placed;
     }
 }
 
@@ -301,6 +321,10 @@ function draw() {
     // The marker identifies the close-up. Preserve the actual facade colours.
     renderer.render(geometry,cam,view.target ? 0 : selected);
     drawLabels(cam);
+    const stamp=byId('stage').querySelector('.stamp');
+    const heading=view.target && site.cornerLot ? site.places[selected]?.short : '';
+    const caption=heading ? (site.places[selected].candidate ? heading : heading+' · 示意') : '示意模型 · 非等比例';
+    if (stamp.textContent!==caption) stamp.textContent=caption;
     // Project geographic north through the same tilt as the ground plane.
     const north = view.yaw + (site.north ?? 0);
     const bearing = Math.atan2(Math.sin(north), Math.cos(north)*cam.v);
@@ -366,11 +390,11 @@ function restoreMap() {
 function enter(event,id) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    visit(id);
+    visit(id,'room');
 }
 byId('room-entry').onclick=event=>enter(event,selected);
 byId('reset').onclick=restoreMap;
-byId('buildings').onchange=e=>e.target.value==='0'?restoreMap():visit(Number(e.target.value),true);
+byId('buildings').onchange=e=>e.target.value==='0'?restoreMap():visit(Number(e.target.value),'list');
 document.querySelectorAll('[data-site]').forEach(btn=>btn.onclick=()=>showSite(btn.dataset.site));
 canvas.addEventListener('wheel',e=>{
     if(e.ctrlKey || e.metaKey) return;

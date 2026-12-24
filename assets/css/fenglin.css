@@ -13,7 +13,7 @@ figcaption { margin-top:7px; font-size:.8rem; color:#d2ebe1; text-align:center; 
 .plan {
     display:grid; gap:7px; padding:12px 12px 5px; border-radius:12px;
     grid-template-columns:1fr 1.42fr .38fr 1fr 1fr;
-    grid-template-areas:" . one path . ." "five five path three three" "court court path lawn six" "dorm seven path lawn two" "road road road road road";
+    grid-template-areas:"one one path . ." "five five path three three" "west court path lawn six" "dorm seven path lawn two" "road road road road road";
     background:#e5f1eb; font-size:clamp(.81rem,1.3vw,1rem); color:#194f4a; text-align:center;
 }
 .plan span { display:grid; align-content:center; padding:5px 0; border-radius:6px; background:white; }
@@ -25,6 +25,7 @@ figcaption { margin-top:7px; font-size:.8rem; color:#d2ebe1; text-align:center; 
 .six { grid-area:six; }
 .seven { grid-area:seven; }
 .dorm { grid-area:dorm; }
+.plan .west-wing { grid-area:west; border:1px dashed #ac9165; background:#faf8ef; color:#725731; font-size:.92em; text-wrap:balance; }
 .plan .court { grid-area:court; background:#c4e0f0; }
 .plan .lawn { grid-area:lawn; background:#c2e2bc; }
 .plan .road { grid-area:road; background:none; border-top:2px solid white; }

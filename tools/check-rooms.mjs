@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync, statSync} from 'node:fs';
 import {sites} from '../assets/js/campus-data.js';
+import {buildModel} from '../assets/js/campus-model.js';
+import {camera,createRenderer} from '../assets/js/campus-renderer.js';
 import {activities} from '../assets/js/room-activities.js';
 import {study} from '../assets/js/room-study.js';
 import {interiorPhotos,preview} from '../assets/js/room-photos.js';
@@ -90,9 +92,39 @@ for (const site of Object.values(sites)) {
 // standalone guide. In particular Lingang 4 is not the Fenglin residence.
 assert.deepEqual(interiorPhotos(sites.lingang.places[3],entries).map(x=>x.photo),[4,5,6]);
 assert.equal(sites.lingang.places[4].room,undefined);
-assert.equal(sites.fenglin.places[4].unlocated,true);
+// Do not silently upgrade an inferred footprint to a confirmed residence.
+const west=sites.fenglin.places[4];
+assert.equal(west.room,'inside-b');
+assert.equal(west.candidate,'西侧长楼');
+assert.match(west.short,/推测/);
+assert.match(west.text,/未能确认楼号/);
+assert.deepEqual(interiorPhotos(west,entries).map(x=>x.photo),[0]);
 assert.equal(sites.fenglin.places[6].room,'inside-c');
 assert.equal(sites.fenglin.places[8].room,'inside-a');
+// Render the roof anchors using the same depth buffer as the fallback map.
+const site=sites.fenglin;
+const meshF=buildModel(site);
+assert(meshF.length && meshF.length%21===0 && meshF.every(Number.isFinite));
+const ctx={
+    createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),
+    putImageData(){}
+};
+const renderer=createRenderer({
+    getContext:type=>type==='2d'?ctx:null,
+    getBoundingClientRect(){return {left:0,top:0,width:this.width,height:this.height};}
+});
+for(const [yaw,pitch] of [[site.yaw,site.pitch],[-site.north,Math.PI/2]]) {
+    const cam=camera({yaw,pitch,zoom:1,x:0,y:0},800,625,site);
+    renderer.render(meshF,cam,0);
+    for(const [key,place] of Object.entries(site.places)){
+        const id=Number(key);
+        const b=site.blocks.find(b=>b[0]===id);
+        const point=place.roof || place.point || [b[1],b[2],b[5]*4.15+3];
+        const hit=renderer.pick(...cam.screen(...point));
+        assert.equal(hit,id,'枫林地图标注落在别的楼上 '+id);
+    }
+}
+console.log('已核对枫林立体和正北俯视图的楼顶及地标落点。');
 const venues=[
     [1,'study',study,['阶梯教室 02','北侧休息区']],
     [2,'activities',activities,['乒乓球馆','羽毛球馆','镜面活动室','台球馆']]

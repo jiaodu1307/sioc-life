@@ -14,8 +14,8 @@ export function roomViewer(dialog,data) {
         for(const [id,place] of Object.entries(site.places)) {
             if(!place.room)continue;
             locations.set(place.room,{
-                label:place.unlocated?'园区导览 →':campus==='lingang'?'定位 3 号楼 →':(place.title||id+' 号楼')+'位置 →',
-                url:'campus.html?campus='+campus+'&place='+id+(place.unlocated?'':'&focus=1')
+                label:place.candidate?'楼位推测 →':place.unlocated?'园区导览 →':campus==='lingang'?'定位 3 号楼 →':(place.title||id+' 号楼')+'位置 →',
+                url:'campus.html?campus='+campus+'&place='+id+(place.unlocated || place.candidate?'':'&focus=1')
             });
         }
     }

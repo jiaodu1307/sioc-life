@@ -1,4 +1,5 @@
-import { detailFenglin, fenglinGate } from './campus-fenglin.js';
+import { detailFenglin, courtDetails } from './campus-fenglin.js';
+import { fenglinGate, fenglinLawn } from './fenglin-landmarks.js';
 import { detailLingang, lingangGate, lingangSports } from './campus-lingang.js';
 
 // Local model coordinates: x increases towards the right of the plan, y towards the
@@ -67,7 +68,7 @@ export function buildModel(site,showPlanBlocks=false) {
     if (site.cornerLot) {
         // Only the south and east sides meet public roads. The apartment
         // occupies the short extension at the southwest corner of the site.
-        for (const [x,y,width,depth] of [[18,0,194,216],[-96,74,34,68]]) {
+        for (const [x,y,width,depth] of [[14,0,202,216],[-100,74,26,68]]) {
             box(x,y,width,depth,-7,5,'91b9ad','a8c5b6');
             box(x,y,width,depth,-2,2,'f9f3dd','dbe6ce');
             tile(x,y,width,depth,.06,'c1d9aa');
@@ -141,12 +142,11 @@ export function buildModel(site,showPlanBlocks=false) {
         paint(0,0,.25,15,.32,'fffde8');
         oval(x,y,2.4,2.4,.33,'fffde8');
         oval(x,y,2.1,2.1,.34,'549fcc');
+        courtDetails(draw,x,y);
         object=91;
         const [lx,ly,lw,ld]=site.lawns[0];
         tile(lx,ly,lw-1,ld-1,.16,'91c17c');
-        oval(32,42,8,5,.2,'689c53');
-        oval(32,42,6,3,.24,'de6849');
-        box(32,42,6,1.6,.26,1.9,'f8f1e5');
+        fenglinLawn(draw);
         object=0;
     }
     detail(draw, null);

@@ -476,8 +476,8 @@ select { padding:8px 12px; border:1px solid #cbded7; min-height:42px; border-rad
     cursor: pointer;
     touch-action: manipulation;
 }
-.pin::before { content: ''; position: absolute; width: 2px; height: 10px; top: 100%; background: white; left: calc(50% - 1px); }
-.pin::after { content: ''; position: absolute; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; top: calc(100% + 5px); left: calc(50% - 4px); background: #127e65; }
+.pin::before { content: ''; position: absolute; width: 2px; height: calc(10px + var(--lift,0px)); top: 100%; background: white; left: calc(50% - 1px + var(--stem,0px)); }
+.pin::after { content: ''; position: absolute; width: 7px; height: 7px; border: 1px solid white; border-radius: 50%; top: calc(100% + 5px + var(--lift,0px)); left: calc(50% - 4px + var(--stem,0px)); background: #127e65; }
 .pin.active, .pin:hover { z-index: 2; background: #064f4a; color: white; }
 .pin.active::after { background: #ffa82d; }
 .pin.number { color: #274b47; padding: 3px 5px; font-size: 12px; min-width: 19px; text-align: center; border-radius: 50%; }
@@ -489,6 +489,9 @@ select { padding:8px 12px; border:1px solid #cbded7; min-height:42px; border-rad
 #north span { display: block; font-size: 12px; }
 .pin.landmark:not(.active):not(:hover) { background:#fff5dc; color:#7e481c; }
 .pin.landmark::after { background:#ca7024; }
+.pin.tentative { border:1px dashed #805827; background:#fff6e4; color:#754114; }
+.pin.tentative::after { background:#b76d21; }
+.pin.tentative.active { color:white; border-color:white; }
 #model:focus-visible { outline-offset:-4px; }
 .scene .tool-strip { margin:8px 16px 14px; }
 #hint { display:flex; align-items:center; }
@@ -3535,6 +3538,10 @@ const outdoorPhoto = photo('111129','1010');
 const entrancePhoto = photo('113428','1022');
 const diningPhoto = photo('121416','1130');
 
+const apartments='https://sioc.cas.cn/yjsb/tg/xsbg/202112/t20211213_6297683.html';
+const westWing='https://www.openstreetmap.org/way/372649208';
+const northNeighbour='https://sthj.sh.gov.cn/cmsres/34/348ded62ab3d4bedb129b6060f37471e/005407980934a22c31554fd1fd72646f.pdf#page=20';
+
 const sites = {
     lingang: {
         name:'临港园区', address:'奉贤区平峰路 90 号', gate:0, size:[302,330],
@@ -3602,11 +3609,12 @@ const sites = {
         name:'枫林园区', address:'徐汇区零陵路 345 号', gate:10, size:[230,216],
         // Local x follows Lingling Road towards Fenglin Road. True north is
         // clockwise from the top of this street-aligned plan.
-        north:22*Math.PI/180, pitch:.96, cornerLot:true,
-        summary:'灰楼仅作参照。4 号宿舍楼位置待核实，暂未标点。',
+        north:22*Math.PI/180, yaw:.27, pitch:1.05, cornerLot:true,
+        summary:'灰楼仅供参照。4 号楼位置为推测，请向宿管确认。',
         intro:'零陵路进门左侧是 7 号楼食堂，右侧是君谋楼。',
-        note:'楼位参照零陵路、枫林路、卫星图、中科院会议手册和所方照片。东北侧弧形楼在园外。早期航拍未显示 7 号楼，Google 地图标签可能偏移。俯视图上北下南。',
+        note:'外形参照所方历年照片，楼间距离和高度为示意。卫星图可见球场西侧长楼，未见楼号。北侧弧形楼在园外。俯视图上北下南。',
         sources:[
+            ['所方 · 公寓分类',apartments],['西侧长楼轮廓',westWing],['北邻同号楼 · 第 20 页',northNeighbour],
             ['Google 地图 · 卫星图','https://www.google.com/maps/@31.19445,121.45175,18z/data=!3m1!1e3'],
             ['高德 · 零陵路入口','https://ditu.amap.com/place/B00155LAEO'],
             ['© OpenStreetMap 贡献者','https://www.openstreetmap.org/copyright'],
@@ -3619,41 +3627,45 @@ const sites = {
             ['邻近园区位置图','https://cemps.cas.cn/local/201812/W020181221641388833023.png'],
             ['到达指引',gateInfo]
         ],
-        roads:[['零陵路',-51,101],['枫林路',108,-45]],
+        roads:[['零陵路',-50,102],['枫林路',108,-42]],
         blocks:[
-            [1,-28,-80,55,25,9,'glass'],
-            [2,73,47,36,28,15,'blue'],[2,73,71,36,20,2,'stone'],
-            [3,55,-14,68,17,6,'cream'],
-            [5,-26,-14,44,18,7,'rose'],
-            [6,91,16,23,12,3,'stone'],
-            [7,-22,68,46,22,9,'glass'],[7,-22,82,46,6,2,'stone'],
-            [8,-83,70,32,26,15,'sand']
+            [1,-34,-76,55,23,9,'glass'],
+            [2,73,50,38,28,15,'blue'],[2,73,74,38,20,2,'stone'],
+            [3,53,-15,66,17,6,'cream'],
+            // Physical footprint only. The west wing's number is still unverified.
+            [4,-75,21,14,51,3,'muted'],
+            [5,-26,-16,43,18,7,'rose'],
+            [6,86,19,23,13,3,'stone'],
+            [7,-24,66,48,22,9,'glass'],[7,-24,81,48,8,2,'stone'],
+            [8,-93,71,33,28,15,'sand']
         ],
-        // Context is deliberately excluded from the building picker.
-        context:[[0,-70,18,12,49,3,'muted'],[0,54,-41,34,11,2,'muted']],
-        court:[-41,27,true],
-        walks:[[10,-2,9,183],[21,1,156,7],[-24,-50,72,7],[-55,-48,7,105],
-            [55,-29,89,6],[97,8,7,72],[32,81,48,8],[50,43,6,76],[-21,49,64,7],
-            [-55,42,7,90],[-27,88,150,5],[67,28,34,5],[9,-66,9,28]],
-        lawns:[[31,40,30,69],[-15,24,33,40],[-24,-37,47,14],[35,15,15,12]],
-        trees:[[-52,-100,8,0,7],[-56,-93,0,9,7],[-44,-55,8,0,6],[-48,-42,8,0,6],
-            [-46,-2,8,0,6],[-53,8,0,7,6],[-29,9,7,0,5],[-29,43,7,0,5],[2,14,0,7,5],
-            [17,6,0,10,6],[22,-2,8,0,10],[98,-16,0,8,3],[98,34,0,7,8],
-            [17,88,8,0,11],[-102,89,8,0,8],[-47,90,8,0,6],[-104,48,0,8,5],
-            [21,-57,9,0,9],[18,-94,0,8,4],[92,-96,0,8,5]],
+        // Neutral neighbours and low-rise silhouettes are not numbered POIs.
+        context:[[0,43,-43,36,12,2,'muted'],[0,-42,-96,23,8,2,'muted'],[0,-64,-101,17,8,2,'muted']],
+        court:[-41,26,true],
+        walks:[[10,-1,9,183],[18,1,153,7],[-29,-49,77,7],[-61,-19,7,141],
+            [56,-30,87,6],[99,18,5,92],[34,81,47,8],[50,42,7,79],[-26,49,70,7],
+            [-58,70,8,41],[-22,88,153,5],[73,30,46,6],[-3,-69,7,41],[-66,51,26,5]],
+        lawns:[[31,40,30,69],[-14,24,31,40],[-24,-37,46,12],[62,16,18,15]],
+        trees:[[-72,-92,0,8,6],[-54,-58,8,0,7],[-49,-42,8,0,6],
+            [-49,-2,8,0,6],[-54,7,0,7,6],[-27,8,7,0,5],[-27,43,7,0,5],[2,14,0,7,5],
+            [17,6,0,10,6],[22,-2,8,0,10],[93,-19,0,8,3],[98,38,0,8,7],
+            [17,88,8,0,10],[-105,89,8,0,7],[-46,91,8,0,6],[-107,50,8,0,4],
+            [21,-55,9,0,9],[15,-97,0,9,4],[92,-96,0,8,5],[-66,5,0,9,5]],
         paths:[],
         places:{
-            90:{title:'零陵路入口',short:'345 号门',name:'正门',aliases:['大门','零陵路大门'],point:[10,92,3],text:'零陵路 345 号，近东安路地铁站 1 号口。',links:[['交通与换乘','transportation.html#fenglin'],['大门实景','https://sioc.cas.cn/about/yq/202306/W020230606414567389486.jpg']]},
-            91:{title:'君谋楼外草坪',short:'草坪',name:'大草坪',point:[31,42,1],text:'进门后在主路右侧，君谋楼前。曾举办毕业歌会。',links:[['草坪活动',lawn],['所方实景','https://sioc.cas.cn/about/yq/202306/W020230606414982737149.jpg']]},
-            92:{title:'篮球场',short:'篮球场',name:'室外球场',point:[-41,27,1],text:'主路西侧，7 号楼和 5 号楼之间。开放时间见现场通知。',links:[['运动场地','entertainment.html#fenglin'],['所方公告',court]]},
-            1:{name:'科研楼',short:'1 号楼',text:'从零陵路进门沿主路走，在 5 号楼后。地上九层，含设备层。',links:[['所方建筑介绍','https://www.sioc.ac.cn/news/tzgg/202312/t20231205_6940191.html'],['园区风貌','https://sioc.cas.cn/about/yq/']]},
-            2:{name:'君谋楼',short:'君谋楼',text:'进门右侧，近枫林路口。主楼十五层，裙房两层。一楼报告厅，二楼多功能厅。',links:[['落成与命名','https://sioc.cas.cn/xwzx/tpxw/201111/t20111128_3402998.html'],['近期学术报告','https://sioc.cas.cn/news/xsbg/index.html'],['枫林论坛','https://sioc.cas.cn/yjsb/xywh/zxhd/202604/t20260424_8190947.html']]},
-            3:{name:'科研楼',short:'3 号楼',text:'主路右侧草坪后的六层长楼，正对 5 号楼。',links:[['所方楼宇资料','https://sioc.cas.cn/shkjl/tzgg/202303/t20230314_6697410.html'],['从君谋楼看过去','https://sioc.cas.cn/about/yq/202306/W020230606415346757594.jpg']]},
-            4:{name:'宿舍 · 楼位待核实',room:'inside-b',short:'4 号楼 · 待核',unlocated:true,text:'楼位尚未标注。四人间实拍供参考，入住请核对分配通知。',links:[['看房间照片','accommodation.html#inside-b'],['所方公寓介绍','https://sioc.cas.cn/yjsb/tg/xsbg/202112/t20211213_6297683.html']]},
-            5:{name:'长恭厅与文献服务',short:'长恭厅',aliases:['寿樑厅','寿梁厅','鸣龙厅','文献传递服务点','图书馆','文献服务'],text:'左侧篮球场后。长恭厅、寿樑厅、鸣龙厅在一楼，文献传递服务点在二楼 204。',links:[['长恭厅','https://sioc.cas.cn/news/xsbg/202612/t20261201_8318279.html'],['寿樑厅','https://sioc.cas.cn/news/tzgg/202610/t20261030_8300530.html'],['鸣龙厅','https://sioc.cas.cn/news/tzgg/202506/t20250611_7801804.html'],['图书馆与服务时间','fenglin.html#library'],['文献检索与传递','../study/resources.html#library']]},
-            6:{name:'宿舍',aliases:['六号楼宿舍'],room:'inside-c',short:'6 号楼',preferPlan:true,text:'靠枫林路，在 3 号楼与君谋楼之间。',links:[['所方实景 · 楼号','https://sioc.cas.cn/about/yq/202306/W020230606416020117665.jpg'],['查看宿舍详情','accommodation.html#inside-c']]},
-            7:{name:'食堂与咖啡吧',short:'食堂',text:'进门左侧，所公寓与主路之间。往届记录为一楼咖啡、二楼自选餐、三楼面食，以现场为准。',links:[['枫林吃饭指南','food.html?campus=fenglin'],['三楼面食实拍','../assets/images/food/所食堂三楼面.jpg'],['建设时期照片','https://sioc.cas.cn/news/zhxw/201607/t20160701_6769522.html']]},
-            8:{name:'所公寓',room:'inside-a',short:'所公寓',title:'所公寓',text:'园区西南角，紧邻 7 号楼，共十五层。往届使用零陵路 357 号，寄件前请核对。',links:[['所方位置说明','https://www.sioc.ac.cn/news/tzgg/202209/t20220902_6771816.html'],['公寓房型和设施','accommodation.html#inside-a']]}
+            90:{title:'零陵路入口',short:'345 号门',name:'正门',aliases:['大门','零陵路大门'],point:[10,92,3],focus:[-.12,.43,3.6],text:'零陵路 345 号，近东安路地铁站 1 号口。',links:[['交通与换乘','transportation.html#fenglin'],['大门实景','https://sioc.cas.cn/about/yq/202306/W020230606414567389486.jpg']]},
+            91:{title:'君谋楼外草坪',short:'草坪',name:'大草坪',point:[31,42,3],focus:[0,.43,3.6],text:'进门后在主路右侧，君谋楼前。花坛按建所 70 周年照片复原，布置会变动。',links:[['草坪活动',lawn],['所方实景','https://sioc.cas.cn/about/yq/202306/W020230606414982737149.jpg']]},
+            92:{title:'篮球场',short:'篮球场',name:'室外球场',point:[-41,26,1],focus:[-.16,1.32,3.6],text:'主路西侧，7 号楼和 5 号楼之间。开放时间见现场通知。',links:[['运动场地','entertainment.html#fenglin'],['球赛实景','https://sioc.cas.cn/news/zhxw/202411/t20241120_7443501.html'],['所方公告',court]]},
+            1:{name:'科研楼',short:'1 号楼',focus:[.29,.64,3.1],text:'从零陵路进门沿主路走，在 5 号楼后。地上九层，含设备层。',links:[['所方建筑介绍','https://www.sioc.ac.cn/news/tzgg/202312/t20231205_6940191.html'],['园区风貌','https://sioc.cas.cn/about/yq/']]},
+            2:{name:'君谋楼',short:'君谋楼',roof:[74,75,10],focus:[-.86,.48,2.16],text:'进门右侧，近枫林路口。主楼十五层，裙房两层。一楼报告厅，二楼多功能厅。',links:[['落成与命名','https://sioc.cas.cn/xwzx/tpxw/201111/t20111128_3402998.html'],['近期学术报告','https://sioc.cas.cn/news/xsbg/index.html'],['枫林论坛','https://sioc.cas.cn/yjsb/xywh/zxhd/202604/t20260424_8190947.html']]},
+            3:{name:'科研楼',short:'3 号楼',roof:[41,-15,29],focus:[-.53,.87,3.15],text:'主路右侧草坪后的六层长楼，正对 5 号楼。',links:[['所方楼宇资料','https://sioc.cas.cn/shkjl/tzgg/202303/t20230314_6697410.html'],['从君谋楼看过去','https://sioc.cas.cn/about/yq/202306/W020230606415346757594.jpg']]},
+            4:{name:'宿舍 · 楼位推测',room:'inside-b',short:'4 号楼 · 推测',candidate:'西侧长楼',roof:[-75,-1,13],focus:[1.42,.69,3.5],
+                text:'篮球场西侧、所公寓北侧的长楼可能是 4 号楼。所方将两处公寓分开列出，地图未能确认楼号。入住请向宿管核实。',
+                links:[['公寓分类',apartments],['所方楼宇清单','https://sioc.cas.cn/news/tzgg/202211/t20221121_6771864.html'],['长楼轮廓',westWing]]},
+            5:{name:'长恭厅与文献服务',short:'长恭厅',focus:[.26,.76,3.45],aliases:['寿樑厅','寿梁厅','鸣龙厅','文献传递服务点','图书馆','文献服务'],text:'左侧篮球场后。长恭厅、寿樑厅、鸣龙厅在一楼，文献传递服务点在二楼 204。',links:[['长恭厅','https://sioc.cas.cn/news/xsbg/202612/t20261201_8318279.html'],['寿樑厅','https://sioc.cas.cn/news/tzgg/202610/t20261030_8300530.html'],['鸣龙厅','https://sioc.cas.cn/news/tzgg/202506/t20250611_7801804.html'],['图书馆与服务时间','fenglin.html#library'],['文献检索与传递','../study/resources.html#library']]},
+            6:{name:'宿舍',aliases:['六号楼宿舍'],room:'inside-c',short:'6 号楼',roof:[93,14,14],focus:[-1.48,.46,3.6],text:'靠枫林路，在 3 号楼与君谋楼之间。',links:[['所方实景 · 楼号','https://sioc.cas.cn/about/yq/202306/W020230606416020117665.jpg'],['查看宿舍详情','accommodation.html#inside-c']]},
+            7:{name:'食堂与所史展厅',short:'食堂',roof:[-21,71,39],aliases:['咖啡吧','所史馆','所史展厅','科学家精神教育基地'],focus:[.76,.55,3.1],text:'进门左侧，一楼有科学家精神教育基地。往届记录为二楼自选餐、三楼面食。',links:[['一楼展厅实景','https://shb.cas.cn/hqdj/djzt/kxjjsjyjd/202603/t20260330_8179213.html'],['枫林吃饭指南','food.html?campus=fenglin'],['三楼面食实拍','../assets/images/food/所食堂三楼面.jpg'],['建设时期照片','https://sioc.cas.cn/news/zhxw/201607/t20160701_6769522.html']]},
+            8:{name:'所公寓',room:'inside-a',short:'所公寓',title:'所公寓',roof:[-94,72,64],focus:[.57,.56,2.35],text:'园区西南角，紧邻 7 号楼，共十五层。往届使用零陵路 357 号，寄件前请核对。',links:[['所方位置说明','https://www.sioc.ac.cn/news/tzgg/202209/t20220902_6771816.html'],['公寓房型和设施','accommodation.html#inside-a']]}
         }
     }
 };
@@ -3662,19 +3674,168 @@ return {sites};
 packed["campus-fenglin"]=(()=>{
 // Details from the institute's campus album. Only public facades are modelled.
 // Dimensions and window counts are illustrative.
-function fenglinGate({box,polygon,oval}, x, y) {
-    box(x-10,y,6,4,.2,3.6,'dddeda','fffdf4');
-    box(x-10,y+2,5.7,.25,1.45,1.65,'608087');
-    box(x+14,y,15,2.8,.2,4.2,'cecebf','f6f5e9');
-    const sign=(u,v,z)=>[x+u,y+1.48+v,z];
-    polygon([sign(8,0,1.7),sign(10,0,1.7),sign(9,0,3.5)],'2057a7');
-    for(const h of [1.8,2.8]) box(x+15.7,y+1.46,h>2?6:9,.15,h,.37,'214b85');
-    oval(x+14,y+2.4,7,1.25,.27,'538052');
-    for (let i=0;i<9;i++) box(x+9+i*1.3,y+2.6,.86,.58,.29,.63,i%2?'ed767a':'f9dab9');
+// The podium follows the round corner at Lingling and Fenglin roads.
+function lectureHall({polygon,box},x,y,w,d) {
+    const r=12, east=x+w/2, west=x-w/2, north=y-d/2, south=y+d/2;
+    const outline=[[west,north],[east,north]];
+    for(let i=0;i<=9;i++) {
+        const a=i*Math.PI/18;
+        outline.push([east-r+r*Math.cos(a),south-r+r*Math.sin(a)]);
+    }
+    outline.push([west,south]);
+    for(let i=1;i<outline.length;i++) {
+        const [a,b]=outline[i-1], [c,e]=outline[i];
+        const shade=.79+.23*(c<a?1:0);
+        function band(z,h,colour) {
+            polygon([[a,b,z],[c,e,z],[c,e,z+h],[a,b,z+h]],colour,shade);
+        }
+        band(.26,.65,'bbbab2');
+        for(let f=0;f<2;f++){
+            band(.91+f*4,2.95,'7995a3');
+            band(3.86+f*4,1,'f2f0ea');
+        }
+        const bays=Math.ceil(Math.hypot(c-a,e-b)/3.1);
+        for(let j=0;j<bays;j++) box(a+(c-a)*j/bays,b+(e-b)*j/bays,.35,.35,.27,8.7,'dbdcd6');
+    }
+    polygon(outline.map(([u,v])=>[u,v,8.92]),'c5cbc7');
+    for(let j=0;j<7;j++) box(west+3+j*3.8,y,1,d-2,8.94,.45,'f5f2e8');
+    box(west+8,north+2,13,4,8.95,1.25,'adb9b8','e6e9e4');
+}
+
+// Blue wall numerals on the west ends of Junmou Hall and dorm 6.
+function numberOnWall({box},x,y,z,digit,k) {
+    const stroke=(dy,dz,w,h)=>box(x,y+dy*k,.09,w*k,z+dz*k,h*k,'204693');
+    for(const dz of [0,1,2]) stroke(0,dz,1.27,.25);
+    stroke(-.51,.2,.25,.85);
+    if(digit===6)stroke(-.51,1.2,.25,.85);
+    stroke(.51,digit===6?.2:1.2,.25,.85);
+}
+
+// The side facing the lawn is almost completely blank.
+function dormSix(draw,x,y,w,d) {
+    const {box,tile}=draw;
+    const a=x-w/2;
+    box(x,y,w,d,.26,12.45,'ddc7b9','e1dacf');
+    for(const side of [-1,1]) {
+        const edge=y+side*d/2;
+        for(let f=0;f<3;f++) {
+            for(let j=0;j<6;j++) {
+                const xx=a+2.1+3.76*j;
+                box(xx,edge,2.08,.19,1.25+4.15*f,2.36,'63777f');
+                box(xx,edge+side*.12,.12,.1,1.25+4.15*f,2.36,'e0d6c7');
+            }
+        }
+    }
+    box(a-.04,y-3.8,.16,1.7,.34,11.7,'525e63');
+    for(let j=0;j<3;j++) box(a-.13,y-3.8,.13,1.85,3.95+j*4,.18,'aea99f');
+    numberOnWall(draw,a-.14,y+1.75,5.25,6,1.25);
+    box(x,y,w+.45,d+.45,12.7,.45,'c3bbb1','f4ede0');
+    tile(x,y,w-1,d-1,13.2,'9aa5a0');
+    box(x+4,y,w*.28,4,13.24,1.2,'bcc0b8','e7e6dd');
+}
+
+function westBuilding({box,tile},x,y,w,d) {
+    box(x,y,w,d,.26,11.9,'c7c6b8','a5acaa');
+    for(const side of [-1,1]) {
+        const edge=x+side*w/2;
+        for(let f=0;f<3;f++) {
+            for(let j=0;j<12;j++) box(edge,y+(j-5.5)*4,.16,2.28,1.45+f*3.95,2.25,'748f95');
+        }
+        box(x,y+side*(d/2-2.4),w+1,4.8,.26,12.34,'bdbfaf','787f7b');
+    }
+    tile(x,y,w-1,d-10,12.21,'676f70');
+    box(x,y,2.65,d-8,12.24,.47,'959a96','899292');
+}
+
+function courtDetails({box,polygon},x,y) {
+    const line=(cx,cy,z,r,start,end,width,colour)=>{
+        const p=(a,b)=>[cx+b*Math.cos(a),cy+b*Math.sin(a),z];
+        for(let i=0;i<22;i++) {
+            const a=start+(end-start)*i/22,b=a+(end-start)/22;
+            polygon([p(a,r),p(b,r),p(b,r+width),p(a,r+width)],colour);
+        }
+    };
+    for(const s of [-1,1]){
+        const a=s>0?Math.PI:0;
+        line(x,y+s*12.4,.36,6.6,a,a+Math.PI,.18,'fffde8');
+        line(x,y+s*8.7,.37,1.73,a,a+Math.PI,.16,'fffde8');
+        box(x,y+s*13.5,.16,1.6,3.32,.13,'de7550');
+        line(x,y+s*12.7,3.43,.42,0,Math.PI*2,.14,'e35b29');
+        // Open mesh fencing and paired floodlights.
+        for(let j=-2;j<=2;j++) box(x+j*4.75,y+16*s,.13,.13,.29,4.6,'40656a');
+        for(let j=-3;j<=3;j++) box(x+9.5*s,y+j*4,.12,.12,.29,4.6,'40656a');
+        for(let j=0;j<=5;j++) {
+            box(x,y+16*s,19,.08,.4+j*.88,.07,'658b87');
+            box(x+9.5*s,y,.08,32,.4+j*.88,.07,'658b87');
+        }
+        for(const v of [-11,11]) {
+            box(x+10*s,y+v,.2,.2,.2,8.3,'667578');
+            box(x+9.75*s,y+v,.65,1.65,8.35,.75,'506967','e0eae6');
+            box(x+9.38*s,y+v,.12,1.58,8.38,.6,'fff6cf');
+        }
+    }
+}
+
+// The two buildings along Lingling Road read as a low stepped, banded
+// street frontage and a taller apartment with a recessed middle bay.
+function streetFront({box,tile,polygon},block) {
+    const [id,x,y,w,d,floors]=block;
+    const apartment=id===8, podium=floors===2;
+    const west=x-w/2, east=x+w/2, south=y+d/2;
+    const h=.26+4.15*floors;
+    const stone=apartment?'e3c4a5':'dddcd4';
+    box(x,y,w,d,.26,h-.26,stone,'c3cfcc');
+    for(let f=0;f<floors;f++) {
+        const z=1.03+f*4.15;
+        for(const side of [-1,1]) for(const vertical of [false,true]){
+            const span=vertical?d:w;
+            const pos=(u,dz,offset)=>vertical?[x+side*(w/2+offset),y+u,z+dz]:[x+u,y+side*(d/2+offset),z+dz];
+            const panel=(a,b,bottom,top,c,offset=.09)=>polygon([pos(a,bottom,offset),pos(b,bottom,offset),
+                pos(b,top,offset),pos(a,top,offset)],c,(vertical?-.09:.1)*side+.92);
+            const n=apartment?(vertical?5:7):Math.max(2,Math.round(span/4));
+            const step=(span-1.4)/n;
+            const glass=apartment?2.25:2.84;
+            for(let col=0;col<n;col++){
+                const a=-span/2+.7+step*col;
+                const gap=apartment?.55:.08;
+                const dark=apartment?col===Math.floor(n/2):(f+col)%4===1;
+                panel(a+gap,a+step-gap,0,glass,dark?'466477':apartment?'68818b':'729ba8');
+                panel(a+gap,a+step-gap,glass-.64,glass-.51,'d0e2e4',.15);
+            }
+            if(!apartment) panel(-span/2,span/2,-.48,-.2,'f5f5eb',.16);
+        }
+    }
+    if(apartment) {
+        for(const dir of [-1,1]) {
+            box(x+dir*2.42,south+.05,.74,.67,.26,h,'f7e5cd');
+            box(x+dir*12.28,south+.05,.55,.46,.26,h,'f8dfc5');
+            box(x+dir*7.18,south+.08,8.8,.37,h-1.22,1.28,'c39f86');
+        }
+        box(x,y,4.75,d+.32,.27,h-.25,'c7977b');
+        for(let f=0;f<floors;f++) box(x,y,3.8,d+.56,1.13+4.15*f,2.26,'5c717c');
+        box(x,y,w+.75,d+.75,h,.63,'c6ac94','f3e4cf');
+        tile(x,y,w-1.4,d-1.4,h+.68,'beb5a5');
+        box(x,y+1,w*.52,d*.35,h+.72,2.38,'ab907b','e4d6c3');
+        box(x-3.4,y+1,7.3,5.9,h+3.12,1.1,'bcb2a1','efebdf');
+    } else {
+        box(x,y,w+.75,d+.75,h,.55,'acbabc','fbf9f0');
+        tile(x,y,w-1.5,d-1.2,h+.59,'b0bfc0');
+        if(!podium){
+            box(x-5,y-3,29,7,h+.62,1.48,'839498','c5cecb');
+            for(let j=0;j<6;j++) box(west+6+j*4.5,y-3,3.5,4.3,h+2.13,.48,'b2bdbc','8b999b');
+            box(east-6,y,8,14,h+.62,2.5,'a4b4b4','e1e7e3');
+            box(east+.26,y+1,.55,8,.26,7.37,'507280');
+            box(east+1.3,y+1,4,10,7.65,.44,'adc0bc','f1efe0');
+            for(const v of [-3,5])box(east+2.5,y+v,.44,.44,.26,7.39,'d6d9d1');
+        } else {
+            for(let u=west+1;u<east;u+=5.7) box(u,south+.2,.48,.54,.26,h-.3,'e9e6db');
+        }
+    }
 }
 
 // Return true when the generic building has been replaced in full.
-function detailFenglin({box, tile, polygon}, block) {
+function detailFenglin(draw, block) {
+    const {box,tile,polygon}=draw;
     if (!block) {
         // Tree-lined walk beside the lawn, with low hedges and lamp posts.
         for (const x of [19,44]) {
@@ -3688,8 +3849,12 @@ function detailFenglin({box, tile, polygon}, block) {
         return false;
     }
     const [id,x,y,w,d,floors]=block;
+    if (id===2 && floors===2) { lectureHall(draw,x,y,w,d); return true; }
+    if (id===4) { westBuilding(draw,x,y,w,d); return true; }
+    if (id===6) { dormSix(draw,x,y,w,d); return true; }
+    if (id===7 || id===8) { streetFront(draw,block); return true; }
     if (![1,2,3,5].includes(id)) return false;
-    const tower=id===2 && floors>2;
+    const tower=id===2;
     const west=x-w/2, south=y+d/2, north=y-d/2;
     const h=.26+4.15*floors;
     const wall=id===5?'c69888':id===3?'dcd4bf':'e8e6db';
@@ -3741,11 +3906,13 @@ function detailFenglin({box, tile, polygon}, block) {
             }
             if(id===3) for(let f=1;f<=floors;f++) {
                 const top=4.15*f+.17;
-                panel(-half+.15,half-.15,top-.49,top+.15,'788384',.19);
+                panel(-half+.15,half-.15,top-.67,top+.18,'7d8687',.19);
+                if(!axis) for(let j=0;j<3;j++) panel(-half+.15,half-.15,top-.64+j*.27,top-.54+j*.27,'bdc6c4',.24);
             }
         }
     }
     if(tower) {
+        numberOnWall(draw,west-.32,y+d/2-3.2,13,2,1.55);
         // The covered ground floor and tall unglazed corner are visible from the gate.
         box(west-.25,y-2,2.3,d-7,4.65,.72,'a4aeb6','f2f4ef');
         for (let i=0;i<4;i++) box(west-.75,north+2+6*i,1.6,1.2,.26,4.4,'d8d9d3');
@@ -3753,19 +3920,172 @@ function detailFenglin({box, tile, polygon}, block) {
         box(west+.6,south-3,1.55,6.2,.28,h-.28,'e0e2e0');
     }
     if (id===5) {
+        // A small projection steps back from the main slab on the north side.
+        box(x+9,north-2,11,4,.26,h-.26,'b98c82','dfc8bd');
+        box(x+9,north-2,11.25,4.3,h,.51,'ae9184','eee0d1');
+        for(let i=0;i<floors;i++) box(x+9,north-4,3.3,.23,1.25+4.15*i,2.46,'547079');
         box(x+9,south+.4,17,.85,.28,3.65,'476879');
         box(x+9,south+1,19,3.5,3.94,.5,'b8bcb7','ede9e0');
     }
     box(x,y,w+.6,d+.6,h,.53,'c4c6bd','f4f3ec');
     tile(x,y,w-1.6,d-1.6,h+.56,roof);
     if (id===3 || id===1) {
-        for (let i=0;i<5;i++) box(x-w*.36+i*w*.17,y,w*.14,d*.46,h+.57,1.3,'889594','aab4b5');
-    } else if (!tower && id===2) {
-        for(let i=0;i<6;i++) box(west+4+i*5.5,y,.76,d-3,h+.57,.42,'edf2ef');
+        if(id===1) {
+            for(let i=0;i<5;i++) box(x-w*.36+i*w*.17,y,w*.14,d*.46,h+.57,1.3,'889594','aab4b5');
+            box(x+w/2,y,.37,d*.6,.34,h-.55,'557f95');
+            for(let j=0;j<9;j++)box(x+w/2+.21,y,.12,d*.6,3.8+j*4.15,.26,'c3d9df');
+        }
+        if(id===3) {
+            box(x,y,w-.75,d-.8,h+.57,2.4,'e2e3dc','c5cecb');
+            for(const side of [-1,1]) for(let i=0;i<6;i++) box(x,y+side*(d/2-.36),w-.75,.12,h+.77+i*.36,.23,'747f81');
+            for(let j=0;j<6;j++) box(x-27+j*10.8,y,w*.135,d*.5,h+3,1.15,'8c979a','a1acaf');
+        }
     } else box(x+w*.27,y,w*.22,d*.38,h+.57,1.9,'a0988b','eee9da');
     return true;
 }
-return {fenglinGate,detailFenglin};
+return {courtDetails,detailFenglin};
+})();
+packed["fenglin-landmarks"]=(()=>{
+// Freestanding landmarks facing Lingling Road (+y), after the institute's
+// campus photo album. Sizes are exaggerated for the overview camera.
+function emblem(polygon, x, y, z, r) {
+    const a=[x-r,y,z], b=[x+r,y,z], c=[x,y,z+1.8*r], o=[x,y,z+.55*r];
+    polygon([a,b,o],'102c85');
+    polygon([b,c,o],'1747c5');
+    polygon([c,a,o],'2865e1');
+}
+
+// Extrude a strip in the x/z plane. Each point can vary the stroke width.
+function ribbon(polygon, y, path, width, depth, colour, loop=false) {
+    const n=path.length;
+    const sections=path.map(([x,z,weight=1],i)=>{
+        const a=path[i-1] || path[loop?n-1:0], b=path[i+1] || path[loop?0:n-1];
+        const dx=b[0]-a[0], dz=b[1]-a[1];
+        const k=weight*width*.5/Math.hypot(dx,dz);
+        return [[x-dz*k,y,z+dx*k],[x+dz*k,y,z-dx*k],
+            [x+dz*k,y-depth,z-dx*k],[x-dz*k,y-depth,z+dx*k]];
+    });
+    if (!loop) {
+        polygon(sections[0],colour,.81);
+        polygon(sections[n-1],colour,.86);
+    }
+    for (let i=0;i<(loop?n:n-1);i++) {
+        const [a,b,c,d]=sections[i], [e,f,g,h]=sections[(i+1)%n];
+        const up=e[0]>a[0];
+        polygon([a,b,f,e],colour);
+        polygon([d,c,g,h],colour,.78);
+        polygon([a,e,h,d],colour,up?1.14:.72);
+        polygon([b,f,g,c],colour,up?.72:1.14);
+    }
+}
+
+function flowers(polygon, x, y, z, size, colour) {
+    const peak=[x,y,z+.27], edge=[[x-size,y,z],[x,y-size*.8,z],[x+size,y,z],[x,y+size*.8,z]];
+    edge.forEach((a,i)=>polygon([peak,a,edge[(i+1)%4]],colour,[.86,.78,1,1.09][i]));
+}
+
+function fenglinLawn({box,oval,polygon}) {
+    oval(32,42.5,7.96,3.46,.21,'548b4e');
+    oval(32,42.5,7.58,3.06,.29,'3f7044');
+    oval(32,42.3,7.1,2.27,.34,'a13634');
+    box(31.75,42.35,13.8,1.95,.33,.31,'8e463b','edf0dc');
+
+    // The intertwined hearts rise behind the white lettering.
+    function heart(cx,y,w,h,stroke,colour) {
+        const curve=[[0,0,.64],[-.62,.28],[-.89,.5],[-1,.69],[-.94,.86],[-.76,.97],[-.48,1],[-.2,.92],
+            [0,.77,.54],[.2,.92],[.48,1],[.76,.97],[.94,.86],[1,.69],[.89,.5],[.62,.28]];
+        ribbon(polygon,y,curve.map(([u,v,t])=>[cx+u*w,.72+v*h,t]),stroke,.43,colour,true);
+    }
+    heart(27.84,41.68,2.97,4.78,.74,'c72240');
+    heart(30.88,42.28,2.12,3.51,.64,'ed3846');
+
+    const ring=(cx,cz,rx,rz,slant=0)=>Array.from({length:12},(_,i)=>{
+        const t=i*Math.PI/6;
+        return [cx+rx*Math.cos(t)+slant*Math.sin(t),cz+rz*Math.sin(t)];
+    });
+    const letter=(path,loop=false)=>ribbon(polygon,43.24,path,.48,.42,'fcfcf7',loop);
+    letter([[29.06,2.64],[27.89,2.64],[27.56,2.49],[27.43,2.17],[27.55,1.89],
+        [27.89,1.72],[28.67,1.72],[29,1.54],[29.1,1.2],[28.94,.91],[28.62,.85],[27.28,.85]]);
+    box(29.76,43.03,.44,.42,.64,2.23,'fcfcf7');
+    letter(ring(31.42,1.74,.95,.89),true);
+    letter([[34.56,2.64],[33.8,2.64],[33.24,2.37],[33.01,1.74],[33.24,1.1],[33.8,.85],[34.56,.85]]);
+
+    // Sweeping orange 70 with the blue prism held inside the zero.
+    ribbon(polygon,42.89,[[35.13,4.29,.32],[35.68,3.92],[36.38,3.86],[37.66,4.09,.66],
+        [38.38,4.03,.2],[37.23,3.29,.83],[36.45,2.18],[35.84,.66,1.18]],.66,.52,'f86f34');
+    ribbon(polygon,42.67,ring(37.91,1.81,1.03,.97,.36),.49,.4,'ff8036',true);
+    emblem(polygon,37.91,42.63,1.36,.57);
+    for (let i=-8;i<=8;i++) {
+        const x=32+i*.76, y=44.39-.014*i*i;
+        flowers(polygon,x,y,.45,.68,i%3?'ef4337':'c92032');
+        flowers(polygon,x+.27,y+.72,.39,.66,i%2?'ff8b35':'ff6934');
+    }
+}
+
+// Each pair of digits is a pen position (x, downward z) on a 10 x 10 grid.
+// Strokes let both renderers draw the stone sign without fonts or textures.
+const inscription={
+    中:'1216868212 5059', 国:'1119898111 2373 3575 5357 2777 6677',
+    科:'4001 0343 2029 2307 2345 5162 5364 4695 7079',
+    学:'1122 4052 8173 05039395 257557 0787 575939',
+    院:'19113113253616 5061 43429293 5474 3696 5639 76799997',
+    上:'5058 5484 0989', 海:'0112 0415 0826 5033 4191 44848869 4438 2595 5465 5667 2888',
+    有:'0292 503305 3474 3439 747959 3676 3878',
+    机:'0343 2029 2307 2345 39565171799996',
+    化:'4005 2329 5059799997 9156', 研:'0040 2105 1318383313 5191 4595 616639 8189',
+    究:'4051 04029294 4325 6375 1686899997 534709',
+    所:'40111609 13434616 91616649 6494 8489'
+};
+
+function engrave(polygon, text, x, y, z, size) {
+    for (const char of text) {
+        for (const line of inscription[char].split(' ')) {
+            for (let i=2;i<line.length;i+=2) {
+                const a=x+size*line[i-2], b=z-size*line[i-1];
+                const dx=x+size*line[i]-a, dz=z-size*line[i+1]-b;
+                const k=.54*size/Math.hypot(dx,dz);
+                const u=dz*k, v=dx*k;
+                polygon([[a-u,y,b+v],[a+u,y,b-v],[a+dx+u,y,b+dz-v],[a+dx-u,y,b+dz+v]],'173974');
+            }
+        }
+        x+=size*12;
+    }
+}
+
+function fenglinGate({box,tile,polygon,oval}, x, y) {
+    tile(x,y,18,6,.22,'dcded6');
+    for (const side of [-1,1]) tile(x+side*3.8,y,.14,5.9,.25,'e8b556');
+    // Glazed guard booth on the left. Clear passage between the folded gates.
+    box(x-10.3,y-.12,5.8,4.1,.22,1.13,'c0c8c6');
+    box(x-10.3,y-.12,5.67,4,1.35,1.98,'456779','638591');
+    for (const u of [-13.06,-10.3,-7.54]) box(x+u,y+1.9,.16,.18,1.35,2,'e6eeeb');
+    box(x-10.3,y-.12,6.44,4.65,3.33,.32,'95a5a8','f2f2e8');
+    for (const s of [-1,1]) {
+        const at=u=>x+s*u;
+        box(at(5.03),y,.62,.94,.22,2,'465665','e5e9e7');
+        box(at(5.03),y+.49,.45,.08,1.25,.16,'f38054');
+        box(at(6.29),y,1.97,.36,2.06,.11,'bcc7cd');
+        for (let i=0;i<4;i++) {
+            const u=5.36+i*.49;
+            for (const flip of [0,1]) {
+                const a=at(u+flip*.49), b=at(u+(1-flip)*.49), v=y+.11*flip;
+                polygon([[a,v,.24],[a+.1,v,.24],[b+.1,v,2.08],[b,v,2.08]],flip?'78909a':'485761');
+            }
+        }
+    }
+    // Granite nameplate with a recessed end facing the driveway.
+    box(x+14.93,y,14.58,2.7,.2,4.74,'cccac0','eeeae0');
+    for (const v of [-1.12,1.12]) box(x+7.26,y+v,.8,.46,.2,4.74,'cecfc5','eeeae0');
+    box(x+7.26,y,.8,1.78,4.12,.82,'cecfc5','eeeae0');
+    const front=y+1.4;
+    emblem(polygon,x+9.03,front,3.15,.77);
+    engrave(polygon,'中国科学院',x+11.1,front,4.35,.146);
+    engrave(polygon,'上海有机化学研究所',x+8.08,front,2.62,.126);
+    for (const [u,w] of [[13.46,4.8],[18.19,4.18]]) box(x+u,front,w,.05,.94,.13,'23477c');
+    oval(x+15.1,y+2.4,6.75,1.03,.24,'447447');
+    for (let i=-5;i<=5;i++) flowers(polygon,x+15.1+1.05*i,y+2.4,.32,.81,i%2?'cf506c':'e98f96');
+}
+return {fenglinLawn,fenglinGate};
 })();
 packed["campus-lingang"]=(()=>{
 // The March sign supplies the plan. Autumn views supplement the facades and
@@ -4053,7 +4373,8 @@ function detailLingang({box, tile, polygon}, block) {
 return {lingangGate,lingangSports,detailLingang};
 })();
 packed["campus-model"]=(()=>{
-const { detailFenglin, fenglinGate }=packed["campus-fenglin"];
+const { detailFenglin, courtDetails }=packed["campus-fenglin"];
+const { fenglinGate, fenglinLawn }=packed["fenglin-landmarks"];
 const { detailLingang, lingangGate, lingangSports }=packed["campus-lingang"];
 
 // Local model coordinates: x increases towards the right of the plan, y towards the
@@ -4122,7 +4443,7 @@ function buildModel(site,showPlanBlocks=false) {
     if (site.cornerLot) {
         // Only the south and east sides meet public roads. The apartment
         // occupies the short extension at the southwest corner of the site.
-        for (const [x,y,width,depth] of [[18,0,194,216],[-96,74,34,68]]) {
+        for (const [x,y,width,depth] of [[14,0,202,216],[-100,74,26,68]]) {
             box(x,y,width,depth,-7,5,'91b9ad','a8c5b6');
             box(x,y,width,depth,-2,2,'f9f3dd','dbe6ce');
             tile(x,y,width,depth,.06,'c1d9aa');
@@ -4196,12 +4517,11 @@ function buildModel(site,showPlanBlocks=false) {
         paint(0,0,.25,15,.32,'fffde8');
         oval(x,y,2.4,2.4,.33,'fffde8');
         oval(x,y,2.1,2.1,.34,'549fcc');
+        courtDetails(draw,x,y);
         object=91;
         const [lx,ly,lw,ld]=site.lawns[0];
         tile(lx,ly,lw-1,ld-1,.16,'91c17c');
-        oval(32,42,8,5,.2,'689c53');
-        oval(32,42,6,3,.24,'de6849');
-        box(32,42,6,1.6,.26,1.9,'f8f1e5');
+        fenglinLawn(draw);
         object=0;
     }
     detail(draw, null);
@@ -4487,16 +4807,19 @@ const interior=interiorViewer(dialog,setInteriorURL,()=>{
 function showInterior(number=1) {
     const place=site.places[selected];
     if (!hasInterior(place)) { setInteriorURL(0); return; }
-    const title=place.unlocated ? place.short : nameOf(selected);
+    const title=place.candidate ? nameOf(selected)+' · 楼位待核实' : place.unlocated ? place.short : nameOf(selected);
     interior.open(site.name.slice(0,2)+' · '+title,place,number);
 }
 
 // Only explicit clicks enter a building. Existing map links, including the
 // return link in the housing guide, still show its location from outside.
-function visit(id,fromList=false) {
+function visit(id,source='map') {
+    const fromList=source==='list';
     closeTools();
     if (id!==selected || !hasInterior(site.places[id])) selectPlace(id,fromList);
-    if (!hasInterior(site.places[selected])) {
+    // A tentative match must show its evidence before suggesting a room.
+    // Explicit room cards go directly to the documented interior.
+    if (!hasInterior(site.places[selected]) || (site.places[selected].candidate && source!=='room')) {
         if (fromList) showModel();
         return;
     }
@@ -4564,7 +4887,9 @@ function focusPlace(on) {
     view.x=view.y=0;
     view.zoom=1;
     if (on && marker) {
-        view.target=[marker.x,marker.y,marker.z*.47];
+        // A label may sit on a far corner. Aim at the whole building in close-up.
+        const block=site.cornerLot && site.blocks.find(b=>b[0]===selected);
+        view.target=block ? [block[1],block[2],block[5]*2.075] : [marker.x,marker.y,marker.z*.47];
         const [yaw,pitch,zoom]=marker.place?.focus ?? (marker.place?.point ? [-.12,1.1,3.2] : [-.62,.62,2.45]);
         view.zoom=zoom;
         if (view.pitch!==Math.PI/2) {
@@ -4658,7 +4983,7 @@ function showSite(nextKey, initial = 0, plan = false) {
         const place = site.places[id];
         const title = place?.short || nameOf(id);
         const suffix = site.planOnly?.includes(id) ? ' · 3 月图示' : '';
-        const option = !place || place.title || place.unlocated ? title :
+        const option = !place || place.title || place.unlocated || place.candidate ? title :
             nameOf(id)+' · '+(title.includes('号楼') ? place.name : title);
         groups[hasInterior(place)?0:place?1:2].append(new Option(option+suffix,id));
         if (hasInterior(place) && !place.unlocated) {
@@ -4686,7 +5011,10 @@ function showSite(nextKey, initial = 0, plan = false) {
         el.title = title;
         el.className = place?.point ? 'pin landmark' : 'pin';
         el.dataset.id=id;
-        if (hasInterior(place)) {
+        if (place?.candidate) {
+            el.classList.add('tentative');
+            el.title=place.candidate+' · 楼号待核实';
+        } else if (hasInterior(place)) {
             el.title=title+' · 看室内实拍与 3D';
             el.classList.add('indoor');
             el.append(document.createElement('i'));
@@ -4714,7 +5042,7 @@ function drawLabels(cam) {
     const tiny = cam.width < 540;
     const used = [];
     const diningId = key==='lingang' ? 2 : 7;
-    const priority = m=> m.id===selected ? 7 : hasInterior(m.place) ? 6 : m.id===90 ? 5 : m.id===diningId ? 4 :
+    const priority = m=> m.id===selected ? 7 : m.place?.candidate ? 1 : hasInterior(m.place) ? 6 : m.id===90 ? 5 : m.id===diningId ? 4 :
         m.place?.point || m.id===null ? 2 : m.place ? 3 : 1;
     const ordered = [...markers].sort((a,b)=>priority(b)-priority(a));
     for (const m of ordered) {
@@ -4722,27 +5050,39 @@ function drawLabels(cam) {
         const active = id===selected;
         if (mainOnly && !active && (!place || place.secondary)) {el.hidden=true;continue;}
         if (site.planOnly && (showPlanBlocks ? id===92 : site.planOnly.includes(id))) {el.hidden=true;continue;}
-        if (view.target && !active && id) {el.hidden=true;continue;}
+        if (view.target && (site.cornerLot || (!active && id))) {el.hidden=true;continue;}
         const number = !!id && !place && !active;
         if (id) {
-            const short = place?.short || String(id);
-            const showNumber = place && !place.title && !short.includes('号楼') && (!tiny || active || (key==='lingang' && id<=5));
+            const short = place?.candidate && !active ? place.candidate : place?.short || String(id);
+            const showNumber = place && !place.candidate && !place.title && !short.includes('号楼') && (!tiny || active || (key==='lingang' && id<=5));
             const name = showNumber ? id+' · '+short : active && !place ? nameOf(id) : short;
             if(m.text.data!==name) m.text.data=name;
             el.classList.toggle('active',active);
             el.classList.toggle('number',number);
         }
         const [px,py]=cam.screen(m.x,m.y,m.z);
-        const y=py-(id && !number ? 23:0);
-        const w=(tiny?11:13)*el.textContent.replace(/[0-9 ·]{2}/g,'x').length+(number?8:tiny?13:20)+(hasInterior(place)?(tiny?15:18):0);
-        const h=number?18:tiny?23:27;
-        const box=[px-w/2,y-h/2,px+w/2,y+h/2];
-        const overlap=used.some(([a,b,c,d])=> box[0]<c+3 && box[2]>a-3 && box[1]<d+3 && box[3]>b-3);
-        el.hidden = !active && (overlap || box[0]<0 || box[2]>cam.width || box[1]<0 || box[3]>cam.height);
-        if (!el.hidden) {
+        const w=(tiny?11:13)*el.textContent.replace(/[0-9 ·]{2}/g,'x').length+(number?8:tiny?13:20)+(el.classList.contains('indoor')?(tiny?15:18):0);
+        const h=number?18:tiny?(hasInterior(place)?30:26):28;
+        // Keep the dot anchored to its roof when an adjacent tower crowds a label.
+        const lead=!!id && !number && site.cornerLot;
+        const x=lead ? clamp(px,w/2+4,cam.width-w/2-4) : px;
+        const lifted=lead && !place.point;
+        let placed=false;
+        for (const lift of lifted ? [0,33] : [0]) {
+            const y=py-(id && !number ? 23+lift:0);
+            const box=[x-w/2,y-h/2,x+w/2,y+h/2];
+            const overlap=used.some(([a,b,c,d])=> box[0]<c+3 && box[2]>a-3 && box[1]<d+3 && box[3]>b-3);
+            if (!active && (overlap || box[0]<0 || box[2]>cam.width || box[1]<0 || box[3]>cam.height || Math.abs(x-px)>w/2-5)) continue;
+            if (lead) {
+                el.style.setProperty('--lift',lift+'px');
+                el.style.setProperty('--stem',(px-x)+'px');
+            }
             used.push(box);
-            el.style.transform = `translate(${px}px,${y}px) translate(-50%,-50%)`;
+            el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
+            placed=true;
+            break;
         }
+        el.hidden=!placed;
     }
 }
 
@@ -4754,6 +5094,10 @@ function draw() {
     // The marker identifies the close-up. Preserve the actual facade colours.
     renderer.render(geometry,cam,view.target ? 0 : selected);
     drawLabels(cam);
+    const stamp=byId('stage').querySelector('.stamp');
+    const heading=view.target && site.cornerLot ? site.places[selected]?.short : '';
+    const caption=heading ? (site.places[selected].candidate ? heading : heading+' · 示意') : '示意模型 · 非等比例';
+    if (stamp.textContent!==caption) stamp.textContent=caption;
     // Project geographic north through the same tilt as the ground plane.
     const north = view.yaw + (site.north ?? 0);
     const bearing = Math.atan2(Math.sin(north), Math.cos(north)*cam.v);
@@ -4819,11 +5163,11 @@ function restoreMap() {
 function enter(event,id) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    visit(id);
+    visit(id,'room');
 }
 byId('room-entry').onclick=event=>enter(event,selected);
 byId('reset').onclick=restoreMap;
-byId('buildings').onchange=e=>e.target.value==='0'?restoreMap():visit(Number(e.target.value),true);
+byId('buildings').onchange=e=>e.target.value==='0'?restoreMap():visit(Number(e.target.value),'list');
 document.querySelectorAll('[data-site]').forEach(btn=>btn.onclick=()=>showSite(btn.dataset.site));
 canvas.addEventListener('wheel',e=>{
     if(e.ctrlKey || e.metaKey) return;
