@@ -3,6 +3,7 @@
     align-items: center;
 }
 .brand { gap: 10px; color: #164640; font-size: 1.28rem; font-weight: 750; }
+.brand img { flex: none; height: auto; }
 .header-content nav { gap: clamp(16px, 2.3vw, 34px); }
 .header-content nav a { padding-block: 10px; font-size: .96rem; font-weight: 550; color: #415752; }
 .header-content nav a:hover, .brand:hover { color: var(--primary-color); }
